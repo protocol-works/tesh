@@ -48,6 +48,7 @@ js/                   TypeScript synthesizer
 py/                   Python synthesizer
 vectors/              golden cases rendered by TS; Python must match
 tools/                placeholder generator, bank freezer, vector generator
+font/                 Tesh Strata typeface and its generator
 ```
 
 ## Root bank
@@ -57,6 +58,16 @@ The roots in `lexicon/roots/` are **placeholders**: additive tones for processes
 ```bash
 bun tools/freeze.ts      # records sha256 and duration, checks format
 bun tools/gen-vectors.ts # re-renders golden vectors
+```
+
+## Typeface
+
+`font/TeshStrata.woff2` (and `.ttf`) is Tesh Strata, the Tesh script face. Its glyphs sit on the Tesh Unicode code points, so text stays standard Unicode and falls back to the standard symbols without the font. It covers only those code points; put it first in a font stack and every other character falls through to the text face. Metrics match Geist Mono, so mixing never changes line height.
+
+Glyphs are abstract and built from bars on five levels, with one construction per grammatical class (see `font/strata.py`). The build fails if two roots are closer than one short bar of difference.
+
+```bash
+uv run --no-project --with fonttools --with brotli python font/strata.py
 ```
 
 ## Equivalence

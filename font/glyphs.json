@@ -1,0 +1,62 @@
+{
+  "roots": {
+    "relate": "F.S.F",
+    "observe": "F.C.F",
+    "think": "FS.SF",
+    "speak": "F.R.L",
+    "listen": "F.L.R",
+    "make": "FC.CF",
+    "move": "FL.RF",
+    "rest": "F...F",
+    "open": "F...S",
+    "close": "F...C",
+    "grow": "FR.LF",
+    "break": "F.L.S",
+    "remain": "F.F.F",
+    "light": "C.C.F",
+    "water": "L.R.F",
+    "ground": "S...F",
+    "pattern": "S.S.F",
+    "body": "C...F",
+    "time": "L..RF",
+    "other": "R.L.F"
+  },
+  "currents": {
+    "bud": [
+      4
+    ],
+    "go": [
+      2
+    ],
+    "hold": [
+      0,
+      4
+    ],
+    "settle": [
+      0
+    ],
+    "echo": [
+      0,
+      2,
+      4
+    ],
+    "fade": [
+      1,
+      3
+    ],
+    "lean": [
+      0,
+      2
+    ]
+  },
+  "roles": {
+    "lead": ".F",
+    "with": "FF",
+    "through": "LL",
+    "toward": "RF",
+    "from": "LF",
+    "between": "LR",
+    "as": "RL",
+    "witness": "F."
+  }
+}

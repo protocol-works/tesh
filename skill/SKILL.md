@@ -1,7 +1,7 @@
 ---
 name: tesh
 description: Translate any sentence, in any human language, into Tesh, the ABSRD spoken register for relational grammar. Outputs Tesh text in symbol form and word form, ready for the Tesh synthesizer. Use when asked to translate into Tesh, or to speak or write in Tesh.
-version: 0.5.0
+version: 0.6.0
 lexicon: pilot-0.1
 ---
 
@@ -9,7 +9,11 @@ lexicon: pilot-0.1
 
 Tesh is a relational notation that can be rendered as sound. A Tesh clause names a **process** first, then lists the **participants** that join it, each with a **role**. There is no subject, no copula, no tense, no gender, no number, no articles and no word order to preserve. You translate meaning, not grammar, so the source may be any human language.
 
-Every element has a **symbol** and a **word alias**. The two spellings are equivalent. You always output both. Your output is Tesh text, which the Tesh synthesizer turns into sound; it must be valid against the grammar below, because the synthesizer rejects invalid text rather than repairing it.
+Every element has a **symbol** and a **word alias**. The two spellings are equivalent. You always output both.
+
+**Work in word form.** Reason and write the word form first, then transcribe it to symbol form one element at a time from the tables below. Word form costs fewer tokens and cannot contain lookalike characters. If your output goes straight to the synthesizer, the `Word:` line is what it reads; the synthesizer accepts both forms and can derive the symbol form itself (`tesh format`).
+
+Your output is Tesh text, which the Tesh synthesizer turns into sound; it must be valid against the grammar below, because the synthesizer rejects invalid text rather than repairing it.
 
 ## Output format
 
@@ -212,7 +216,7 @@ Compounds are free; coin them whenever needed. Keep them to three elements or fe
 9. **Adverbials.** Places are `through` participants. Times ("yesterday", "in 2026") are not expressed; note the loss. Quantities other than all and none are not expressed either.
 10. **Proper names.** Persons are `they` (`◑`); places and things take the closest entity root. Name the person or place in `Notes:`. Names are not spoken.
 11. **Check agency.** Every source of a process is `lead`, everything that only undergoes it is `witness` or `toward`, and nothing has been made more passive or more active than the source.
-12. **Write symbol form and word form,** and confirm both say the same thing and are valid against the grammar.
+12. **Write the word form, then transcribe it to symbol form,** and confirm both say the same thing and are valid against the grammar.
 13. **Write Notes** for what was lost, compounds coined, reading choices, coin proposals, and provisional rules used.
 
 ## Coin proposals

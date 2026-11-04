@@ -1,23 +1,23 @@
 {
  "raw": {
-  "procrustes_disparity": 0.8484,
-  "procrustes_p": 0.2264,
-  "mantel_r": -0.0184,
-  "mantel_p": 0.5629,
-  "mantel_p_within_class": 0.9616
+  "procrustes_disparity": 0.702,
+  "procrustes_p": 0.005,
+  "mantel_r": 0.179,
+  "mantel_p": 0.0228,
+  "mantel_p_within_class": 0.1776
  },
  "styled": {
-  "procrustes_disparity": 0.7493,
-  "procrustes_p": 0.0156,
-  "mantel_r": 0.3119,
-  "mantel_p": 0.003,
-  "mantel_p_within_class": 0.0242
+  "procrustes_disparity": 0.5425,
+  "procrustes_p": 0.0004,
+  "mantel_r": 0.301,
+  "mantel_p": 0.0038,
+  "mantel_p_within_class": 0.0096
  },
  "styled_halo": {
-  "procrustes_disparity": 0.7475,
-  "procrustes_p": 0.019,
-  "mantel_r": 0.2674,
-  "mantel_p": 0.0066,
-  "mantel_p_within_class": 0.0508
+  "procrustes_disparity": 0.4762,
+  "procrustes_p": 0.0002,
+  "mantel_r": 0.3287,
+  "mantel_p": 0.0016,
+  "mantel_p_within_class": 0.0274
  }
 }

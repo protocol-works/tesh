@@ -1,0 +1,93 @@
+{
+ "tag": "iter2",
+ "composite": 0.1626,
+ "parts": {
+  "L": 0.0,
+  "M": 0.1185,
+  "R": 0.3571,
+  "D": 0.1748
+ },
+ "listener": {
+  "mrr": 0.1796,
+  "chance_mrr": 0.1799,
+  "p": 0.4943,
+  "top1": 0.05,
+  "top3": 0.1,
+  "ranks": {
+   "relate": 16,
+   "observe": 5,
+   "think": 19,
+   "speak": 2,
+   "listen": 5,
+   "make": 5,
+   "move": 20,
+   "rest": 8,
+   "open": 4,
+   "close": 14,
+   "grow": 15,
+   "break": 8,
+   "remain": 8,
+   "light": 7,
+   "water": 16,
+   "ground": 13,
+   "pattern": 17,
+   "body": 9,
+   "time": 9,
+   "other": 1
+  }
+ },
+ "meaning": {
+  "t5gemma": {
+   "r": 0.237,
+   "p": 0.049
+  },
+  "clap_text": {
+   "r": -0.2159,
+   "p": 0.6269
+  }
+ },
+ "roles": {
+  "accuracy_min": 0.4375,
+  "splits": {
+   "group_centered": 0.8333,
+   "participant": 0.5521,
+   "root": 0.4375,
+   "group_uncentered": 0.625
+  },
+  "chance": 0.125
+ },
+ "distinctness": {
+  "closest3": [
+   [
+    0.389,
+    "body",
+    "other"
+   ],
+   [
+    0.603,
+    "ground",
+    "pattern"
+   ],
+   [
+    0.891,
+    "pattern",
+    "time"
+   ]
+  ],
+  "median": 3.59,
+  "ratio": 0.1748
+ },
+ "guards": {
+  "script_leak_median": 6.424621405158622e-05,
+  "tone_M": 0.237,
+  "tone_D": 0.1748
+ },
+ "hashes": {
+  "tools/meaning_score.py": "fe8c8c6eeffe4b35b8a0409081a16e5ec3032dce98bd0cfa38ce923d25293e91",
+  "tools/embed_roots.py": "18fdbfe909701d9efa8fd2fa5970bda0ee24c6e0ea23c397f30e0fa572cfe530",
+  "tools/pick_spectral.py": "d88c7a7113214b2fdadabeaf7401d11754fb6acf51d81a834780a0c947c69588",
+  "skill/SKILL.md": "5410674a501524d9e6bed742f3fc8204b1b61b50293597de362c5c4de9d8f287",
+  "spec/grammar.json": "31a287f342094b39dc75804cde8479dda34b4987b00e9ada29165d0ffa97a9b5",
+  "lexicon.glosses": "e61b46e432b2a3a35c15dbb4be35bfc2f8ae27944196455a15ec26a6ec819daf"
+ }
+}

@@ -53,7 +53,7 @@ font/                 Tesh Strata typeface and its generator
 
 ## Root bank
 
-The roots in `lexicon/roots/` are generated with Stable Audio 3 Small-SFX by `tools/generate_bank.py`, run inside a [stable-audio-3](https://github.com/Stability-AI/stable-audio-3) checkout. Each root gets four candidates from its prompt plus the shared suffix; the default pick (processes: clearest pitch; entities: most early energy) is installed. Candidates are kept locally in `lexicon/candidates/` (not committed).
+The roots in `lexicon/roots/` are generated with Stable Audio 3 Small-SFX by `tools/generate_bank.py`, run inside a [stable-audio-3](https://github.com/Stability-AI/stable-audio-3) checkout. Each root gets four candidates from its prompt plus the shared suffix; the default pick (processes: clearest pitch; entities: most early energy) is installed. Prompts are derived from each root by `tools/meaning_prompts.py`: its gloss, its Strata glyph read as a sound shape, and a shared family phrase. Roots are band-limited to 8 kHz; `tools/pick_spectral.py` picks for distinctness, and `tools/inscribe_bank.py` and `tools/engrave_bank.py` write each root's glyph into it (painted or engraved). Candidates are kept locally in `lexicon/candidates/` (not committed).
 
 **Reproducibility.** `lexicon.json` records, for every root, the seed of each candidate, the installed pick, the full prompt and its `generation_run`. Each entry in `generation_runs` records the model revision, stable-audio-3 commit, torch version, device, steps, guidance scale, duration, processing parameters and the generator's hash. With the same model revision, code, torch version and device, a seed regenerates bit-identically:
 

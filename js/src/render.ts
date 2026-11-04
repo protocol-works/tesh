@@ -2,7 +2,7 @@ import {
   type Clause, type Current, type Ir, type Lexicon, type Participant, type Role,
   CONTENT, defaultLexicon, pronounHz, quantifiers, currents, roles, ops, pronouns, links,
 } from "./grammar";
-import { type Span, writeScript } from "./script";
+import { type Span, carve, writeScript } from "./script";
 import { parse, contentRoles } from "./parse";
 import {
   type Signal, SR, ms, zeros, gain, envelope, fades, reverse, concat, mixInto,
@@ -36,6 +36,11 @@ const SPACE_WET = 0.35; // hyperspace reverb send
 const DOPPLER = 0.015; // toward/from pitch deviation as a participant passes
 
 const HALO_GAIN = 0.25; // current halos relative to the root
+const RESPONSE_OVERLAP = ms(100); // responses begin this long before the clause ends
+const RESPONSE_STAGGER = ms(140); // between successive responses
+const RESPONSE_LENGTH = 0.45; // fraction of the neighbor's sound
+const RESPONSE_GAIN = 1.2; // times chorus_mix times the neighbor's weight
+const RESPONSE_PAN = [-0.5, 0.5, 0];
 const TONIC_HZ = 220; // A3, tonic of A minor pentatonic; halo base for unpitched roots
 
 // Meaning style (lexicon `style`, from tools/style_vectors.py): shapes a root's
@@ -262,18 +267,32 @@ class Renderer {
     return [...p.ref.map((id) => this.symOf.get(id) ?? ""), roles.byId.get(p.role) ?? ""];
   }
 
-  // A root sounds as itself blended with its meaning chorus: its nearest
-  // neighbors in style space (lexicon `chorus`), at style_basis.chorus_mix.
+  // A root sounds as itself; its meaning chorus answers after the clause
+  // (see response()), so the root and its glyph stay clean.
   private element(id: string): Signal {
-    const entry = this.byId.get(id) as { chorus?: [string, number][] } | undefined;
-    const own = this.ownElement(id);
-    if (!entry?.chorus?.length || !this.chorusMix) return own;
-    const parts = entry.chorus.map(([j, w]) => [this.ownElement(j), w] as const);
-    const n = Math.max(own.length, ...parts.map(([p]) => p.length));
-    const y = zeros(n);
-    mixInto(y, own, 0, 1 - this.chorusMix);
-    for (const [p, w] of parts) mixInto(y, p, 0, this.chorusMix * w);
-    return y;
+    return this.ownElement(id);
+  }
+
+  // Meaning chorus as a response: the head root's nearest neighbors in meaning
+  // (lexicon `chorus`) answer after the clause, one after another, shortened,
+  // quiet in proportion to their closeness, damped and far away.
+  private response(t: Track, headId: string): void {
+    const entry = this.byId.get(headId) as { chorus?: [string, number][] } | undefined;
+    if (!entry?.chorus?.length || !this.chorusMix) return;
+    const start = Math.max(0, t.length - RESPONSE_OVERLAP);
+    entry.chorus.forEach(([j, w], k) => {
+      const own = this.ownElement(j);
+      const len = Math.max(ms(60), Math.floor(own.length * RESPONSE_LENGTH));
+      let x = fades(own.slice(0, len), ms(30));
+      x = onePole(gain(x, RESPONSE_GAIN * this.chorusMix * w), fixed(2500));
+      const dry = pan(x, RESPONSE_PAN[k % RESPONSE_PAN.length]);
+      const wl = reverb(x, 0, ms(400)), wr = reverb(x, 1, ms(400));
+      const n = wl.length;
+      const L = zeros(n), R = zeros(n);
+      mixInto(L, dry.L, 0); mixInto(R, dry.R, 0);
+      mixInto(L, wl, 0, 0.7); mixInto(R, wr, 0, 0.7);
+      t.add({ L, R }, start + k * RESPONSE_STAGGER);
+    });
   }
 
   private ownElement(id: string): Signal {
@@ -470,6 +489,7 @@ class Renderer {
       spans.push({ at: start, len: x.length, syms: this.refSyms(p) });
       at = start + x.length + GAP_PARTICIPANT;
     }
+    this.response(t, cl.root[cl.root.length - 1]);
     this.clauseSpans = spans;
     return t;
   }
@@ -564,6 +584,8 @@ export function render(input: string | Ir, opts: RenderOptions): Float32Array[] 
   mixInto(L2, wl, 0, SPACE_WET); mixInto(R2, wr, 0, SPACE_WET);
   L = L2; R = R2;
   if (opts.script ?? true) {
+    L = carve(L, renderer.spans);
+    R = carve(R, renderer.spans);
     writeScript(L, renderer.spans);
     writeScript(R, renderer.spans);
   }

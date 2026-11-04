@@ -12,7 +12,7 @@ from .dsp import (
     space_reverb, sweep, varispeed, zeros,
 )
 from .grammar import CONTENT, currents, default_lexicon, links, ops, pronoun_hz, pronouns, quantifiers, roles
-from .script import write_script
+from .script import carve, write_script
 from .parse import content_roles, parse
 
 Bank = Dict[str, np.ndarray]
@@ -33,6 +33,11 @@ SPACE_WET = 0.35
 DOPPLER = 0.015
 PRONOUN_CALL = {"mi": (1.5, 5.5, 0.25), "yu": (-1.5, 5.5, 0.25), "they": (0, 8, 0.4)}
 HALO_GAIN = 0.25
+RESPONSE_OVERLAP = ms(100)
+RESPONSE_STAGGER = ms(140)
+RESPONSE_LENGTH = 0.45
+RESPONSE_GAIN = 1.2
+RESPONSE_PAN = [-0.5, 0.5, 0]
 TONIC_HZ = 220
 
 
@@ -205,18 +210,27 @@ class _Renderer:
         return [self.sym_of.get(i, "") for i in p["ref"]] + [roles.by_id.get(p["role"], "")]
 
     def element(self, rid: str) -> np.ndarray:
-        """A root blended with its meaning chorus (lexicon `chorus`)."""
-        entry = self.by_id.get(rid) or {}
-        own = self.own_element(rid)
-        chorus = entry.get("chorus")
+        """A root sounds as itself; its chorus answers after the clause."""
+        return self.own_element(rid)
+
+    def response(self, t, head_id: str) -> None:
+        chorus = (self.by_id.get(head_id) or {}).get("chorus")
         if not chorus or not self.chorus_mix:
-            return own
-        parts = [(self.own_element(j), w) for j, w in chorus]
-        y = zeros(max([len(own)] + [len(p) for p, _ in parts]))
-        mix_into(y, own, 0, 1 - self.chorus_mix)
-        for p, w in parts:
-            mix_into(y, p, 0, self.chorus_mix * w)
-        return y
+            return
+        start = max(0, len(t) - RESPONSE_OVERLAP)
+        for k, (j, w) in enumerate(chorus):
+            own = self.own_element(j)
+            ln = max(ms(60), int(math.floor(len(own) * RESPONSE_LENGTH)))
+            x = fades(own[:ln], ms(30))
+            x = one_pole(gain(x, RESPONSE_GAIN * self.chorus_mix * w), fixed(2500))
+            dl, dr = pan(x, RESPONSE_PAN[k % len(RESPONSE_PAN)])
+            wl, wr = reverb(x, 0, ms(400)), reverb(x, 1, ms(400))
+            L, R = zeros(len(wl)), zeros(len(wl))
+            mix_into(L, dl, 0)
+            mix_into(R, dr, 0)
+            mix_into(L, wl, 0, 0.7)
+            mix_into(R, wr, 0, 0.7)
+            t.add((L, R), start + k * RESPONSE_STAGGER)
 
     def own_element(self, rid: str) -> np.ndarray:
         if rid in pronoun_hz:
@@ -381,6 +395,7 @@ class _Renderer:
             t.add(self.role(x, p["role"]), start)
             spans.append((start, len(x), self.ref_syms(p)))
             at = start + len(x) + GAP_PARTICIPANT
+        self.response(t, cl["root"][-1])
         self.clause_spans = spans
         return t
 
@@ -463,6 +478,7 @@ def render(text_or_ir, bank: Bank, lexicon=None, channels: int = 2, script: bool
     mix_into(R2, wr, 0, SPACE_WET)
     L, R = L2, R2
     if script:
+        L, R = carve(L, renderer.spans), carve(R, renderer.spans)
         write_script(L, renderer.spans)
         write_script(R, renderer.spans)
     pk = max(peak(L), peak(R))

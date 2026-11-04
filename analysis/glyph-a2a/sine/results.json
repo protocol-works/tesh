@@ -1,0 +1,36 @@
+{
+ "band_hz": [
+  1000.0,
+  6000.0
+ ],
+ "seed": 4242,
+ "glyph_gain": 0.5,
+ "results": {
+  "observe": {
+   "glyph": "◎",
+   "original": {
+    "legibility": 0.331
+   },
+   "input": {
+    "legibility": 0.813,
+    "distance": 2.263
+   },
+   "0.01": {
+    "legibility": 0.622,
+    "distance": 3.475
+   },
+   "0.05": {
+    "legibility": 0.606,
+    "distance": 3.576
+   },
+   "0.1": {
+    "legibility": 0.577,
+    "distance": 3.732
+   },
+   "0.2": {
+    "legibility": 0.507,
+    "distance": 3.69
+   }
+  }
+ }
+}

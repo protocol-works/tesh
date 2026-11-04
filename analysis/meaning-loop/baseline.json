@@ -1,0 +1,97 @@
+{
+ "tag": "baseline",
+ "composite": 0.3006,
+ "parts": {
+  "L": 0.034,
+  "M": 0.2073,
+  "R": 0.7619,
+  "D": 0.1991
+ },
+ "listener": {
+  "mrr": 0.2077,
+  "chance_mrr": 0.1799,
+  "top1": 0.1,
+  "top3": 0.15,
+  "p": 0.1024,
+  "ranks": {
+   "relate": 10,
+   "observe": 3,
+   "think": 14,
+   "speak": 1,
+   "listen": 5,
+   "make": 6,
+   "move": 14,
+   "rest": 15,
+   "open": 4,
+   "close": 11,
+   "grow": 19,
+   "break": 9,
+   "remain": 8,
+   "light": 11,
+   "water": 14,
+   "ground": 19,
+   "pattern": 6,
+   "body": 16,
+   "time": 14,
+   "other": 1
+  }
+ },
+ "meaning": {
+  "procrustes_disparity": 0.6687,
+  "procrustes_p": 0.0004,
+  "mantel_r": 0.2073,
+  "mantel_p": 0.0184,
+  "mantel_p_within_class": 0.0282
+ },
+ "roles": {
+  "accuracy": 0.7917,
+  "chance": 0.125,
+  "confusion": {
+   "lead": {
+    "through": 4,
+    "lead": 8
+   },
+   "with": {
+    "with": 9,
+    "through": 3
+   },
+   "through": {
+    "through": 12
+   },
+   "toward": {
+    "toward": 10,
+    "from": 1,
+    "through": 1
+   },
+   "from": {
+    "through": 1,
+    "from": 9,
+    "toward": 1,
+    "between": 1
+   },
+   "between": {
+    "toward": 2,
+    "between": 8,
+    "from": 2
+   },
+   "as": {
+    "through": 2,
+    "as": 9,
+    "from": 1
+   },
+   "witness": {
+    "witness": 11,
+    "toward": 1
+   }
+  }
+ },
+ "distinctness": {
+  "closest": [
+   0.71,
+   "light",
+   "water"
+  ],
+  "median": 3.567,
+  "ratio": 0.1991
+ }
+}

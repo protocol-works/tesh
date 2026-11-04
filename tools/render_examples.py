@@ -5,7 +5,7 @@ PNG per example, and a manifest.
 
 examples.json: [{"id": "attention", "text": "<tesh>", "gloss": "..."}, ...]
 Needs ffmpeg with libmp3lame. The spectrogram is computed from the lossless
-render (log frequency, 60 Hz to 20 kHz), so the 9 to 18 kHz script is exact.
+render (log frequency, 60 Hz to 20 kHz), so the script (250 Hz to 16 kHz) is exact.
 """
 from __future__ import annotations
 

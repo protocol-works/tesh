@@ -1,5 +1,5 @@
 """Spectrogram PNG, numpy only. Log frequency, so the Tesh script layer
-(9 to 18 kHz, one octave) reads with the same proportions as the font."""
+(250 Hz to 16 kHz, six octaves) reads with the same proportions as the font."""
 from __future__ import annotations
 
 import struct

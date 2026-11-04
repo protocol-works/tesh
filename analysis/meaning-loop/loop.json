@@ -1,0 +1,25 @@
+{
+ "objective": "composite meaning score, tools/meaning_score.py (guarded v2, locked)",
+ "rule": "keep an iteration only if the verifier confirms the gain; stop after 2 iterations in a row without a verified gain",
+ "iterations": [
+  {
+   "n": 1,
+   "change": "relational roles and compound pronoun pitch in the renderer",
+   "score": 0.1632,
+   "baseline": 0.1305,
+   "verdict": "REJECT",
+   "why": "gain from clip length and a constant shift; did not hold on held-out sets; bugs",
+   "action": "reverted"
+  },
+  {
+   "n": 2,
+   "change": "meaning-derived prompts (tools/meaning_prompts.py) and an 8 kHz band limit on roots",
+   "score": 0.1626,
+   "baseline": 0.1305,
+   "verdict": "REJECT",
+   "why": "M crossed p<0.05 by chance (55% of permutation seeds; p 0.0504 at 50k permutations) and only in T5Gemma, Stable Audio's own encoder, which the new prompts feed (circular); CLAP-text worse; R flips on held-out role sets; without M 0.1330",
+   "action": "bank kept by researcher decision for its sound and its tie to the symbols, not for the score"
+  }
+ ],
+ "stopped": "after iteration 2 (two in a row without a verified gain)"
+}

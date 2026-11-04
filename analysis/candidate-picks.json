@@ -1,175 +1,175 @@
 {
  "method": "1. Features for every candidate in lexicon/candidates/: mean and deviation\n     of 64 log-mel bands, plus envelope shape (attack time, decay slope,\n     duration, spectral flux), z-scored over all candidates.\n  2. Graph over all candidates: locally scaled Gaussian affinity\n     w_ij = exp(-d_ij^2 / (s_i s_j)), s_i the distance to the 7th neighbor.\n  3. Normalized Laplacian eigenmap to 8 dimensions.\n  4. Choose one candidate per root maximizing the minimum embedded distance\n     between any two chosen roots (sum of distances breaks ties). Processes\n     may only use candidates with pitch clarity of at least 0.4, unless none\n     of theirs reaches it. Coordinate ascent from 200 random starts.\n  5. Report root pairs that stay close whichever candidates are chosen.",
- "distance_scale_median": 3.852,
+ "distance_scale_median": 3.661,
  "before": {
   "picks": {
    "relate": 0,
-   "observe": 3,
-   "think": 3,
-   "speak": 3,
-   "listen": 1,
-   "make": 2,
-   "move": 2,
-   "rest": 0,
+   "observe": 1,
+   "think": 0,
+   "speak": 1,
+   "listen": 3,
+   "make": 3,
+   "move": 3,
+   "rest": 2,
    "open": 3,
-   "close": 1,
-   "grow": 2,
-   "break": 0,
+   "close": 3,
+   "grow": 1,
+   "break": 2,
    "remain": 1,
-   "light": 2,
+   "light": 1,
    "water": 0,
-   "ground": 0,
-   "pattern": 3,
-   "body": 3,
+   "ground": 1,
+   "pattern": 1,
+   "body": 0,
    "time": 0,
-   "other": 1
+   "other": 0
   },
-  "min_distance": 0.35,
-  "sum": 773.4
+  "min_distance": 1.387,
+  "sum": 826.8
  },
  "after": {
   "picks": {
-   "relate": 3,
+   "relate": 1,
    "observe": 0,
    "think": 2,
    "speak": 2,
    "listen": 2,
    "make": 0,
-   "move": 1,
-   "rest": 0,
+   "move": 3,
+   "rest": 2,
    "open": 3,
-   "close": 0,
-   "grow": 0,
-   "break": 1,
-   "remain": 2,
-   "light": 2,
-   "water": 3,
-   "ground": 3,
-   "pattern": 3,
-   "body": 2,
+   "close": 3,
+   "grow": 1,
+   "break": 2,
+   "remain": 1,
+   "light": 1,
+   "water": 0,
+   "ground": 1,
+   "pattern": 0,
+   "body": 0,
    "time": 0,
    "other": 0
   },
-  "min_distance": 1.055,
-  "sum": 816.2
+  "min_distance": 1.923,
+  "sum": 839.7
  },
  "nearest_neighbor_after": {
   "relate": [
-   "other",
-   1.055
+   "grow",
+   2.359
   ],
   "observe": [
-   "other",
-   1.372
+   "listen",
+   2.012
   ],
   "think": [
-   "grow",
-   1.363
+   "time",
+   2.068
   ],
   "speak": [
-   "break",
-   1.477
+   "other",
+   5.52
   ],
   "listen": [
-   "close",
-   1.235
+   "observe",
+   2.012
   ],
   "make": [
-   "other",
-   4.865
+   "rest",
+   1.923
   ],
   "move": [
-   "close",
-   1.305
+   "water",
+   2.085
   ],
   "rest": [
-   "remain",
-   1.931
+   "make",
+   1.923
   ],
   "open": [
-   "relate",
-   1.269
+   "grow",
+   2.244
   ],
   "close": [
-   "listen",
-   1.235
+   "rest",
+   2.149
   ],
   "grow": [
-   "think",
-   1.363
+   "open",
+   2.244
   ],
   "break": [
-   "speak",
-   1.477
+   "listen",
+   2.345
   ],
   "remain": [
-   "rest",
-   1.931
+   "time",
+   2.63
   ],
   "light": [
-   "pattern",
-   2.632
+   "move",
+   3.297
   ],
   "water": [
-   "body",
-   2.368
+   "move",
+   2.085
   ],
   "ground": [
-   "grow",
-   1.673
+   "pattern",
+   2.251
   ],
   "pattern": [
-   "light",
-   2.632
+   "ground",
+   2.251
   ],
   "body": [
-   "water",
-   2.368
+   "make",
+   2.022
   ],
   "time": [
-   "open",
-   3.729
+   "think",
+   2.068
   ],
   "other": [
-   "relate",
-   1.055
+   "grow",
+   3.742
   ]
  },
  "inherently_close_pairs": [
   {
    "pair": [
     "listen",
+    "break"
+   ],
+   "best_case_distance": 2.935
+  },
+  {
+   "pair": [
+    "rest",
+    "time"
+   ],
+   "best_case_distance": 3.169
+  },
+  {
+   "pair": [
+    "grow",
+    "time"
+   ],
+   "best_case_distance": 3.235
+  },
+  {
+   "pair": [
+    "grow",
+    "water"
+   ],
+   "best_case_distance": 3.307
+  },
+  {
+   "pair": [
+    "make",
     "close"
    ],
-   "best_case_distance": 1.463
-  },
-  {
-   "pair": [
-    "think",
-    "grow"
-   ],
-   "best_case_distance": 1.496
-  },
-  {
-   "pair": [
-    "relate",
-    "other"
-   ],
-   "best_case_distance": 1.573
-  },
-  {
-   "pair": [
-    "open",
-    "other"
-   ],
-   "best_case_distance": 1.892
-  },
-  {
-   "pair": [
-    "listen",
-    "move"
-   ],
-   "best_case_distance": 1.98
+   "best_case_distance": 3.361
   }
  ]
 }

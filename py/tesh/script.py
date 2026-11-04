@@ -16,11 +16,14 @@ with open(os.path.join(ROOT, "spec", "glyphs.json"), encoding="utf-8") as f:
 GLYPHS = _G["glyphs"]
 CAP = _G["cap"]
 
-SCRIPT_LOW_HZ = 9000
-SCRIPT_OCTAVES = 1
-SCRIPT_GAIN = 0.06309573444801933
-SPACING_HZ = 60
+SCRIPT_LOW_HZ = 250
+SCRIPT_OCTAVES = 6
+SCRIPT_GAIN = 0.12589254117941673
+SPACING_HZ = 20
 RAMP = ms(4)
+CARVE_DB = -30
+CARVE = 10 ** (CARVE_DB / 20)
+N_FFT = 2048
 
 
 def _freq(y: float) -> float:
@@ -30,7 +33,7 @@ def _freq(y: float) -> float:
 def _bar(f0: float, f1: float, length: int, seed: int) -> np.ndarray:
     y = zeros(length)
     n = max(1, int(math.floor((f1 - f0) / SPACING_HZ)))
-    a = SCRIPT_GAIN / math.sqrt(n)
+    a = SCRIPT_GAIN * math.sqrt(SPACING_HZ / 1000)
     rnd = prng(seed)
     i = idx(length)
     for j in range(n):
@@ -44,8 +47,8 @@ def _bar(f0: float, f1: float, length: int, seed: int) -> np.ndarray:
     return y
 
 
-def write_script(out: np.ndarray, spans) -> None:
-    """spans: list of (at, length, [symbols]); adds into out in place."""
+def _layout(spans):
+    """Yields (t0, t1, f0, f1, seed, cell_start, cell_end) for every glyph bar."""
     for at, length, syms in spans:
         syms = [s for s in syms if s in GLYPHS]
         total = sum(GLYPHS[s]["advance"] for s in syms)
@@ -56,16 +59,55 @@ def write_script(out: np.ndarray, spans) -> None:
             g = GLYPHS[s]
             slot0 = at + (x / total) * length
             slot_len = (g["advance"] / total) * length
+            c0, c1 = _round(slot0), _round(slot0 + slot_len)
             for k, (x0, y0, x1, y1) in enumerate(g["rects"]):
                 t0 = _round(slot0 + (x0 / g["advance"]) * slot_len)
                 t1 = _round(slot0 + (x1 / g["advance"]) * slot_len)
-                if t1 <= t0:
-                    continue
-                b = _bar(_freq(y0), _freq(y1), t1 - t0, hash32(f'{g["id"]}:{k}'))
-                a, e = max(0, t0), min(len(out), t1)
-                if e > a:
-                    out[a:e] += b[a - t0: e - t0]
+                if t1 > t0:
+                    yield t0, t1, _freq(y0), _freq(y1), hash32(f'{g["id"]}:{k}'), c0, c1
             x += g["advance"]
+
+
+def write_script(out: np.ndarray, spans) -> None:
+    """spans: list of (at, length, [symbols]); adds into out in place."""
+    for t0, t1, f0, f1, seed, _c0, _c1 in _layout(spans):
+        b = _bar(f0, f1, t1 - t0, seed)
+        a, e = max(0, t0), min(len(out), t1)
+        if e > a:
+            out[a:e] += b[a - t0: e - t0]
+
+
+def carve(x: np.ndarray, spans) -> np.ndarray:
+    """Cuts the sound by CARVE_DB inside each glyph's cell (its time slot, the
+    script band) wherever none of its bars sound, so the glyph stands out of
+    the sound it is written on. STFT mask, Hann windows, hop N_FFT/4; frames
+    without a cut add nothing (difference form of the overlap-add)."""
+    bars = list(_layout(spans))
+    if not bars:
+        return x
+    n, hop = N_FFT, N_FFT // 4
+    lo, hi = _freq(0), _freq(CAP)
+    w = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(n) / n)
+    fk = np.arange(n // 2 + 1) * SR / n
+    band = (fk >= lo) & (fk <= hi)
+    pad = np.concatenate([np.zeros(n), x, np.zeros(n)])
+    y = pad.copy()
+    for m in range((len(pad) - n) // hop + 1):
+        s = m * hop
+        c = s + n // 2 - n
+        cells = [b for b in bars if b[5] <= c < b[6]]
+        if not cells:
+            continue
+        keep = np.zeros(len(fk), dtype=bool)
+        for t0, t1, f0, f1, _seed, _c0, _c1 in cells:
+            if t0 <= c < t1:
+                keep |= (fk >= f0) & (fk <= f1)
+        g = np.where(band & ~keep, CARVE - 1.0, 0.0)
+        if not g.any():
+            continue
+        X = np.fft.rfft(pad[s: s + n] * w)
+        y[s: s + n] += w * np.fft.irfft(X * g, n) / 1.5
+    return y[n: n + len(x)]
 
 
 def _round(v: float) -> int:

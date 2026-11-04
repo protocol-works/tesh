@@ -38,6 +38,7 @@ CAND = os.path.join(TESH, "lexicon", "candidates")
 SR = 48000
 GEN_SECONDS = 2.0
 CFG_SCALE = 1.0
+BAND_HZ = 8000.0
 MODEL = "small-sfx"
 MODEL_REPO = "stabilityai/stable-audio-3-small-sfx"
 ONSET_DB = -30
@@ -83,7 +84,19 @@ def process(audio: torch.Tensor, sr_in: int) -> np.ndarray:
     f = int(FADE_MS / 1000 * SR)
     x[-f:] *= np.linspace(1, 0, f)
     x[: int(0.002 * SR)] *= np.linspace(0, 1, int(0.002 * SR))
+    x = band_limit(x)
     return x * (PEAK / (np.abs(x).max() or 1.0))
+
+
+def band_limit(x: np.ndarray) -> np.ndarray:
+    """Roots stay below BAND_HZ, so the top of the spectral script (8 to 16
+    kHz) is written on silence, and the 9-18 kHz leak guard of
+    tools/meaning_score.py can tell script from sound. Four cascaded biquads
+    (about 48 dB per octave)."""
+    t = torch.from_numpy(x.astype(np.float32))[None, :]
+    for _ in range(4):
+        t = torchaudio.functional.lowpass_biquad(t, SR, BAND_HZ, 0.707)
+    return t[0].numpy().astype(np.float64)
 
 
 def f0_estimate(x: np.ndarray, lo=60.0, hi=1200.0):

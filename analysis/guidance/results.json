@@ -1,0 +1,130 @@
+{
+ "t_start": 0.9,
+ "lambda_late": 0.8,
+ "guide_db": 24.0,
+ "seed": 909,
+ "boost_db": 18.0,
+ "dip_db": -18.0,
+ "results": {
+  "observe": {
+   "glyph": "◎",
+   "method_in_bank": "engraved",
+   "unguided": {
+    "legibility": 0.331,
+    "clarity": 0.955
+   },
+   "guided": {
+    "legibility": 0.39,
+    "clarity": 0.926
+   },
+   "current": {
+    "legibility": 0.756,
+    "clarity": 0.965
+   },
+   "unguided+engraved": {
+    "legibility": 0.797,
+    "clarity": 0.952
+   },
+   "guided+engraved": {
+    "legibility": 0.49,
+    "clarity": 0.889
+   }
+  },
+  "think": {
+   "glyph": "⊛",
+   "method_in_bank": "engraved",
+   "unguided": {
+    "legibility": 0.25,
+    "clarity": 0.947
+   },
+   "guided": {
+    "legibility": 0.371,
+    "clarity": 0.988
+   },
+   "current": {
+    "legibility": 0.656,
+    "clarity": 0.933
+   },
+   "unguided+engraved": {
+    "legibility": 0.632,
+    "clarity": 0.918
+   },
+   "guided+engraved": {
+    "legibility": 0.593,
+    "clarity": 0.987
+   }
+  },
+  "remain": {
+   "glyph": "∎",
+   "method_in_bank": "engraved",
+   "unguided": {
+    "legibility": 0.234,
+    "clarity": 0.957
+   },
+   "guided": {
+    "legibility": 0.34,
+    "clarity": 0.892
+   },
+   "current": {
+    "legibility": 0.807,
+    "clarity": 0.98
+   },
+   "unguided+engraved": {
+    "legibility": 0.725,
+    "clarity": 0.956
+   },
+   "guided+engraved": {
+    "legibility": 0.567,
+    "clarity": 0.8
+   }
+  },
+  "move": {
+   "glyph": "⤳",
+   "method_in_bank": "engraved",
+   "unguided": {
+    "legibility": 0.29,
+    "clarity": 0.97
+   },
+   "guided": {
+    "legibility": 0.498,
+    "clarity": 0.942
+   },
+   "current": {
+    "legibility": 0.803,
+    "clarity": 0.93
+   },
+   "unguided+engraved": {
+    "legibility": 0.806,
+    "clarity": 0.969
+   },
+   "guided+engraved": {
+    "legibility": 0.618,
+    "clarity": 0.752
+   }
+  },
+  "break": {
+   "glyph": "⫽",
+   "method_in_bank": "engraved",
+   "unguided": {
+    "legibility": 0.199,
+    "clarity": 0.72
+   },
+   "guided": {
+    "legibility": 0.155,
+    "clarity": 0.918
+   },
+   "current": {
+    "legibility": 0.14,
+    "clarity": 0.572
+   },
+   "unguided+engraved": {
+    "legibility": 0.297,
+    "clarity": 0.652
+   },
+   "guided+engraved": {
+    "legibility": 0.442,
+    "clarity": 0.876
+   }
+  }
+ }
+}

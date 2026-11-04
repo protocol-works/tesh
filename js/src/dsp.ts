@@ -247,8 +247,7 @@ export function ringmod(a: Signal, b: Signal, g = 1): Signal {
   return y;
 }
 
-// band-limited square-like buzz: odd harmonics below 8 kHz (the script layer
-// owns 9 to 18 kHz), 1/k amplitude
+// band-limited square-like buzz: odd harmonics below 8 kHz, 1/k amplitude
 export function buzz(hz: number, len: number, g = 1): Signal {
   const y = zeros(len);
   for (let k = 1; k * hz < 8000; k += 2) {

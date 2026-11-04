@@ -4,3 +4,5 @@ __pycache__/
 *.egg-info/
 .DS_Store
 lexicon/candidates/
+analysis/**/*.wav
+analysis/**/*.png

@@ -1,0 +1,14 @@
+[project]
+name = "absrd-tesh"
+version = "0.1.0"
+description = "Synthesizer for Tesh, the ABSRD spoken register for relational grammar."
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+license = { text = "CC0-1.0" }
+
+[project.scripts]
+tesh = "tesh.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

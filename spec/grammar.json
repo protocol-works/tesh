@@ -1,0 +1,47 @@
+{
+  "tesh": "0.4",
+  "currents": [
+    { "id": "bud", "sym": "↗" },
+    { "id": "go", "sym": "→" },
+    { "id": "hold", "sym": "⊡" },
+    { "id": "settle", "sym": "↘" },
+    { "id": "echo", "sym": "↺" },
+    { "id": "fade", "sym": "↓" },
+    { "id": "lean", "sym": "↝" }
+  ],
+  "roles": [
+    { "id": "lead", "sym": "▸" },
+    { "id": "with", "sym": "∥" },
+    { "id": "through", "sym": "⊂" },
+    { "id": "toward", "sym": "⇀" },
+    { "id": "from", "sym": "↼" },
+    { "id": "between", "sym": "⋈" },
+    { "id": "as", "sym": "⧉" },
+    { "id": "witness", "sym": "◌" }
+  ],
+  "ops": [
+    { "id": "not", "sym": "¬" },
+    { "id": "return", "sym": "↩" }
+  ],
+  "pronouns": [
+    { "id": "mi", "sym": "●", "hz": 220.0 },
+    { "id": "yu", "sym": "○", "hz": 329.6275569128699 },
+    { "id": "they", "sym": "◑", "hz": 493.8833012561241 }
+  ],
+  "links": [
+    { "id": "seq", "sym": ";", "word": ";" },
+    { "id": "cond", "sym": "⇒", "word": "cond" },
+    { "id": "cause", "sym": "∵", "word": "cause" },
+    { "id": "so", "sym": "∴", "word": "so" },
+    { "id": "but", "sym": "⊥", "word": "but" }
+  ],
+  "quantifiers": [
+    { "id": "all", "sym": "∀" },
+    { "id": "none", "sym": "∅" }
+  ],
+  "content": { "id": "that", "sym": "⋯" },
+  "moods": [
+    { "id": "ask", "mark": "?" },
+    { "id": "urge", "mark": "!" }
+  ]
+}

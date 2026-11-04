@@ -1,0 +1,231 @@
+// DSP primitives. Every operation is a plain per-sample loop in float64 so the
+// Python implementation can reproduce it exactly. Do not add operations here
+// that are not in the spec.
+
+export type Signal = Float64Array;
+
+export const SR = 48000;
+
+export const ms = (t: number) => Math.round((t / 1000) * SR);
+
+export function zeros(n: number): Signal {
+  return new Float64Array(Math.max(0, n));
+}
+
+// mulberry32, uint32 arithmetic
+export function prng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a) >>> 0;
+    t = ((t + Math.imul(t ^ (t >>> 7), 61 | t)) >>> 0) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// FNV-1a, 32 bit, over UTF-16 code units of ASCII ids
+export function hash32(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+export function gain(x: Signal, g: number): Signal {
+  const y = zeros(x.length);
+  for (let i = 0; i < x.length; i++) y[i] = x[i] * g;
+  return y;
+}
+
+// multiply by a per-sample envelope function env(i, n)
+export function envelope(x: Signal, env: (i: number, n: number) => number): Signal {
+  const n = x.length;
+  const y = zeros(n);
+  for (let i = 0; i < n; i++) y[i] = x[i] * env(i, n);
+  return y;
+}
+
+// linear fade in and out, f samples each
+export function fades(x: Signal, f: number): Signal {
+  const n = x.length;
+  const k = Math.min(f, Math.floor(n / 2));
+  return envelope(x, (i) => {
+    if (k === 0) return 1;
+    if (i < k) return i / k;
+    if (i >= n - k) return (n - 1 - i) / k;
+    return 1;
+  });
+}
+
+export function reverse(x: Signal): Signal {
+  const n = x.length;
+  const y = zeros(n);
+  for (let i = 0; i < n; i++) y[i] = x[n - 1 - i];
+  return y;
+}
+
+export function concat(...xs: Signal[]): Signal {
+  let n = 0;
+  for (const x of xs) n += x.length;
+  const y = zeros(n);
+  let o = 0;
+  for (const x of xs) {
+    y.set(x, o);
+    o += x.length;
+  }
+  return y;
+}
+
+// add src into dst at offset (in place), scaled by g
+export function mixInto(dst: Signal, src: Signal, offset: number, g = 1): void {
+  for (let i = 0; i < src.length; i++) {
+    const j = offset + i;
+    if (j >= 0 && j < dst.length) dst[j] += src[i] * g;
+  }
+}
+
+// join a and b with a linear crossfade of f samples
+export function crossfade(a: Signal, b: Signal, f: number): Signal {
+  const k = Math.min(f, a.length, b.length);
+  const y = zeros(a.length + b.length - k);
+  for (let i = 0; i < a.length - k; i++) y[i] = a[i];
+  for (let i = 0; i < k; i++) {
+    const t = k === 1 ? 1 : i / (k - 1);
+    y[a.length - k + i] = a[a.length - k + i] * (1 - t) + b[i] * t;
+  }
+  for (let i = k; i < b.length; i++) y[a.length - k + i] = b[i];
+  return y;
+}
+
+// variable-rate playback with linear interpolation. rate(i, n) is the read
+// speed at output sample i, where n is the input length. Changes pitch and
+// duration together.
+export function varispeed(x: Signal, rate: (p: number, n: number) => number): Signal {
+  const n = x.length;
+  const out: number[] = [];
+  let p = 0;
+  while (p <= n - 1) {
+    const i = Math.floor(p);
+    const f = p - i;
+    const a = x[i];
+    const b = i + 1 < n ? x[i + 1] : 0;
+    out.push(a + (b - a) * f);
+    p += rate(p, n);
+  }
+  return Float64Array.from(out);
+}
+
+export const semitones = (st: number) => Math.pow(2, st / 12);
+
+// RBJ biquad coefficients, normalized by a0
+function biquadCoefs(type: "lowpass" | "bandpass", fc: number, q: number) {
+  const w = (2 * Math.PI * fc) / SR;
+  const cw = Math.cos(w);
+  const alpha = Math.sin(w) / (2 * q);
+  const a0 = 1 + alpha;
+  if (type === "lowpass") {
+    return [
+      (1 - cw) / 2 / a0,
+      (1 - cw) / a0,
+      (1 - cw) / 2 / a0,
+      (-2 * cw) / a0,
+      (1 - alpha) / a0,
+    ];
+  }
+  // constant 0 dB peak gain
+  return [alpha / a0, 0, -alpha / a0, (-2 * cw) / a0, (1 - alpha) / a0];
+}
+
+// biquad with per-sample cutoff fc(i, n). Direct form I.
+export function biquad(
+  x: Signal,
+  type: "lowpass" | "bandpass",
+  fc: (i: number, n: number) => number,
+  q: number,
+): Signal {
+  const n = x.length;
+  const y = zeros(n);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < n; i++) {
+    const [b0, b1, b2, a1, a2] = biquadCoefs(type, fc(i, n), q);
+    const v = b0 * x[i] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1; x1 = x[i];
+    y2 = y1; y1 = v;
+    y[i] = v;
+  }
+  return y;
+}
+
+// one-pole lowpass with per-sample cutoff
+export function onePole(x: Signal, fc: (i: number, n: number) => number): Signal {
+  const n = x.length;
+  const y = zeros(n);
+  let s = 0;
+  for (let i = 0; i < n; i++) {
+    const a = 1 - Math.exp((-2 * Math.PI * fc(i, n)) / SR);
+    s += a * (x[i] - s);
+    y[i] = s;
+  }
+  return y;
+}
+
+// exponential sweep from f0 to f1 over the signal
+export const sweep = (f0: number, f1: number) => (i: number, n: number) =>
+  f0 * Math.pow(f1 / f0, n <= 1 ? 0 : i / (n - 1));
+
+export const fixed = (f: number) => () => f;
+
+// Schroeder reverb: 4 parallel combs, 2 series allpasses. Fixed parameters.
+// Returns a tail-extended wet signal.
+const COMBS = [
+  [1557, 1617, 1491, 1422],
+  [1577, 1637, 1511, 1442],
+];
+const ALLPASS = [
+  [225, 556],
+  [245, 576],
+];
+
+export function reverb(x: Signal, channel: 0 | 1, tail = ms(900)): Signal {
+  const n = x.length + tail;
+  const wet = zeros(n);
+  for (const d of COMBS[channel]) {
+    const buf = new Float64Array(d);
+    let k = 0;
+    for (let i = 0; i < n; i++) {
+      const inp = i < x.length ? x[i] : 0;
+      const out = buf[k];
+      buf[k] = inp + out * 0.82;
+      k = (k + 1) % d;
+      wet[i] += out * 0.25;
+    }
+  }
+  let y = wet;
+  for (const d of ALLPASS[channel]) {
+    const buf = new Float64Array(d);
+    const z = zeros(n);
+    let k = 0;
+    for (let i = 0; i < n; i++) {
+      const b = buf[k];
+      const v = y[i] + b * 0.5;
+      buf[k] = v;
+      z[i] = b - v * 0.5;
+      k = (k + 1) % d;
+    }
+    y = z;
+  }
+  return y;
+}
+
+export function sine(hz: number, len: number, g = 1): Signal {
+  const y = zeros(len);
+  for (let i = 0; i < len; i++) y[i] = g * Math.sin((2 * Math.PI * hz * i) / SR);
+  return y;
+}
+
+export function peak(x: Signal): number {
+  let m = 0;
+  for (let i = 0; i < x.length; i++) m = Math.max(m, Math.abs(x[i]));
+  return m;
+}

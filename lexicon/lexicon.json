@@ -1,0 +1,335 @@
+{
+  "lexicon": "pilot-0.1",
+  "sample_rate": 48000,
+  "prompt_suffix": "isolated, one shot, dry, mono, no reverb, no music, no voice",
+  "roots": [
+    {
+      "id": "relate",
+      "sym": "⟷",
+      "class": "process",
+      "gloss": [
+        "relate",
+        "connect"
+      ],
+      "note": "A3",
+      "f0_hz": 220,
+      "prompt": "two sustained tones beating slowly against each other",
+      "seed": 1630855052,
+      "file": "roots/relate.wav",
+      "sha256": "d218ab682822ecbc6c8f3df908a3fc2911d3a308743eb71f4234ba624c9e1367",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "observe",
+      "sym": "◎",
+      "class": "process",
+      "gloss": [
+        "observe",
+        "attend"
+      ],
+      "note": "D4",
+      "f0_hz": 293.664768,
+      "prompt": "single soft glass resonance, slow swell",
+      "seed": 2263805663,
+      "file": "roots/observe.wav",
+      "sha256": "36b7d374d7476bc27be7ba4745f4f94a813f38b96959571662cb9a5e7dede782",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "think",
+      "sym": "⊛",
+      "class": "process",
+      "gloss": [
+        "think",
+        "model"
+      ],
+      "note": "C4",
+      "f0_hz": 261.625565,
+      "prompt": "muffled granular flutter around a low hum",
+      "seed": 2093468251,
+      "file": "roots/think.wav",
+      "sha256": "5cab8dd53b0d555a82fed9589b6bb2cb42c07e8622fe44ce63b7a67ad7f3bd23",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "speak",
+      "sym": "⌇",
+      "class": "process",
+      "gloss": [
+        "emit",
+        "say"
+      ],
+      "note": "E4",
+      "f0_hz": 329.627557,
+      "prompt": "short breathy tone blown across a bottle",
+      "seed": 2725776009,
+      "file": "roots/speak.wav",
+      "sha256": "6f48dd318c5ab4524213147ec3dc40a54c2ad5f1da3e0b5489797620eba3697e",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "listen",
+      "sym": "⌓",
+      "class": "process",
+      "gloss": [
+        "receive",
+        "hear"
+      ],
+      "note": "G3",
+      "f0_hz": 195.997718,
+      "prompt": "hollow inward resonance, quiet",
+      "seed": 993752742,
+      "file": "roots/listen.wav",
+      "sha256": "4aa9806c64c78a96a65b70c2db1a035a1d6f6a1d8f414e3619a0d1baf5dd5603",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "make",
+      "sym": "△",
+      "class": "process",
+      "gloss": [
+        "make",
+        "form"
+      ],
+      "note": "A4",
+      "f0_hz": 440,
+      "prompt": "small wooden mallet on a tuned block",
+      "seed": 3784070831,
+      "file": "roots/make.wav",
+      "sha256": "60a0e7daa4e84c2c8e9c583188b7fc34d7a41fd9cdc55fa05520f60d6d6f9511",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "move",
+      "sym": "⤳",
+      "class": "process",
+      "gloss": [
+        "move",
+        "travel",
+        "change"
+      ],
+      "note": "D3",
+      "f0_hz": 146.832384,
+      "prompt": "brief bowed string glide",
+      "seed": 407568404,
+      "file": "roots/move.wav",
+      "sha256": "ab901152ec7551769e5713097abfa3f435dac6495b2dd2ecfc767ffc673ab9b7",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "rest",
+      "sym": "▁",
+      "class": "process",
+      "gloss": [
+        "rest",
+        "pause"
+      ],
+      "note": "C3",
+      "f0_hz": 130.812783,
+      "prompt": "soft low felt piano note, damped",
+      "seed": 3938270615,
+      "file": "roots/rest.wav",
+      "sha256": "c22f431dd8de606670bd25e25efac4ca8809a43805e27fc3a8130070b1cc4d74",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "open",
+      "sym": "⊔",
+      "class": "process",
+      "gloss": [
+        "open",
+        "admit"
+      ],
+      "note": "G4",
+      "f0_hz": 391.995436,
+      "prompt": "rising resonant filter sweep on a tone",
+      "seed": 3546203337,
+      "file": "roots/open.wav",
+      "sha256": "f29c8c49388484477da6254c3d1f599a21777f0f75ad135585ea1cb60c284be3",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "close",
+      "sym": "⊓",
+      "class": "process",
+      "gloss": [
+        "close",
+        "seal"
+      ],
+      "note": "E3",
+      "f0_hz": 164.813778,
+      "prompt": "falling resonant tone ending in a click",
+      "seed": 667630371,
+      "file": "roots/close.wav",
+      "sha256": "31169c10fa4586ce6b90369c684076b6335e07570fd031a0734931b0fd9f5e46",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "grow",
+      "sym": "⋔",
+      "class": "process",
+      "gloss": [
+        "grow",
+        "increase"
+      ],
+      "note": "A3",
+      "f0_hz": 220,
+      "prompt": "slow swelling organ drone",
+      "seed": 3162681818,
+      "file": "roots/grow.wav",
+      "sha256": "ae42c5e6292cfa21b6e4420408af632419b5a59868026cd4fd09f6d54e531b37",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "break",
+      "sym": "⫽",
+      "class": "process",
+      "gloss": [
+        "break",
+        "divide"
+      ],
+      "note": "D4",
+      "f0_hz": 293.664768,
+      "prompt": "struck glass with a short ring",
+      "seed": 3378807160,
+      "file": "roots/break.wav",
+      "sha256": "b14a4f72e2e4cc9c35c42b5a57424f5ce7a964c10598d0bf899e829f5a2d5d15",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "remain",
+      "sym": "∎",
+      "class": "process",
+      "gloss": [
+        "remain",
+        "persist"
+      ],
+      "note": "G3",
+      "f0_hz": 195.997718,
+      "prompt": "steady electrical hum, soft",
+      "seed": 4187148893,
+      "file": "roots/remain.wav",
+      "sha256": "f1622bb625a3031c51a99cf680fd03e41b5d2686151db2bf09fb60ed1ec8cd41",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "light",
+      "sym": "✶",
+      "class": "entity",
+      "gloss": [
+        "light",
+        "signal"
+      ],
+      "prompt": "high bright metallic shimmer, noise",
+      "seed": 3801947695,
+      "file": "roots/light.wav",
+      "sha256": "3930aee3c4bccd81335d4a1363c8f8b6384365c4905a1a2ff22e1e3c32b64dfc",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "water",
+      "sym": "≋",
+      "class": "entity",
+      "gloss": [
+        "water",
+        "flow"
+      ],
+      "prompt": "single droplet into a deep vessel",
+      "seed": 1237752336,
+      "file": "roots/water.wav",
+      "sha256": "16f1ddd549ce8a6fa69916edbd5cc47661dc3ff6215c4b6bd2a0a99c93a463b3",
+      "duration_ms": 300,
+      "status": "placeholder"
+    },
+    {
+      "id": "ground",
+      "sym": "▤",
+      "class": "entity",
+      "gloss": [
+        "ground",
+        "substrate"
+      ],
+      "prompt": "deep stone rumble, short",
+      "seed": 2627848062,
+      "file": "roots/ground.wav",
+      "sha256": "e4f3740d857bdc130c827b0d0b4101b3aa4518b2e4010031982713c14e439caf",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "pattern",
+      "sym": "⁂",
+      "class": "entity",
+      "gloss": [
+        "pattern",
+        "structure"
+      ],
+      "prompt": "rapid regular ticking, quiet",
+      "seed": 2268922153,
+      "file": "roots/pattern.wav",
+      "sha256": "43be3935ae2ac8d6c837d31807c91dfe8eae6e8c35b2c328871d23348c16bf3e",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "body",
+      "sym": "⬭",
+      "class": "entity",
+      "gloss": [
+        "body",
+        "vessel",
+        "device"
+      ],
+      "prompt": "warm membrane tap, unpitched",
+      "seed": 3685382517,
+      "file": "roots/body.wav",
+      "sha256": "06b4b0350687295b2858ca92de3a88b0b2b451563ea3b5c0f049ccf96630c8cf",
+      "duration_ms": 300,
+      "status": "placeholder"
+    },
+    {
+      "id": "time",
+      "sym": "⧗",
+      "class": "entity",
+      "gloss": [
+        "time",
+        "duration"
+      ],
+      "prompt": "sand pouring briefly",
+      "seed": 1564253156,
+      "file": "roots/time.wav",
+      "sha256": "f0f8dc3e16dabd025cdf7035c56121c26a99415cc9e21d3862ff2eaa5be0aa0b",
+      "duration_ms": 420,
+      "status": "placeholder"
+    },
+    {
+      "id": "other",
+      "sym": "◇",
+      "class": "entity",
+      "gloss": [
+        "other",
+        "not self"
+      ],
+      "prompt": "distant rustle, filtered",
+      "seed": 3363671541,
+      "file": "roots/other.wav",
+      "sha256": "224d3f1a3dcbb9e16a24bcc2af58e502937f77b51ce84fcc78b0de81ef4279f9",
+      "duration_ms": 420,
+      "status": "placeholder"
+    }
+  ]
+}

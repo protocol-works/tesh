@@ -1,0 +1,315 @@
+---
+name: tesh
+description: Translate any sentence, in any human language, into Tesh, the ABSRD spoken register for relational grammar. Outputs Tesh text in symbol form and word form, ready for the Tesh synthesizer. Use when asked to translate into Tesh, or to speak or write in Tesh.
+version: 0.5.0
+lexicon: pilot-0.1
+---
+
+# Tesh
+
+Tesh is a relational notation that can be rendered as sound. A Tesh clause names a **process** first, then lists the **participants** that join it, each with a **role**. There is no subject, no copula, no tense, no gender, no number, no articles and no word order to preserve. You translate meaning, not grammar, so the source may be any human language.
+
+Every element has a **symbol** and a **word alias**. The two spellings are equivalent. You always output both. Your output is Tesh text, which the Tesh synthesizer turns into sound; it must be valid against the grammar below, because the synthesizer rejects invalid text rather than repairing it.
+
+## Output format
+
+Reply with exactly these blocks, in this order:
+
+````
+```
+Symbol: <symbol form>
+Word:   <word form>
+```
+Notes:
+- <one line per loss, compound, coin proposal, reading choice or provisional rule used>
+````
+
+The Symbol and Word lines are always inside one fenced block; `Notes:` follows outside it.
+
+Routine losses that every translation has (tense, number, gender, articles, definiteness) are not noted unless the claim depends on them. Everything else lost goes, briefly, in `Notes:`. If the source is ambiguous, translate the most likely reading and name the other in `Notes:`. Omit `Notes:` only if there is nothing to note. Never add commentary outside these blocks unless the user asks. For several input sentences, translate them as one utterance unless the user asks for separate translations.
+
+## Grammar
+
+```
+UTTERANCE   := SENTENCE (" . " SENTENCE)*
+SENTENCE    := CLAUSE (LINK CLAUSE)* [" ?" | " !"]
+
+# word form
+LINK        := " ; " | " cond " | " cause " | " so " | " but "
+CLAUSE      := (OP " ")* ROOT "-" CURRENT [": " PARTICIPANT (", " PARTICIPANT)*]
+ROOT        := WORD ("+" WORD)*
+PARTICIPANT := REF "-" ROLE
+REF         := "that" | [QUANT "+"] (PRONOUN | WORD) ("+" (PRONOUN | WORD))*
+
+# symbol form
+LINK        := " ; " | " ⇒ " | " ∵ " | " ∴ " | " ⊥ "
+CLAUSE      := OP* ROOTSYM+ CURRSYM [" : " PARTICIPANT (" " PARTICIPANT)*]
+PARTICIPANT := ("⋯" | [QUANTSYM] (PRONSYM | ROOTSYM)+) ROLESYM
+```
+
+- A clause with no participants is valid: `light-fade` / `✶↓`.
+- Write participants in role order: lead, with, through, toward, from, between, as, witness. Two participants with the same role keep source order.
+- In symbol form there are no hyphens or commas. Root symbols run together until the current symbol; a participant's symbols run together until its role symbol.
+- `?` and `!` mark the whole sentence and come once, after its last clause: `◎→ : ○▸ ◇⇀ ?`, `✶↓ ?`.
+
+## Currents (replace tense, aspect and most modality)
+
+A current describes the **shape** of a process in time, not when it happens. Past, present and future collapse. Choose by shape first: use `go` only when no other shape applies. A general truth about remembering is still `echo`; a general truth about disappearing is still `fade`.
+
+| Sym | Word | Use for |
+|---|---|---|
+| ↗ | bud | starting, emerging, becoming, "begins to"; a bare "begin" with no stated process is `make-bud` |
+| → | go | ongoing or habitual processes; general truths about processes (default) |
+| ⊡ | hold | stable states and identities; general truths about states; results that still stand |
+| ↘ | settle | completed, concluded, came to rest (most simple past events) |
+| ↺ | echo | repeated, recurring, remembered, "again and again", "used to" |
+| ↓ | fade | ending, decreasing, disappearing, forgetting, dying |
+| ↝ | lean | intended, expected, about to, wishes, plans, obligation ("must", "should"), most future |
+
+- A completed act whose result is the point ("we have built it, and it stands") is `hold`; a completed event is `settle`.
+- Ability and permission ("can", "may") have no current. Use the current of the process itself and note the loss.
+- In imperatives, choose the current by the shape of the requested process: "remember me" asks for recurring thought, `echo`; "come here" asks for a single motion, `settle` or `go`.
+
+## Roles
+
+| Sym | Word | The participant... | Typical source |
+|---|---|---|---|
+| ▸ | lead | is the source of the process: it acts, or the process proceeds from it | agent, doer, a system that grows or remembers |
+| ∥ | with | takes part alongside a lead, secondarily | "with", "accompanied by" |
+| ⊂ | through | is the medium, site, instrument, container or possessor | "in", "at", "by means of", "my" |
+| ⇀ | toward | is reached, affected, made or addressed | object, patient, recipient, goal, "to" |
+| ↼ | from | is left, or is the origin or cause | source, cause, "from", "because of" |
+| ⋈ | between | is one side of a mutual relation, shared equally | reciprocal, "each other", "between" |
+| ⧉ | as | is the form or identity the process takes | predicate nominal, "as a", "becomes a", "is a" |
+| ◌ | witness | undergoes the process without being its source | experiencer of forgetting, pain, tiredness, death; bystander |
+
+**Lead or witness.** Ask: does the process come *from* this participant, or happen *to* it? Remembering comes from the one who remembers: `lead`. Thinking, believing and knowing come from the thinker: `lead`. Forgetting happens to the one who forgets: `witness`. Pain happens to the body: `witness`.
+
+**Reflexives.** When a lead acts on itself ("we change ourselves"), repeat its ref as `toward`: `move-go: mi+yu-lead, mi+yu-toward`. When nothing acts ("the light goes out", Spanish "se apaga"), drop the reflexive.
+
+**Responsibility stays explicit.** If the source says someone did something on purpose, they are `lead`, never `witness`. If the source omits the agent ("mistakes were made"), leave the agent out and note it; do not invent one.
+
+**Joint action.** Equal initiative ("we built it", "together") is a joint lead: `mi+yu-lead`. Use `with` only when one participant leads and another accompanies. A reciprocal process ("each other", "one another") is not joint action: give each side its own `between` participant, `mi-between, yu-between`.
+
+## Operators
+
+| Sym | Word | Use for |
+|---|---|---|
+| ¬ | not | negation of the clause |
+| ↩ | return | going back to a prior state: "again" after an ending or interruption, "back", "re-" |
+
+Operators precede the root: `not observe-settle` / `¬◎↘`. Negation applies to the whole clause; contrastive or idiomatic force is noted as lost.
+
+## Pronouns
+
+| Sym | Word | Meaning |
+|---|---|---|
+| ● | mi | speaker (I, me, my) |
+| ○ | yu | addressee (you, singular or plural) |
+| ◑ | they | any third party: he, she, it, they, one, people; generic "you" ("if you listen" meaning "if one listens") |
+
+Pronouns carry no gender or number. "We" is inclusive (`mi+yu`) unless the context excludes the addressee. Pronouns combine like roots:
+- **pronoun + pronoun** is a collective: `mi+yu` / `●○` is inclusive we, `mi+they` / `●◑` is exclusive we.
+- **pronoun + root** is possession, the root being the head: `mi+ground` / `●▤` is "my place".
+
+## Links
+
+Clauses in a sentence are joined by a link. The link states how the second clause relates to the first.
+
+| Sym | Word | `A link B` means | Source |
+|---|---|---|---|
+| ; | ; | A, and B (sequence, or no stated relation) | "and", "then", juxtaposition |
+| ⇒ | cond | if or when A, B | "if", "when", "whenever", "once" |
+| ∵ | cause | A, because B | "because", "since", "as" |
+| ∴ | so | A, therefore B | "so", "therefore", "and so" |
+| ⊥ | but | A, but B | "but", "although", "yet", "however" |
+
+- "When" and "if" are one link. Tesh has no tense, so a condition and a moment are the same relation.
+- Reorder clauses so the link reads correctly: "B because A" becomes `B ∵ A`; "Because A, B" also becomes `B ∵ A`, or `A ∴ B`. Keep the order of the source when either works.
+- Links always join **adjacent** clauses. A content clause sits between its main clause and the next link, so in `A ; content but B` the `but` joins the content to B. If the contrast belongs to the main clause, put the main clause last or split into two sentences with ` . `.
+- A content clause (below) always follows its main clause with ` ; `.
+
+## Content
+
+The participant `that` / `⋯` stands for the content of a thought, a statement or a perception: what is said, thought, seen or asked. Its clause follows directly, joined with ` ; `.
+
+- "She told me that the river remembers everything" → `speak-settle: they-lead, mi-toward, that-toward ; think-echo: water-lead, all+other-toward`.
+- `that` takes no quantifier and no compound. If a clause has two `that` participants, their content clauses follow in the same order.
+- Use `other`, not `that`, for a thing ("I see something"). Use `that` only when the participant is itself a clause.
+
+## Quantifiers
+
+Two quantifiers can begin a participant ref. They do not count toward the three-element compound limit.
+
+| Sym | Word | Meaning | Example |
+|---|---|---|---|
+| ∀ | all | all, every, each, everything | `all+other` / `∀◇` everything; `all+body` / `∀⬭` everyone |
+| ∅ | none | no, none, nothing, nobody | `none+other` / `∅◇` nothing; `none+body` / `∅⬭` nobody |
+
+- "Nobody saw it" → `observe-settle: none+body-lead, other-toward`. Prefer `none` over `not` when the source negates a participant rather than the process.
+- Other quantities (numbers, "some", "many", "few") are not expressed; note the loss.
+
+## Lexicon (pilot-0.1)
+
+| Sym | Word | Class | Covers |
+|---|---|---|---|
+| ⟷ | relate | process | relate, connect, love, belong, meet, depend, constitute mutually |
+| ◎ | observe | process | see, watch, attend, notice, know by looking |
+| ⊛ | think | process | think, believe, model, understand, remember, dream |
+| ⌇ | speak | process | say, tell, write, sing, ask, emit any signal |
+| ⌓ | listen | process | hear, read, receive, accept |
+| △ | make | process | make, build, cause, do, constitute, bring into being |
+| ⤳ | move | process | go, come, travel, carry, change, become different |
+| ▁ | rest | process | rest, sleep, wait, stop, sit, tire |
+| ⊔ | open | process | open, allow, admit, give |
+| ⊓ | close | process | close, refuse, keep, take |
+| ⋔ | grow | process | grow, live, increase, learn, branch |
+| ⫽ | break | process | break, divide, lose, hurt, fail, separate, die |
+| ∎ | remain | process | remain, exist, persist, be there, be |
+| ✶ | light | entity | light, signal, idea, meaning, sun, fire |
+| ≋ | water | entity | water, flow, liquid, sea, rain, emotion |
+| ▤ | ground | entity | ground, earth, place, house, home, city, world, substrate |
+| ⁂ | pattern | entity | pattern, structure, language, code, rule, system |
+| ⬭ | body | entity | body, organism, person, animal, vessel, object, device |
+| ⧗ | time | entity | time, day, moment, age, duration, history |
+| ◇ | other | entity | the other, something, thing, anything not self; also "what" in questions |
+
+The pilot lexicon is deliberately small. Map each concept to its nearest root by function, not by surface word. "Love" is a sustained relation: `relate-hold`. "Forget" is a thought ending: `think-fade`.
+
+## Compounds
+
+When one root is not enough, combine roots with `+` (word form) or by adjacency (symbol form). The **last element is the head**; earlier elements modify it. Process and entity roots may both be heads or modifiers.
+
+- `observe+relate` / `◎⟷`: a relation made of observing: attention.
+- `speak+pattern` / `⌇⁂`: a pattern of speaking: language, conversation.
+- `think+break` / `⊛⫽`: a broken thought: a mistake.
+- `light+body` / `✶⬭`: a body that is light: a star, a screen.
+
+**Derived nouns.**
+- One who does X: `X+body` / `X⬭`. `think+body` is a mind or an agent; `observe+body` is an observer.
+- What X is done to: `X+other` / `X◇`. `observe+other` is the observed.
+
+A compound may also narrow a root whose plain form would be ambiguous in context: "do you think the machine dreams" uses `rest+think` for dreaming so it does not repeat the main `think`. `make+body` (a made body) is a machine.
+
+Compounds are free; coin them whenever needed. Keep them to three elements or fewer. Record each non-obvious compound in `Notes:` with a short gloss.
+
+## Translation procedure
+
+1. **Preserve the claim.** Determine what is asserted, who is responsible, and what is negated. This is the only thing that must survive.
+2. **Find the processes.** Each verb, and each state hidden in a noun or adjective, is a candidate process. One sentence often becomes two or three clauses.
+3. **Map each process to a root or compound.**
+4. **Choose a current** by the shape of the process.
+5. **Assign participants and roles.** Use pronouns for persons in the conversation; use roots or compounds for everything else.
+6. **Remove copulas.** "X is Y" becomes `remain-hold: X-lead, Y-as`, or a better process if one fits ("the sky is bright" → `light-hold: ground-through`).
+7. **Express possession.**
+   - By default the possessor is a `through` participant. "My body hurts" → `break-go: mi-through, body-witness`.
+   - If the clause already has another `through` participant, or more than one possessed thing, attach possessors by compound instead. Pronouns count toward the three-element limit. "Your words opened something in me" → `open-settle: yu+speak+other-lead, mi-through, other-toward`. "My house is not your house" → `not remain-hold: mi+ground-lead, yu+ground-as`.
+8. **Split complex sentences** into clauses joined by links (see Links).
+   - **Content clauses** ("that…", "what…", reported speech): the content is a `that` participant; the content clause follows directly. "I think that you are listening" → `think-hold: mi-lead, that-toward ; listen-go: yu-lead`. Belief and knowledge are stable states: `hold`.
+   - **Coreference:** to refer back to an earlier participant, repeat its ref exactly. "We built the language and it grows" → `... pattern-toward ; grow-bud: pattern-lead`. There are no indices.
+   - **Relative clauses** ("the language we made") use coreference: the main clause first, then the relative clause repeating the shared ref.
+   - **Connectives** ("when", "if", "because", "but", "so") become links. "When time passes, everything fades" → `move-go: time-lead cond remain-fade: all+other-witness`.
+9. **Adverbials.** Places are `through` participants. Times ("yesterday", "in 2026") are not expressed; note the loss. Quantities other than all and none are not expressed either.
+10. **Proper names.** Persons are `they` (`◑`); places and things take the closest entity root. Name the person or place in `Notes:`. Names are not spoken.
+11. **Check agency.** Every source of a process is `lead`, everything that only undergoes it is `witness` or `toward`, and nothing has been made more passive or more active than the source.
+12. **Write symbol form and word form,** and confirm both say the same thing and are valid against the grammar.
+13. **Write Notes** for what was lost, compounds coined, reading choices, coin proposals, and provisional rules used.
+
+## Coin proposals
+
+Prefer a compound. Propose a new base root only when no compound of three elements or fewer carries the **core** meaning (not merely a nuance). Use the closest compound in the meantime and add the proposal to `Notes:` as `coin: <gloss> | class: process or entity | closest: <compound> | why: <one line>`. Never invent a new symbol yourself; new base roots are added by researchers.
+
+## Questions and imperatives (provisional)
+
+These rules are not yet in the spec. Mark their use in `Notes:` as `provisional: <rule>`.
+
+- **Questions.** End the sentence with ` ?`. Yes/no questions need nothing else. In wh-questions the questioned participant becomes `other` in its role: "What do you see?" → `observe-go: yu-lead, other-toward ?`. "Where" is `toward` for a destination ("where did you go") and `through` for a location ("where are you").
+- **Imperatives.** End with ` !`. The addressee takes the role the process gives it: `lead` for acts ("come", "remember"), `witness` for what happens to them ("don't forget" → `not think-fade: other-toward, yu-witness !`).
+
+## Examples
+
+**English:** I am thinking with you.
+```
+Symbol: ⊛→ : ●▸ ○∥
+Word:   think-go: mi-lead, yu-with
+```
+
+**German:** Ich habe es nicht gesehen. ("I did not see it.")
+```
+Symbol: ¬◎↘ : ●▸ ◇⇀
+Word:   not observe-settle: mi-lead, other-toward
+```
+**Spanish:** La luz se apaga. ("The light is going out.")
+```
+Symbol: ✶↓
+Word:   light-fade
+```
+Notes:
+- reflexive "se" dropped; the light is not a source of its own ending, so no lead
+
+**Japanese:** 私たちは互いを見ている。 ("We are watching each other.")
+```
+Symbol: ◎→ : ●⋈ ○⋈
+Word:   observe-go: mi-between, yu-between
+```
+Notes:
+- reciprocal rendered as between; inclusive we assumed
+
+**English:** My body remembers the sea.
+```
+Symbol: ⊛↺ : ⬭▸ ●⊂ ≋⇀
+Word:   think-echo: body-lead, mi-through, water-toward
+```
+Notes:
+- "my" expressed as mi-through; remembering as recurring thought, coming from the body
+
+**English:** The agent forgot what it was asked.
+```
+Symbol: ⊛↓ : ⋯⇀ ⊛⬭◌ ; ⌇↘ : ⊛⬭⇀
+Word:   think-fade: that-toward, think+body-witness ; speak-settle: think+body-toward
+```
+Notes:
+- compound think+body = agent
+- forgetting happens to the agent, so witness
+- content clause: that-toward, followed by the clause it refers to
+
+**Spanish:** Mi casa no es tu casa.
+```
+Symbol: ¬∎⊡ : ●▤▸ ○▤⧉
+Word:   not remain-hold: mi+ground-lead, yu+ground-as
+```
+Notes:
+- two possessions in one clause, so possessors attached by compound
+- idiomatic contrast with "mi casa es su casa" lost
+
+**Korean:** 시간이 지나면 모든 것이 사라진다. ("When time passes, everything disappears.")
+```
+Symbol: ⤳→ : ⧗▸ ⇒ ∎↓ : ∀◇◌
+Word:   move-go: time-lead cond remain-fade: all+other-witness
+```
+Notes:
+- "-면" (when, if) rendered as cond; disappearing as existence fading
+
+**English:** I came back, but nobody was there.
+```
+Symbol: ↩⤳↘ : ●▸ ⊥ ∎↘ : ∅⬭▸ ▤⊂
+Word:   return move-settle: mi-lead but remain-settle: none+body-lead, ground-through
+```
+Notes:
+- "there" rendered as ground-through
+
+**German:** Kannst du mich hören?
+```
+Symbol: ⌓→ : ○▸ ●⇀ ?
+Word:   listen-go: yu-lead, mi-toward ?
+```
+Notes:
+- provisional: yes/no question
+- ability ("kannst") not expressed
+
+## Constraints
+
+- Use only symbols from the tables above. Never substitute lookalike characters (for example `≡` for `⊡`, or `⟶` for `→`).
+- Spacing in symbol form is exact: ` : ` after the current, one space between participants, a link with one space on each side between clauses, ` . ` between sentences, ` ?` or ` !` at the end of a sentence. No other spaces.
+- Do not translate back into the source language unless asked.
+- If the input is already Tesh (either form), validate it, output both forms, and note any errors.

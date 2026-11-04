@@ -1,0 +1,96 @@
+import { describe, expect, test } from "bun:test";
+import { parse, format, render, TeshError } from "../src/index";
+import { loadBank } from "../src/bank";
+
+const pairs: [string, string][] = [
+  ["◎⟷⊡ : ●⋈ ○⋈", "observe+relate-hold: mi-between, yu-between"],
+  ["✶↓", "light-fade"],
+  ["¬◎↘ : ●▸ ◇⇀", "not observe-settle: mi-lead, other-toward"],
+  ["⤳→ : ⧗▸ ⇒ ∎↓ : ∀◇◌", "move-go: time-lead cond remain-fade: all+other-witness"],
+  ["⌇↘ : ◑▸ ●⇀ ⋯⇀ ; ⊛↺ : ≋▸ ∀◇⇀", "speak-settle: they-lead, mi-toward, that-toward ; think-echo: water-lead, all+other-toward"],
+  ["↩⤳↘ : ●▸ ⊥ ∎↘ : ∅⬭▸ ▤⊂", "return move-settle: mi-lead but remain-settle: none+body-lead, ground-through"],
+  ["⌓→ : ○▸ ●⇀ ?", "listen-go: yu-lead, mi-toward ?"],
+  ["¬⊛↓ : ◇⇀ ○◌ !", "not think-fade: other-toward, yu-witness !"],
+  ["¬∎⊡ : ●▤▸ ○▤⧉", "not remain-hold: mi+ground-lead, yu+ground-as"],
+  ["⊛→ : ●▸ ○∥ . ✶↓", "think-go: mi-lead, yu-with . light-fade"],
+];
+
+describe("parse and format", () => {
+  for (const [sym, word] of pairs) {
+    test(word, () => {
+      const a = parse(sym);
+      const b = parse(word);
+      expect(a).toEqual(b);
+      expect(format(a, "sym")).toBe(sym);
+      expect(format(a, "word")).toBe(word);
+    });
+  }
+});
+
+describe("invalid text is rejected", () => {
+  const bad: [string, RegExp][] = [
+    ["◎→ : ○⇀ ●▸", /out of order/],
+    ["think-go: mi-lead, yu-wit", /unknown role/],
+    ["fly-go", /not a root/],
+    ["mi-go", /pronouns cannot be processes/],
+    ["⊛→ : ●▸ ⋯⇀", /no content clause/],
+    ["⊛→ : ●▸ ⋯⇀ ⇒ ✶↓", /must follow with/],
+    ["relate+make+open+close-go", /limit is 3/],
+    ["observe-go: other+all-toward", /must begin/],
+    ["observe-go: all+that-toward", /takes no quantifier/],
+    ["◎ : ●▸", /not a root symbol/],
+    ["", /empty/],
+  ];
+  for (const [text, re] of bad) {
+    test(JSON.stringify(text), () => {
+      expect(() => parse(text)).toThrow(TeshError);
+      expect(() => parse(text)).toThrow(re);
+    });
+  }
+});
+
+describe("render", () => {
+  const bank = loadBank();
+  test("deterministic, normalized, stereo and mono", () => {
+    const a = render("◎⟷⊡ : ●⋈ ○⋈", { bank });
+    const b = render("observe+relate-hold: mi-between, yu-between", { bank });
+    expect(a.length).toBe(2);
+    expect(a[0]).toEqual(b[0]);
+    const peak = Math.max(...a.map((ch) => ch.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
+    expect(peak).toBeCloseTo(0.8913, 3);
+    const m = render("✶↓", { bank, channels: 1 });
+    expect(m.length).toBe(1);
+  });
+  test("every pair renders", () => {
+    for (const [sym] of pairs) expect(render(sym, { bank })[0].length).toBeGreaterThan(4800);
+  });
+});
+
+describe("golden vectors", () => {
+  const { readFileSync } = require("node:fs") as typeof import("node:fs");
+  const { join } = require("node:path") as typeof import("node:path");
+  const { decodeWav } = require("../src/wav") as typeof import("../src/wav");
+  const dir = join(import.meta.dir, "..", "..", "vectors");
+  const spec = JSON.parse(readFileSync(join(dir, "cases.json"), "utf8"));
+  const bank = loadBank();
+  for (const c of spec.cases) {
+    test(`${c.id} ${c.text}`, () => {
+      expect(parse(c.text)).toEqual(c.ir);
+      expect(parse(c.word)).toEqual(c.ir);
+      for (const [ch, name] of [[2, "stereo"], [1, "mono"]] as const) {
+        const ref = decodeWav(readFileSync(join(dir, `${c.id}-${name}.wav`))).channels;
+        const out = render(c.text, { bank, channels: ch });
+        expect(out.length).toBe(ref.length);
+        out.forEach((o, k) => {
+          expect(o.length).toBe(ref[k].length);
+          let d = 0, r = 0;
+          for (let i = 0; i < o.length; i++) {
+            d += (o[i] - ref[k][i]) ** 2;
+            r += ref[k][i] ** 2;
+          }
+          expect(10 * Math.log10(d / r)).toBeLessThanOrEqual(spec.max_residual_db);
+        });
+      }
+    });
+  }
+});

@@ -1,7 +1,7 @@
 {
   "lexicon": "pilot-0.1",
   "sample_rate": 48000,
-  "prompt_suffix": "isolated, one shot, dry, mono, no reverb, no music, no voice",
+  "prompt_suffix": "isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
   "roots": [
     {
       "id": "relate",
@@ -12,13 +12,51 @@
         "connect"
       ],
       "note": "A3",
-      "f0_hz": 220,
-      "prompt": "two sustained tones beating slowly against each other",
-      "seed": 1630855052,
+      "f0_hz": 267.038,
+      "prompt": "two detuned metal drones grinding against each other",
+      "seed": 79279,
       "file": "roots/relate.wav",
-      "sha256": "d218ab682822ecbc6c8f3df908a3fc2911d3a308743eb71f4234ba624c9e1367",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "fc83a35e9dc809429b2028a11b7872818438bd9804b458e534bb1852f8750c6c",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "split",
+        "hz": 900
+      },
+      "candidates": [
+        {
+          "seed": 71360,
+          "duration_ms": 700,
+          "f0_raw_hz": 273.178,
+          "clarity": 0.756,
+          "f0_folded_hz": 273.178
+        },
+        {
+          "seed": 79279,
+          "duration_ms": 700,
+          "f0_raw_hz": 133.519,
+          "clarity": 0.644,
+          "f0_folded_hz": 267.038
+        },
+        {
+          "seed": 87198,
+          "duration_ms": 700,
+          "f0_raw_hz": 275.647,
+          "clarity": 0.548,
+          "f0_folded_hz": 275.647
+        },
+        {
+          "seed": 95117,
+          "duration_ms": 700,
+          "f0_raw_hz": 269.64,
+          "clarity": 0.73,
+          "f0_folded_hz": 269.64
+        }
+      ],
+      "prompt_full": "two detuned metal drones grinding against each other, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "observe",
@@ -29,13 +67,50 @@
         "attend"
       ],
       "note": "D4",
-      "f0_hz": 293.664768,
-      "prompt": "single soft glass resonance, slow swell",
-      "seed": 2263805663,
+      "f0_hz": 244.41,
+      "prompt": "bowed glass tone with harsh upper overtones",
+      "seed": 36220,
       "file": "roots/observe.wav",
-      "sha256": "36b7d374d7476bc27be7ba4745f4f94a813f38b96959571662cb9a5e7dede782",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "b2e4be43f2be34cbcddf9e133dedc4d0444a302c4853dd053b23f1bbdd78f4c2",
+      "duration_ms": 587,
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "candidates": [
+        {
+          "seed": 28301,
+          "duration_ms": 536,
+          "f0_raw_hz": 653.23,
+          "clarity": 0.97,
+          "f0_folded_hz": 326.615
+        },
+        {
+          "seed": 36220,
+          "duration_ms": 587,
+          "f0_raw_hz": 977.638,
+          "clarity": 0.979,
+          "f0_folded_hz": 244.41
+        },
+        {
+          "seed": 44139,
+          "duration_ms": 505,
+          "f0_raw_hz": 980.183,
+          "clarity": 0.987,
+          "f0_folded_hz": 245.046
+        },
+        {
+          "seed": 52058,
+          "duration_ms": 448,
+          "f0_raw_hz": 978.527,
+          "clarity": 0.987,
+          "f0_folded_hz": 244.632
+        }
+      ],
+      "prompt_full": "bowed glass tone with harsh upper overtones, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "think",
@@ -46,13 +121,106 @@
         "model"
       ],
       "note": "C4",
-      "f0_hz": 261.625565,
-      "prompt": "muffled granular flutter around a low hum",
-      "seed": 2093468251,
+      "f0_hz": 293.249,
+      "prompt": "rapid stuttering digital clicks over a low pulse",
+      "seed": 28781,
       "file": "roots/think.wav",
-      "sha256": "5cab8dd53b0d555a82fed9589b6bb2cb42c07e8622fe44ce63b7a67ad7f3bd23",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "aef6c9c14d5d4f2a9db6214e514f3dd0d4a52896fd3591984f5223bd2d29213e",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "orbit",
+        "hz": 0.8,
+        "depth": 0.5
+      },
+      "candidates": [
+        {
+          "seed": 89185,
+          "duration_ms": 700,
+          "f0_raw_hz": 276.809,
+          "clarity": 0.122,
+          "f0_folded_hz": 276.809
+        },
+        {
+          "seed": 97104,
+          "duration_ms": 695,
+          "f0_raw_hz": 270.444,
+          "clarity": 0.186,
+          "f0_folded_hz": 270.444
+        },
+        {
+          "seed": 5024,
+          "duration_ms": 687,
+          "f0_raw_hz": 429.792,
+          "clarity": 0.174,
+          "f0_folded_hz": 214.896
+        },
+        {
+          "seed": 12943,
+          "duration_ms": 686,
+          "f0_raw_hz": 281.955,
+          "clarity": 0.247,
+          "f0_folded_hz": 281.955
+        },
+        {
+          "seed": 20862,
+          "duration_ms": 650,
+          "f0_raw_hz": 413.192,
+          "clarity": 0.263,
+          "f0_folded_hz": 206.596
+        },
+        {
+          "seed": 28781,
+          "duration_ms": 700,
+          "f0_raw_hz": 293.249,
+          "clarity": 0.202,
+          "f0_folded_hz": 293.249
+        }
+      ],
+      "prompt_full": "rapid stuttering digital clicks over a low pulse, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 5,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "distorted granular buzz around a low hum, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 89185,
+              "duration_ms": 700,
+              "f0_raw_hz": 1215.19,
+              "clarity": 0.738,
+              "f0_folded_hz": 303.797
+            },
+            {
+              "seed": 97104,
+              "duration_ms": 700,
+              "f0_raw_hz": 1215.19,
+              "clarity": 0.51,
+              "f0_folded_hz": 303.797
+            },
+            {
+              "seed": 5024,
+              "duration_ms": 700,
+              "f0_raw_hz": 1185.185,
+              "clarity": 0.694,
+              "f0_folded_hz": 296.296
+            },
+            {
+              "seed": 12943,
+              "duration_ms": 700,
+              "f0_raw_hz": 1185.185,
+              "clarity": 0.671,
+              "f0_folded_hz": 296.296
+            }
+          ],
+          "pick": 3,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 296.296,
+          "sha256": "4feff7ccfd2802af83e9645d0364b0185d03134a82abedec694ff4d0efb4a454"
+        }
+      ]
     },
     {
       "id": "speak",
@@ -63,13 +231,52 @@
         "say"
       ],
       "note": "E4",
-      "f0_hz": 329.627557,
-      "prompt": "short breathy tone blown across a bottle",
-      "seed": 2725776009,
+      "f0_hz": 375.999,
+      "prompt": "overdriven reed tone, short and nasal",
+      "seed": 11186,
       "file": "roots/speak.wav",
-      "sha256": "6f48dd318c5ab4524213147ec3dc40a54c2ad5f1da3e0b5489797620eba3697e",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "ec850af68c92d7d6958000444370a8aef160b03e1a7167a3710ab10dc966abe6",
+      "duration_ms": 407,
+      "status": "generated",
+      "space": {
+        "type": "drift",
+        "from": 0,
+        "to": 0.8
+      },
+      "candidates": [
+        {
+          "seed": 3267,
+          "duration_ms": 700,
+          "f0_raw_hz": 340.796,
+          "clarity": 0.799,
+          "f0_folded_hz": 340.796
+        },
+        {
+          "seed": 11186,
+          "duration_ms": 407,
+          "f0_raw_hz": 94,
+          "clarity": 0.807,
+          "f0_folded_hz": 375.999
+        },
+        {
+          "seed": 19105,
+          "duration_ms": 648,
+          "f0_raw_hz": 172.358,
+          "clarity": 0.476,
+          "f0_folded_hz": 344.715
+        },
+        {
+          "seed": 27024,
+          "duration_ms": 700,
+          "f0_raw_hz": 345.375,
+          "clarity": 0.792,
+          "f0_folded_hz": 345.375
+        }
+      ],
+      "prompt_full": "overdriven reed tone, short and nasal, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "listen",
@@ -80,13 +287,52 @@
         "hear"
       ],
       "note": "G3",
-      "f0_hz": 195.997718,
-      "prompt": "hollow inward resonance, quiet",
-      "seed": 993752742,
+      "f0_hz": 259.777,
+      "prompt": "hollow metallic resonance, inward, rough",
+      "seed": 62679,
       "file": "roots/listen.wav",
-      "sha256": "4aa9806c64c78a96a65b70c2db1a035a1d6f6a1d8f414e3619a0d1baf5dd5603",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "d3ee790de175c5e1b695f143022f6dec0179637046952d78c79bf52b54f8204e",
+      "duration_ms": 694,
+      "status": "generated",
+      "space": {
+        "type": "drift",
+        "from": 0.8,
+        "to": 0
+      },
+      "candidates": [
+        {
+          "seed": 62679,
+          "duration_ms": 694,
+          "f0_raw_hz": 1039.108,
+          "clarity": 0.439,
+          "f0_folded_hz": 259.777
+        },
+        {
+          "seed": 70598,
+          "duration_ms": 700,
+          "f0_raw_hz": 1035.702,
+          "clarity": 0.345,
+          "f0_folded_hz": 258.925
+        },
+        {
+          "seed": 78517,
+          "duration_ms": 671,
+          "f0_raw_hz": 1056.488,
+          "clarity": 0.373,
+          "f0_folded_hz": 264.122
+        },
+        {
+          "seed": 86436,
+          "duration_ms": 700,
+          "f0_raw_hz": 335.105,
+          "clarity": 0.358,
+          "f0_folded_hz": 167.553
+        }
+      ],
+      "prompt_full": "hollow metallic resonance, inward, rough, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "make",
@@ -97,13 +343,104 @@
         "form"
       ],
       "note": "A4",
-      "f0_hz": 440,
-      "prompt": "small wooden mallet on a tuned block",
-      "seed": 3784070831,
+      "f0_hz": 483.759,
+      "prompt": "heavy anvil strike, low metallic clang",
+      "seed": 48267,
       "file": "roots/make.wav",
-      "sha256": "60a0e7daa4e84c2c8e9c583188b7fc34d7a41fd9cdc55fa05520f60d6d6f9511",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "70c3ccaaf3076908bed1e6c6a4779191b4e49bb5690b713b3a92ec87d4c34a07",
+      "duration_ms": 325,
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "candidates": [
+        {
+          "seed": 8672,
+          "duration_ms": 301,
+          "f0_raw_hz": 489.681,
+          "clarity": 0.362,
+          "f0_folded_hz": 489.681
+        },
+        {
+          "seed": 16591,
+          "duration_ms": 700,
+          "f0_raw_hz": 172.281,
+          "clarity": 0.369,
+          "f0_folded_hz": 344.561
+        },
+        {
+          "seed": 24510,
+          "duration_ms": 309,
+          "f0_raw_hz": 261.534,
+          "clarity": 0.192,
+          "f0_folded_hz": 523.068
+        },
+        {
+          "seed": 32429,
+          "duration_ms": 331,
+          "f0_raw_hz": 487.015,
+          "clarity": 0.367,
+          "f0_folded_hz": 487.015
+        },
+        {
+          "seed": 40348,
+          "duration_ms": 348,
+          "f0_raw_hz": 239.585,
+          "clarity": 0.212,
+          "f0_folded_hz": 479.171
+        },
+        {
+          "seed": 48267,
+          "duration_ms": 325,
+          "f0_raw_hz": 483.759,
+          "clarity": 0.39,
+          "f0_folded_hz": 483.759
+        }
+      ],
+      "prompt_full": "heavy anvil strike, low metallic clang, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 5,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "hammer on a tuned steel bar, ringing, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 8672,
+              "duration_ms": 667,
+              "f0_raw_hz": 666.493,
+              "clarity": 0.458,
+              "f0_folded_hz": 333.246
+            },
+            {
+              "seed": 16591,
+              "duration_ms": 517,
+              "f0_raw_hz": 675.116,
+              "clarity": 0.498,
+              "f0_folded_hz": 337.558
+            },
+            {
+              "seed": 24510,
+              "duration_ms": 660,
+              "f0_raw_hz": 667.691,
+              "clarity": 0.416,
+              "f0_folded_hz": 333.846
+            },
+            {
+              "seed": 32429,
+              "duration_ms": 576,
+              "f0_raw_hz": 856.143,
+              "clarity": 0.436,
+              "f0_folded_hz": 428.071
+            }
+          ],
+          "pick": 1,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 337.558,
+          "sha256": "e07def89d0056d785a974c145a5b829d05d2f6deec9f8e5d741077b0220f9532"
+        }
+      ]
     },
     {
       "id": "move",
@@ -115,13 +452,52 @@
         "change"
       ],
       "note": "D3",
-      "f0_hz": 146.832384,
-      "prompt": "brief bowed string glide",
-      "seed": 407568404,
+      "f0_hz": 123.655,
+      "prompt": "scraped string glide with grit",
+      "seed": 88317,
       "file": "roots/move.wav",
-      "sha256": "ab901152ec7551769e5713097abfa3f435dac6495b2dd2ecfc767ffc673ab9b7",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "5ffe9845e163ffc2dc3e84dc4bf6e0ff879daa0c2e44c0cd9fcaeef4e5b7be68",
+      "duration_ms": 521,
+      "status": "generated",
+      "space": {
+        "type": "drift",
+        "from": -0.9,
+        "to": 0.9
+      },
+      "candidates": [
+        {
+          "seed": 72479,
+          "duration_ms": 700,
+          "f0_raw_hz": 969.502,
+          "clarity": 0.309,
+          "f0_folded_hz": 121.188
+        },
+        {
+          "seed": 80398,
+          "duration_ms": 662,
+          "f0_raw_hz": 728.601,
+          "clarity": 0.175,
+          "f0_folded_hz": 182.15
+        },
+        {
+          "seed": 88317,
+          "duration_ms": 521,
+          "f0_raw_hz": 494.618,
+          "clarity": 0.311,
+          "f0_folded_hz": 123.655
+        },
+        {
+          "seed": 96236,
+          "duration_ms": 700,
+          "f0_raw_hz": 743.474,
+          "clarity": 0.235,
+          "f0_folded_hz": 185.868
+        }
+      ],
+      "prompt_full": "scraped string glide with grit, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "rest",
@@ -132,13 +508,50 @@
         "pause"
       ],
       "note": "C3",
-      "f0_hz": 130.812783,
-      "prompt": "soft low felt piano note, damped",
-      "seed": 3938270615,
+      "f0_hz": 151.558,
+      "prompt": "low distorted piano note, damped",
+      "seed": 33755,
       "file": "roots/rest.wav",
-      "sha256": "c22f431dd8de606670bd25e25efac4ca8809a43805e27fc3a8130070b1cc4d74",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "fb77eb395322c1bdffc7196e60adcdccb4368cd647e185f3b40cb2d8b8dc96dd",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "candidates": [
+        {
+          "seed": 9998,
+          "duration_ms": 700,
+          "f0_raw_hz": 151.846,
+          "clarity": 0.394,
+          "f0_folded_hz": 151.846
+        },
+        {
+          "seed": 17917,
+          "duration_ms": 700,
+          "f0_raw_hz": 149.932,
+          "clarity": 0.381,
+          "f0_folded_hz": 149.932
+        },
+        {
+          "seed": 25836,
+          "duration_ms": 700,
+          "f0_raw_hz": 1215.19,
+          "clarity": 0.35,
+          "f0_folded_hz": 151.899
+        },
+        {
+          "seed": 33755,
+          "duration_ms": 700,
+          "f0_raw_hz": 151.558,
+          "clarity": 0.417,
+          "f0_folded_hz": 151.558
+        }
+      ],
+      "prompt_full": "low distorted piano note, damped, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 3,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "open",
@@ -149,13 +562,105 @@
         "admit"
       ],
       "note": "G4",
-      "f0_hz": 391.995436,
-      "prompt": "rising resonant filter sweep on a tone",
-      "seed": 3546203337,
+      "f0_hz": 392.573,
+      "prompt": "bright airy synth tone swelling upward",
+      "seed": 38799,
       "file": "roots/open.wav",
-      "sha256": "f29c8c49388484477da6254c3d1f599a21777f0f75ad135585ea1cb60c284be3",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "2877f7db077dd1bbeb16a545b1d2eedcc5da3bda3df047081c068ee6aec0c914",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "wide",
+        "ms": 9
+      },
+      "candidates": [
+        {
+          "seed": 38799,
+          "duration_ms": 700,
+          "f0_raw_hz": 392.573,
+          "clarity": 0.934,
+          "f0_folded_hz": 392.573
+        },
+        {
+          "seed": 46718,
+          "duration_ms": 700,
+          "f0_raw_hz": 983.298,
+          "clarity": 0.972,
+          "f0_folded_hz": 491.649
+        },
+        {
+          "seed": 54637,
+          "duration_ms": 700,
+          "f0_raw_hz": 986.438,
+          "clarity": 0.97,
+          "f0_folded_hz": 493.219
+        },
+        {
+          "seed": 62556,
+          "duration_ms": 700,
+          "f0_raw_hz": 333.605,
+          "clarity": 0.916,
+          "f0_folded_hz": 333.605
+        },
+        {
+          "seed": 70475,
+          "duration_ms": 700,
+          "f0_raw_hz": 333.687,
+          "clarity": 0.915,
+          "f0_folded_hz": 333.687
+        },
+        {
+          "seed": 78394,
+          "duration_ms": 700,
+          "f0_raw_hz": 394.803,
+          "clarity": 0.987,
+          "f0_folded_hz": 394.803
+        }
+      ],
+      "prompt_full": "bright airy synth tone swelling upward, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "resonant filter sweep on a distorted tone, rising, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 38799,
+              "duration_ms": 700,
+              "f0_raw_hz": 757.948,
+              "clarity": 0.662,
+              "f0_folded_hz": 378.974
+            },
+            {
+              "seed": 46718,
+              "duration_ms": 700,
+              "f0_raw_hz": 875.92,
+              "clarity": 0.763,
+              "f0_folded_hz": 437.96
+            },
+            {
+              "seed": 54637,
+              "duration_ms": 700,
+              "f0_raw_hz": 818.72,
+              "clarity": 0.612,
+              "f0_folded_hz": 409.36
+            },
+            {
+              "seed": 62556,
+              "duration_ms": 700,
+              "f0_raw_hz": 832.278,
+              "clarity": 0.874,
+              "f0_folded_hz": 416.139
+            }
+          ],
+          "pick": 0,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 378.974,
+          "sha256": "50667a4a6ca97742471b3613854c3059797167bad86308a836a60464ecdb862a"
+        }
+      ]
     },
     {
       "id": "close",
@@ -166,13 +671,52 @@
         "seal"
       ],
       "note": "E3",
-      "f0_hz": 164.813778,
-      "prompt": "falling resonant tone ending in a click",
-      "seed": 667630371,
+      "f0_hz": 121.037,
+      "prompt": "falling metallic tone ending in a hard click",
+      "seed": 52885,
       "file": "roots/close.wav",
-      "sha256": "31169c10fa4586ce6b90369c684076b6335e07570fd031a0734931b0fd9f5e46",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "c4b8bbcead66fbe4180d3440ea18673b05e88ed8c4ba36c46a7fca544d369c4e",
+      "duration_ms": 534,
+      "status": "generated",
+      "space": {
+        "type": "drift",
+        "from": -0.6,
+        "to": 0
+      },
+      "candidates": [
+        {
+          "seed": 37047,
+          "duration_ms": 472,
+          "f0_raw_hz": 234.194,
+          "clarity": 0.474,
+          "f0_folded_hz": 117.097
+        },
+        {
+          "seed": 44966,
+          "duration_ms": 693,
+          "f0_raw_hz": 132.579,
+          "clarity": 0.368,
+          "f0_folded_hz": 132.579
+        },
+        {
+          "seed": 52885,
+          "duration_ms": 534,
+          "f0_raw_hz": 242.074,
+          "clarity": 0.515,
+          "f0_folded_hz": 121.037
+        },
+        {
+          "seed": 60804,
+          "duration_ms": 571,
+          "f0_raw_hz": 1164.131,
+          "clarity": 0.289,
+          "f0_folded_hz": 145.516
+        }
+      ],
+      "prompt_full": "falling metallic tone ending in a hard click, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "grow",
@@ -183,13 +727,51 @@
         "increase"
       ],
       "note": "A3",
-      "f0_hz": 220,
-      "prompt": "slow swelling organ drone",
-      "seed": 3162681818,
+      "f0_hz": 269.404,
+      "prompt": "swelling overdriven organ drone",
+      "seed": 13445,
       "file": "roots/grow.wav",
-      "sha256": "ae42c5e6292cfa21b6e4420408af632419b5a59868026cd4fd09f6d54e531b37",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "24c3d94d8a5ece8ed87047117f128dffcef014c781d08e2b53955fdddec8c10b",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "wide",
+        "ms": 14
+      },
+      "candidates": [
+        {
+          "seed": 13445,
+          "duration_ms": 700,
+          "f0_raw_hz": 269.404,
+          "clarity": 0.749,
+          "f0_folded_hz": 269.404
+        },
+        {
+          "seed": 21364,
+          "duration_ms": 700,
+          "f0_raw_hz": 268.372,
+          "clarity": 0.668,
+          "f0_folded_hz": 268.372
+        },
+        {
+          "seed": 29283,
+          "duration_ms": 700,
+          "f0_raw_hz": 264.433,
+          "clarity": 0.722,
+          "f0_folded_hz": 264.433
+        },
+        {
+          "seed": 37202,
+          "duration_ms": 700,
+          "f0_raw_hz": 270.461,
+          "clarity": 0.847,
+          "f0_folded_hz": 270.461
+        }
+      ],
+      "prompt_full": "swelling overdriven organ drone, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "break",
@@ -200,13 +782,51 @@
         "divide"
       ],
       "note": "D4",
-      "f0_hz": 293.664768,
-      "prompt": "struck glass with a short ring",
-      "seed": 3378807160,
+      "f0_hz": 246.97,
+      "prompt": "struck glass with a cracked ring",
+      "seed": 56786,
       "file": "roots/break.wav",
-      "sha256": "b14a4f72e2e4cc9c35c42b5a57424f5ce7a964c10598d0bf899e829f5a2d5d15",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "211cd3ff61bd74c44369de596a4679f38a695b65772e78a2862abb67ba4b8932",
+      "duration_ms": 479,
+      "status": "generated",
+      "space": {
+        "type": "split",
+        "hz": 1800
+      },
+      "candidates": [
+        {
+          "seed": 40948,
+          "duration_ms": 517,
+          "f0_raw_hz": 1144.801,
+          "clarity": 0.718,
+          "f0_folded_hz": 286.2
+        },
+        {
+          "seed": 48867,
+          "duration_ms": 496,
+          "f0_raw_hz": 1143.784,
+          "clarity": 0.398,
+          "f0_folded_hz": 285.946
+        },
+        {
+          "seed": 56786,
+          "duration_ms": 479,
+          "f0_raw_hz": 493.939,
+          "clarity": 0.553,
+          "f0_folded_hz": 246.97
+        },
+        {
+          "seed": 64705,
+          "duration_ms": 555,
+          "f0_raw_hz": 1143.447,
+          "clarity": 0.497,
+          "f0_folded_hz": 285.862
+        }
+      ],
+      "prompt_full": "struck glass with a cracked ring, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "remain",
@@ -217,13 +837,50 @@
         "persist"
       ],
       "note": "G3",
-      "f0_hz": 195.997718,
-      "prompt": "steady electrical hum, soft",
-      "seed": 4187148893,
+      "f0_hz": 170.193,
+      "prompt": "steady electrical hum with harsh harmonics",
+      "seed": 14522,
       "file": "roots/remain.wav",
-      "sha256": "f1622bb625a3031c51a99cf680fd03e41b5d2686151db2bf09fb60ed1ec8cd41",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "898593bc53be6d61f99b77013ef315a7a99e7732421be629dba7fb7596795722",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "candidates": [
+        {
+          "seed": 90764,
+          "duration_ms": 700,
+          "f0_raw_hz": 86.654,
+          "clarity": 0.127,
+          "f0_folded_hz": 173.307
+        },
+        {
+          "seed": 98683,
+          "duration_ms": 700,
+          "f0_raw_hz": 86.645,
+          "clarity": 0.19,
+          "f0_folded_hz": 173.29
+        },
+        {
+          "seed": 6603,
+          "duration_ms": 700,
+          "f0_raw_hz": 86.658,
+          "clarity": 0.18,
+          "f0_folded_hz": 173.316
+        },
+        {
+          "seed": 14522,
+          "duration_ms": 700,
+          "f0_raw_hz": 170.193,
+          "clarity": 0.136,
+          "f0_folded_hz": 170.193
+        }
+      ],
+      "prompt_full": "steady electrical hum with harsh harmonics, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 3,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "light",
@@ -233,12 +890,42 @@
         "light",
         "signal"
       ],
-      "prompt": "high bright metallic shimmer, noise",
-      "seed": 3801947695,
+      "prompt": "bitcrushed high hiss, sizzling",
+      "seed": 93633,
       "file": "roots/light.wav",
-      "sha256": "3930aee3c4bccd81335d4a1363c8f8b6384365c4905a1a2ff22e1e3c32b64dfc",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "aeb0264f8fe49c9ce8e2c8eaf33a82a0125aba9e405aef52e01fba4340a9604d",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "wide",
+        "ms": 6
+      },
+      "candidates": [
+        {
+          "seed": 85714,
+          "duration_ms": 700,
+          "early_energy": 45.817
+        },
+        {
+          "seed": 93633,
+          "duration_ms": 700,
+          "early_energy": 348.896
+        },
+        {
+          "seed": 1553,
+          "duration_ms": 700,
+          "early_energy": 150.129
+        },
+        {
+          "seed": 9472,
+          "duration_ms": 700,
+          "early_energy": 352.117
+        }
+      ],
+      "prompt_full": "bitcrushed high hiss, sizzling, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "water",
@@ -248,12 +935,85 @@
         "water",
         "flow"
       ],
-      "prompt": "single droplet into a deep vessel",
-      "seed": 1237752336,
+      "prompt": "thick bubbling liquid gurgle, low and wet",
+      "seed": 88470,
       "file": "roots/water.wav",
-      "sha256": "16f1ddd549ce8a6fa69916edbd5cc47661dc3ff6215c4b6bd2a0a99c93a463b3",
-      "duration_ms": 300,
-      "status": "placeholder"
+      "sha256": "0dbd8f643b3410fcaf7389a852497a326c88ab1ce3d97c201e4015d4f6a2306e",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "orbit",
+        "hz": 3,
+        "depth": 0.7
+      },
+      "candidates": [
+        {
+          "seed": 64713,
+          "duration_ms": 700,
+          "early_energy": 134.102
+        },
+        {
+          "seed": 72632,
+          "duration_ms": 700,
+          "early_energy": 153.827
+        },
+        {
+          "seed": 80551,
+          "duration_ms": 700,
+          "early_energy": 117.476
+        },
+        {
+          "seed": 88470,
+          "duration_ms": 700,
+          "early_energy": 133.144
+        },
+        {
+          "seed": 96389,
+          "duration_ms": 700,
+          "early_energy": 190.467
+        },
+        {
+          "seed": 4309,
+          "duration_ms": 700,
+          "early_energy": 137.792
+        }
+      ],
+      "prompt_full": "thick bubbling liquid gurgle, low and wet, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 3,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "dense crackle through a resonant filter, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 64713,
+              "duration_ms": 633,
+              "early_energy": 51.972
+            },
+            {
+              "seed": 72632,
+              "duration_ms": 613,
+              "early_energy": 28.519
+            },
+            {
+              "seed": 80551,
+              "duration_ms": 700,
+              "early_energy": 32.443
+            },
+            {
+              "seed": 88470,
+              "duration_ms": 700,
+              "early_energy": 43.47
+            }
+          ],
+          "pick": 3,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "83c7925d9dad4910226da468927498ff8f1960b6f70aabfd3b9ba4ce90181db7"
+        }
+      ]
     },
     {
       "id": "ground",
@@ -263,12 +1023,41 @@
         "ground",
         "substrate"
       ],
-      "prompt": "deep stone rumble, short",
-      "seed": 2627848062,
+      "prompt": "distorted sub rumble, short",
+      "seed": 82259,
       "file": "roots/ground.wav",
-      "sha256": "e4f3740d857bdc130c827b0d0b4101b3aa4518b2e4010031982713c14e439caf",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "6c99f56d1f175b62f5cc7b5d840e367715cb5e7436e439a4fd71ec32c1ef1f7c",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "candidates": [
+        {
+          "seed": 74340,
+          "duration_ms": 700,
+          "early_energy": 1417.634
+        },
+        {
+          "seed": 82259,
+          "duration_ms": 700,
+          "early_energy": 746.07
+        },
+        {
+          "seed": 90178,
+          "duration_ms": 700,
+          "early_energy": 850.926
+        },
+        {
+          "seed": 98097,
+          "duration_ms": 700,
+          "early_energy": 1329.927
+        }
+      ],
+      "prompt_full": "distorted sub rumble, short, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "pattern",
@@ -278,12 +1067,43 @@
         "pattern",
         "structure"
       ],
-      "prompt": "rapid regular ticking, quiet",
-      "seed": 2268922153,
+      "prompt": "hard gated mechanical ticking",
+      "seed": 60680,
       "file": "roots/pattern.wav",
-      "sha256": "43be3935ae2ac8d6c837d31807c91dfe8eae6e8c35b2c328871d23348c16bf3e",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "a97d8b9aac22ef8a3c41663af370f2ecbe177ad8915069a7cd76ea16e90c6a6e",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "orbit",
+        "hz": 6,
+        "depth": 0.9
+      },
+      "candidates": [
+        {
+          "seed": 44842,
+          "duration_ms": 361,
+          "early_energy": 13.57
+        },
+        {
+          "seed": 52761,
+          "duration_ms": 613,
+          "early_energy": 12.17
+        },
+        {
+          "seed": 60680,
+          "duration_ms": 700,
+          "early_energy": 15.801
+        },
+        {
+          "seed": 68599,
+          "duration_ms": 612,
+          "early_energy": 13.541
+        }
+      ],
+      "prompt_full": "hard gated mechanical ticking, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "body",
@@ -294,12 +1114,41 @@
         "vessel",
         "device"
       ],
-      "prompt": "warm membrane tap, unpitched",
-      "seed": 3685382517,
+      "prompt": "short distorted membrane thud",
+      "seed": 19371,
       "file": "roots/body.wav",
-      "sha256": "06b4b0350687295b2858ca92de3a88b0b2b451563ea3b5c0f049ccf96630c8cf",
-      "duration_ms": 300,
-      "status": "placeholder"
+      "sha256": "866b107e185cb1b79437cb15d4dd22bc21278865b190c7b4c9afd31b69f87229",
+      "duration_ms": 310,
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "candidates": [
+        {
+          "seed": 19371,
+          "duration_ms": 310,
+          "early_energy": 131.395
+        },
+        {
+          "seed": 27290,
+          "duration_ms": 265,
+          "early_energy": 212.059
+        },
+        {
+          "seed": 35209,
+          "duration_ms": 157,
+          "early_energy": 192.354
+        },
+        {
+          "seed": 43128,
+          "duration_ms": 270,
+          "early_energy": 310.666
+        }
+      ],
+      "prompt_full": "short distorted membrane thud, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "time",
@@ -309,12 +1158,43 @@
         "time",
         "duration"
       ],
-      "prompt": "sand pouring briefly",
-      "seed": 1564253156,
+      "prompt": "granular sand bursts, dry and sharp",
+      "seed": 84636,
       "file": "roots/time.wav",
-      "sha256": "f0f8dc3e16dabd025cdf7035c56121c26a99415cc9e21d3862ff2eaa5be0aa0b",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "a66905c98360ac745b08d97d0e3ba75eab83c1bd228bddcecd1744aa8a828dd7",
+      "duration_ms": 682,
+      "status": "generated",
+      "space": {
+        "type": "orbit",
+        "hz": 1.5,
+        "depth": 0.8
+      },
+      "candidates": [
+        {
+          "seed": 68798,
+          "duration_ms": 700,
+          "early_energy": 83.37
+        },
+        {
+          "seed": 76717,
+          "duration_ms": 700,
+          "early_energy": 71.755
+        },
+        {
+          "seed": 84636,
+          "duration_ms": 682,
+          "early_energy": 130.071
+        },
+        {
+          "seed": 92555,
+          "duration_ms": 697,
+          "early_energy": 167.713
+        }
+      ],
+      "prompt_full": "granular sand bursts, dry and sharp, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
     },
     {
       "id": "other",
@@ -324,12 +1204,98 @@
         "other",
         "not self"
       ],
-      "prompt": "distant rustle, filtered",
-      "seed": 3363671541,
+      "prompt": "metallic noise ringing through a comb filter",
+      "seed": 21016,
       "file": "roots/other.wav",
-      "sha256": "224d3f1a3dcbb9e16a24bcc2af58e502937f77b51ce84fcc78b0de81ef4279f9",
-      "duration_ms": 420,
-      "status": "placeholder"
+      "sha256": "f167c13b07069811ef4c98add7de060edb421e4b4a3d85c25905c42cfa2fc838",
+      "duration_ms": 700,
+      "status": "generated",
+      "space": {
+        "type": "at",
+        "pan": 0.75
+      },
+      "candidates": [
+        {
+          "seed": 5178,
+          "duration_ms": 227,
+          "early_energy": 26.077
+        },
+        {
+          "seed": 13097,
+          "duration_ms": 485,
+          "early_energy": 37.209
+        },
+        {
+          "seed": 21016,
+          "duration_ms": 700,
+          "early_energy": 201.303
+        },
+        {
+          "seed": 28935,
+          "duration_ms": 700,
+          "early_energy": 18.376
+        }
+      ],
+      "prompt_full": "metallic noise ringing through a comb filter, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 0,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+    }
+  ],
+  "generation_runs": [
+    {
+      "date": "2026-11-04T16:24:50Z",
+      "model": "small-sfx",
+      "model_repo": "stabilityai/stable-audio-3-small-sfx",
+      "model_revision": "05ca3857881c94a2b84026b1111c537d78f5f9f0",
+      "stable_audio_3_commit": "9ae61a0ae72fb22c80caf00378c61882fff25921",
+      "torch": "2.7.1",
+      "device": "mps",
+      "steps": 8,
+      "cfg_scale": 1,
+      "duration_s": 2,
+      "seed_rule": "fnv1a32(id) + 7919 * k, mod 99999, for candidate k",
+      "processing": {
+        "sample_rate": 48000,
+        "downmix": "mean of channels",
+        "resample": "torchaudio.functional.resample",
+        "onset_db": -30,
+        "end_db": -45,
+        "max_ms": 700,
+        "fade_ms": 15,
+        "peak_dbfs": -3
+      },
+      "script": "tools/generate_bank.py",
+      "script_sha256": "81aff54f2a79028d3101b0498081e92e7f1e72fb31728ea55e4e9bd8799f28a3",
+      "reproduce": "cd stable-audio-3 && uv run python <tesh>/tools/generate_bank.py --device mps --steps 8 --candidates 4",
+      "note": "Seeds reproduce exactly only with the same model revision, code, torch version and device. Run 0 predates provenance recording; parameters backfilled from the run (defaults: steps 8, cfg 1.0, device mps)."
+    },
+    {
+      "date": "2026-11-04T16:39:42Z",
+      "model": "small-sfx",
+      "model_repo": "stabilityai/stable-audio-3-small-sfx",
+      "model_revision": "05ca3857881c94a2b84026b1111c537d78f5f9f0",
+      "stable_audio_3_commit": "9ae61a0ae72fb22c80caf00378c61882fff25921",
+      "torch": "2.7.1",
+      "device": "mps",
+      "steps": 8,
+      "cfg_scale": 1,
+      "duration_s": 2,
+      "seed_rule": "fnv1a32(id) + 7919 * k, mod 99999, for candidate k",
+      "processing": {
+        "sample_rate": 48000,
+        "downmix": "mean of channels",
+        "resample": "torchaudio.functional.resample",
+        "onset_db": -30,
+        "end_db": -45,
+        "max_ms": 700,
+        "fade_ms": 15,
+        "peak_dbfs": -3
+      },
+      "script": "tools/generate_bank.py",
+      "script_sha256": "c3c2f0c22b37db56660702e03d140d1ea8133828303a304e9d551cdbce6bba39",
+      "reproduce": "cd stable-audio-3 && uv run python <tesh>/tools/generate_bank.py --device mps --steps 8 --candidates 4",
+      "note": "Seeds reproduce exactly only with the same model revision, code, torch version and device."
     }
   ]
 }

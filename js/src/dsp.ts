@@ -229,3 +229,31 @@ export function peak(x: Signal): number {
   for (let i = 0; i < x.length; i++) m = Math.max(m, Math.abs(x[i]));
   return m;
 }
+
+// tanh waveshaper, normalized so that full scale stays full scale
+export function saturate(x: Signal, drive: number): Signal {
+  const n = x.length;
+  const y = zeros(n);
+  const k = Math.tanh(drive);
+  for (let i = 0; i < n; i++) y[i] = Math.tanh(drive * x[i]) / k;
+  return y;
+}
+
+// ring modulation: sample-wise product over the shorter length
+export function ringmod(a: Signal, b: Signal, g = 1): Signal {
+  const n = Math.min(a.length, b.length);
+  const y = zeros(n);
+  for (let i = 0; i < n; i++) y[i] = a[i] * b[i] * g;
+  return y;
+}
+
+// band-limited square-like buzz: odd harmonics below 8 kHz (the script layer
+// owns 9 to 18 kHz), 1/k amplitude
+export function buzz(hz: number, len: number, g = 1): Signal {
+  const y = zeros(len);
+  for (let k = 1; k * hz < 8000; k += 2) {
+    const w = (2 * Math.PI * hz * k) / SR;
+    for (let i = 0; i < len; i++) y[i] += (g * Math.sin(w * i)) / k;
+  }
+  return y;
+}

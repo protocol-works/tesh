@@ -8,9 +8,9 @@ from .render import note_hz, render
 from .wav import decode_wav, encode_wav, to_mono
 
 
-def render_wav(text_or_ir, bank=None, lexicon=None, channels: int = 2) -> bytes:
+def render_wav(text_or_ir, bank=None, lexicon=None, channels: int = 2, script: bool = True) -> bytes:
     bank = bank if bank is not None else load_bank(lexicon)
-    return encode_wav(render(text_or_ir, bank, lexicon, channels), SR)
+    return encode_wav(render(text_or_ir, bank, lexicon, channels, script), SR)
 
 
 __all__ = [

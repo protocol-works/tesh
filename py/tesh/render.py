@@ -7,10 +7,12 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from .dsp import (
-    SR, biquad, concat, crossfade, fades, fixed, gain, hash32, idx, mix_into, ms,
-    one_pole, peak, prng, reverb, reverse, semitones, sine, sweep, varispeed, zeros,
+    SR, biquad, buzz, concat, crossfade, fades, fixed, gain, hash32, idx, mix_into,
+    ms, one_pole, peak, prng, reverb, reverse, ringmod, saturate, semitones, sweep,
+    varispeed, zeros,
 )
-from .grammar import CONTENT, default_lexicon, pronoun_hz, quantifiers
+from .grammar import CONTENT, currents, default_lexicon, links, ops, pronoun_hz, pronouns, quantifiers, roles
+from .script import write_script
 from .parse import content_roles, parse
 
 Bank = Dict[str, np.ndarray]
@@ -24,6 +26,9 @@ AS_OVERLAP = ms(100)
 PRE_ROLL = ms(50)
 TAIL = ms(300)
 PEAK = 0.8912509381337456
+STAGGER = ms(15)
+RING_GAIN = 1.5
+DRIVE = 2.2
 
 _NOTE_SEMIS = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
 
@@ -44,6 +49,40 @@ def pan_sweep(x: np.ndarray, p0: float, p1: float) -> Stereo:
     p = p0 + (p1 - p0) * t
     th = ((p + 1) * math.pi) / 4
     return x * np.cos(th), x * np.sin(th)
+
+
+MOD_PAN = 0.6
+
+
+def spatialize(x: np.ndarray, sp) -> Stereo:
+    """Spatial character of a root (lexicon `space`). Process position only."""
+    t = sp["type"]
+    if t == "center":
+        return pan(x, 0)
+    if t == "at":
+        return pan(x, sp["pan"])
+    if t == "wide":
+        d = ms(sp["ms"])
+        return concat(x, zeros(d)), concat(zeros(d), x)
+    if t == "drift":
+        return pan_sweep(x, sp["from"], sp["to"])
+    if t == "orbit":
+        p = sp["depth"] * np.sin((2 * math.pi * sp["hz"] * idx(len(x))) / SR)
+        th = ((p + 1) * math.pi) / 4
+        return x * np.cos(th), x * np.sin(th)
+    if t == "split":
+        lo = one_pole(x, fixed(sp["hz"]))
+        return lo * math.sqrt(2), (x - lo) * math.sqrt(2)
+    raise ValueError(t)
+
+
+def even(s: Stereo) -> Stereo:
+    L, R = s
+    n = max(len(L), len(R))
+    a, b = zeros(n), zeros(n)
+    a[: len(L)] = L
+    b[: len(R)] = R
+    return a, b
 
 
 class Track:
@@ -70,10 +109,18 @@ class _Renderer:
     def __init__(self, bank: Bank, lex):
         self.bank = bank
         self.by_id = {r["id"]: r for r in lex["roots"]}
+        self.sym_of = {r["id"]: r["sym"] for r in lex["roots"]}
+        self.sym_of.update(pronouns.by_id)
+        self.sym_of.update(quantifiers.by_id)
+        self.spans = []
+        self.clause_spans = []
+
+    def ref_syms(self, p):
+        return [self.sym_of.get(i, "") for i in p["ref"]] + [roles.by_id.get(p["role"], "")]
 
     def element(self, rid: str) -> np.ndarray:
         if rid in pronoun_hz:
-            return fades(sine(pronoun_hz[rid], ms(150), 0.5), ms(5))
+            return fades(buzz(pronoun_hz[rid], ms(150), 0.35), ms(5))
         entry = self.by_id.get(rid)
         x = self.bank.get(rid)
         if entry is None or x is None:
@@ -86,10 +133,30 @@ class _Renderer:
 
     def compound(self, ids: List[str]) -> np.ndarray:
         parts = [self.element(i) for i in ids]
-        y = zeros(max(len(p) for p in parts))
-        for k, p in enumerate(parts):
-            mix_into(y, p, 0, 1 if k == len(parts) - 1 else 0.5)
+        head, mods = parts[-1], parts[:-1]
+        n = len(head)
+        for k, m in enumerate(mods):
+            n = max(n, len(m) + (k + 1) * STAGGER)
+        y = zeros(n)
+        mix_into(y, head, 0)
+        for k, m in enumerate(mods):
+            mix_into(y, m, (k + 1) * STAGGER, 0.5)
+            mix_into(y, ringmod(head, m, RING_GAIN), 0)
         return y
+
+    def space(self, rid: str):
+        return self.by_id.get(rid, {}).get("space") or {"type": "center"}
+
+    def process_root(self, ids: List[str]) -> Stereo:
+        parts = [self.element(i) for i in ids]
+        head = parts[-1]
+        out = Track()
+        out.add(spatialize(head, self.space(ids[-1])), 0)
+        for k, m in enumerate(parts[:-1]):
+            p = -MOD_PAN if k % 2 == 0 else MOD_PAN
+            out.add(pan(gain(m, 0.5), p), (k + 1) * STAGGER)
+            out.add(pan(ringmod(head, m, RING_GAIN), -p), 0)
+        return even((out.L, out.R))
 
     def pitched(self, ids: List[str]) -> bool:
         e = self.by_id.get(ids[-1])
@@ -170,29 +237,43 @@ class _Renderer:
 
     def clause(self, cl) -> Track:
         t = Track()
-        r = self.compound(cl["root"])
-        for op in cl["ops"]:
-            if op == "not":
-                r = reverse(r)
-            else:
-                r = concat(r, fades(reverse(r[max(0, len(r) - ms(80)):]), ms(5)))
-        r = self.apply_current(r, cl["current"], self.pitched(cl["root"]))
+        pitched = self.pitched(cl["root"])
+
+        def shape(x):
+            for op in cl["ops"]:
+                if op == "not":
+                    x = reverse(x)
+                else:
+                    x = concat(x, fades(reverse(x[max(0, len(x) - ms(80)):]), ms(5)))
+            return self.apply_current(x, cl["current"], pitched)
+
+        sl, sr = self.process_root(cl["root"])
+        r = even((shape(sl), shape(sr)))
+        r_len = len(r[0])
         parts = [p for p in cl["participants"] if p["ref"][0] != CONTENT["id"]]
+        spans = []
         at = 0
         for p in [p for p in parts if p["role"] == "lead"]:
             x = self.participant_signal(p)
             t.add(self.role(x, "lead"), at)
+            spans.append((at, len(x), self.ref_syms(p)))
             at += len(x) + GAP_PARTICIPANT
         root_at = at
-        t.add(pan(r, 0), root_at)
-        for p in [p for p in parts if p["role"] == "with"]:
+        t.add(r, root_at)
+        withs = [p for p in parts if p["role"] == "with"]
+        for p in withs:
             t.add(self.role(self.participant_signal(p), "with"), root_at)
-        at = root_at + len(r) + GAP_PARTICIPANT
+        syms = [ops.by_id.get(o, "") for o in cl["ops"]] + [self.sym_of.get(i, "") for i in cl["root"]]
+        syms += [currents.by_id.get(cl["current"], "")] + [s for p in withs for s in self.ref_syms(p)]
+        spans.append((root_at, r_len, syms))
+        at = root_at + r_len + GAP_PARTICIPANT
         for p in [p for p in parts if p["role"] not in ("lead", "with")]:
             x = self.participant_signal(p)
             start = max(0, at - GAP_PARTICIPANT - AS_OVERLAP) if p["role"] == "as" else at
             t.add(self.role(x, p["role"]), start)
+            spans.append((start, len(x), self.ref_syms(p)))
             at = start + len(x) + GAP_PARTICIPANT
+        self.clause_spans = spans
         return t
 
     def click(self, link: str) -> np.ndarray:
@@ -213,9 +294,9 @@ class _Renderer:
 
     def mood(self, m: str) -> np.ndarray:
         if m == "ask":
-            return concat(fades(sine(880, ms(60), 0.3), ms(5)), fades(sine(1318.5102276514797, ms(60), 0.3), ms(5)))
+            return concat(fades(buzz(880, ms(60), 0.25), ms(5)), fades(buzz(1318.5102276514797, ms(60), 0.25), ms(5)))
         if m == "urge":
-            return fades(sine(220, ms(100), 0.4), ms(5))
+            return fades(buzz(220, ms(100), 0.35), ms(5))
         return zeros(0)
 
     def utterance(self, ir) -> Track:
@@ -233,14 +314,21 @@ class _Renderer:
                     mono = (track.L + track.R) * math.sqrt(0.5)
                     track = Track()
                     track.add(self.role(mono, cr), 0)
+                clause_spans = self.clause_spans
                 if ci > 0:
-                    click = self.click(cl.get("link", "seq"))
+                    link = cl.get("link", "seq")
+                    click = self.click(link)
+                    link_sym = [] if link == "seq" else [links.by_id.get(link, "")]
                     if prev_lean:
                         at -= LEAN_OVERLAP
                         out.add(pan(click, 0), at + (LEAN_OVERLAP - len(click)) // 2)
+                        self.spans.append((at, LEAN_OVERLAP, link_sym))
                     else:
                         out.add(pan(click, 0), at + (GAP_CLAUSE - len(click)) // 2)
+                        self.spans.append((at, GAP_CLAUSE, link_sym))
                         at += GAP_CLAUSE
+                for a0, ln, sy in clause_spans:
+                    self.spans.append((a0 + at, ln, sy))
                 out.add((track.L, track.R), at)
                 at += len(track)
                 prev_lean = cl["current"] == "lean"
@@ -253,11 +341,15 @@ class _Renderer:
         return out
 
 
-def render(text_or_ir, bank: Bank, lexicon=None, channels: int = 2) -> List[np.ndarray]:
+def render(text_or_ir, bank: Bank, lexicon=None, channels: int = 2, script: bool = True) -> List[np.ndarray]:
     lex = lexicon or default_lexicon
     ir = parse(text_or_ir, lex) if isinstance(text_or_ir, str) else text_or_ir
-    t = _Renderer(bank, lex).utterance(ir)
-    L, R = t.L, t.R
+    renderer = _Renderer(bank, lex)
+    t = renderer.utterance(ir)
+    L, R = saturate(t.L, DRIVE), saturate(t.R, DRIVE)
+    if script:
+        write_script(L, renderer.spans)
+        write_script(R, renderer.spans)
     if channels == 1:
         m = (L + R) * math.sqrt(0.5)
         g = PEAK / peak(m) if peak(m) > 0 else 1

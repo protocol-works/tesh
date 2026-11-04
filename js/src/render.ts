@@ -1,12 +1,13 @@
 import {
   type Clause, type Current, type Ir, type Lexicon, type Participant, type Role,
-  CONTENT, defaultLexicon, pronounHz, quantifiers,
+  CONTENT, defaultLexicon, pronounHz, quantifiers, currents, roles, ops, pronouns, links,
 } from "./grammar";
+import { type Span, writeScript } from "./script";
 import { parse, contentRoles } from "./parse";
 import {
   type Signal, SR, ms, zeros, gain, envelope, fades, reverse, concat, mixInto,
-  crossfade, varispeed, semitones, biquad, onePole, sweep, fixed, reverb, sine,
-  peak, prng, hash32,
+  crossfade, varispeed, semitones, biquad, onePole, sweep, fixed, reverb,
+  peak, prng, hash32, saturate, ringmod, buzz,
 } from "./dsp";
 
 // Root audio, by root id, as float64 mono at the lexicon sample rate.
@@ -16,6 +17,7 @@ export type RenderOptions = {
   bank: Bank;
   lexicon?: Lexicon;
   channels?: 1 | 2;
+  script?: boolean; // write the Strata glyphs into the spectrogram (default true)
 };
 
 // ---- timing constants (spec section 2) ----
@@ -27,6 +29,9 @@ const AS_OVERLAP = ms(100);
 const PRE_ROLL = ms(50);
 const TAIL = ms(300);
 const PEAK = 0.8912509381337456; // -1 dBFS
+const STAGGER = ms(15); // compound modifiers enter one after another
+const RING_GAIN = 1.5; // head x modifier cross-product layer
+const DRIVE = 2.2; // master saturation
 
 type Stereo = { L: Signal; R: Signal };
 
@@ -59,6 +64,66 @@ function delay(x: Signal, d: number): Signal {
   return concat(zeros(d), x);
 }
 
+// Spatial character of a root, from the lexicon. Applies only where the root
+// is the process of a clause; participants take the space of their role.
+export type Space =
+  | { type: "center" }
+  | { type: "at"; pan: number }
+  | { type: "wide"; ms: number }
+  | { type: "drift"; from: number; to: number }
+  | { type: "orbit"; hz: number; depth: number }
+  | { type: "split"; hz: number };
+
+function spatialize(x: Signal, sp: Space): Stereo {
+  switch (sp.type) {
+    case "center":
+      return pan(x, 0);
+    case "at":
+      return pan(x, sp.pan);
+    case "wide": {
+      const d = ms(sp.ms);
+      return { L: concat(x, zeros(d)), R: delay(x, d) };
+    }
+    case "drift":
+      return panSweep(x, sp.from, sp.to);
+    case "orbit": {
+      const n = x.length;
+      const L = zeros(n), R = zeros(n);
+      for (let i = 0; i < n; i++) {
+        const p = sp.depth * Math.sin((2 * Math.PI * sp.hz * i) / SR);
+        const th = ((p + 1) * Math.PI) / 4;
+        L[i] = x[i] * Math.cos(th);
+        R[i] = x[i] * Math.sin(th);
+      }
+      return { L, R };
+    }
+    case "split": {
+      const lo = onePole(x, fixed(sp.hz));
+      const n = x.length;
+      const L = zeros(n), R = zeros(n);
+      for (let i = 0; i < n; i++) {
+        L[i] = lo[i] * Math.SQRT2;
+        R[i] = (x[i] - lo[i]) * Math.SQRT2;
+      }
+      return { L, R };
+    }
+  }
+}
+
+function stereoLength(s: Stereo) {
+  return Math.max(s.L.length, s.R.length);
+}
+
+// pads both channels to the same length
+function even(s: Stereo): Stereo {
+  const n = stereoLength(s);
+  const L = zeros(n), R = zeros(n);
+  L.set(s.L); R.set(s.R);
+  return { L, R };
+}
+
+const MOD_PAN = 0.6; // compound modifiers alternate left and right
+
 class Track {
   L: Signal = zeros(0);
   R: Signal = zeros(0);
@@ -81,13 +146,24 @@ class Track {
 
 class Renderer {
   private byId: Map<string, Lexicon["roots"][number]>;
+  private symOf: Map<string, string>;
+  spans: Span[] = [];
+  private clauseSpans: Span[] = [];
   constructor(private bank: Bank, lex: Lexicon) {
     this.byId = new Map(lex.roots.map((r) => [r.id, r]));
+    this.symOf = new Map<string, string>([
+      ...lex.roots.map((r) => [r.id, r.sym] as [string, string]),
+      ...[pronouns, quantifiers].flatMap((m) => [...m.byId]),
+    ]);
+  }
+
+  private refSyms(p: Participant): string[] {
+    return [...p.ref.map((id) => this.symOf.get(id) ?? ""), roles.byId.get(p.role) ?? ""];
   }
 
   private element(id: string): Signal {
     const hz = pronounHz.get(id);
-    if (hz !== undefined) return fades(sine(hz, ms(150), 0.5), ms(5));
+    if (hz !== undefined) return fades(buzz(hz, ms(150), 0.35), ms(5));
     const entry = this.byId.get(id);
     const x = this.bank.get(id);
     if (!entry || !x) throw new Error(`no audio for root "${id}"`);
@@ -98,13 +174,41 @@ class Renderer {
     return x;
   }
 
-  // compound: last element is the head at full level, modifiers at -6 dB
+  // compound: the last element is the head at full level. Each modifier adds
+  // two layers: itself at -6 dB, entering STAGGER after the previous one, and
+  // its ring-modulated product with the head.
   private compound(ids: string[]): Signal {
     const parts = ids.map((id) => this.element(id));
-    const n = Math.max(...parts.map((p) => p.length));
+    const head = parts[parts.length - 1];
+    const mods = parts.slice(0, -1);
+    let n = head.length;
+    mods.forEach((m, k) => (n = Math.max(n, m.length + (k + 1) * STAGGER)));
     const y = zeros(n);
-    parts.forEach((p, k) => mixInto(y, p, 0, k === parts.length - 1 ? 1 : 0.5));
+    mixInto(y, head, 0);
+    mods.forEach((m, k) => {
+      mixInto(y, m, (k + 1) * STAGGER, 0.5);
+      mixInto(y, ringmod(head, m, RING_GAIN), 0);
+    });
     return y;
+  }
+
+  private space(id: string): Space {
+    return ((this.byId.get(id) as { space?: Space } | undefined)?.space) ?? { type: "center" };
+  }
+
+  // the clause's process: the head in its own space, modifiers alternating
+  // left and right, each ring-mod layer on the side opposite its modifier
+  private processRoot(ids: string[]): Stereo {
+    const parts = ids.map((id) => this.element(id));
+    const head = parts[parts.length - 1];
+    const out = new Track();
+    out.add(spatialize(head, this.space(ids[ids.length - 1])), 0);
+    parts.slice(0, -1).forEach((m, k) => {
+      const p = k % 2 === 0 ? -MOD_PAN : MOD_PAN;
+      out.add(pan(gain(m, 0.5), p), (k + 1) * STAGGER);
+      out.add(pan(ringmod(head, m, RING_GAIN), -p), 0);
+    });
+    return even({ L: out.L, R: out.R });
   }
 
   private pitched(ids: string[]): boolean {
@@ -191,32 +295,54 @@ class Renderer {
 
   clause(cl: Clause): Track {
     const t = new Track();
-    let r = this.compound(cl.root);
-    for (const op of cl.ops) {
-      if (op === "not") r = reverse(r);
-      else r = concat(r, fades(reverse(r.slice(Math.max(0, r.length - ms(80)))), ms(5)));
-    }
-    r = this.applyCurrent(r, cl.current, this.pitched(cl.root));
+    const pitched = this.pitched(cl.root);
+    const shape = (x: Signal) => {
+      for (const op of cl.ops) {
+        if (op === "not") x = reverse(x);
+        else x = concat(x, fades(reverse(x.slice(Math.max(0, x.length - ms(80)))), ms(5)));
+      }
+      return this.applyCurrent(x, cl.current, pitched);
+    };
+    const st = this.processRoot(cl.root);
+    const r = even({ L: shape(st.L), R: shape(st.R) });
+    const rLen = stereoLength(r);
 
     const parts = cl.participants.filter((p) => p.ref[0] !== CONTENT.id);
+    const spans: Span[] = [];
     let at = 0;
     for (const p of parts.filter((p) => p.role === "lead")) {
       const x = this.participantSignal(p);
       t.add(this.role(x, "lead"), at);
+      spans.push({ at, len: x.length, syms: this.refSyms(p) });
       at += x.length + GAP_PARTICIPANT;
     }
     const rootAt = at;
-    t.add(pan(r, 0), rootAt);
-    for (const p of parts.filter((p) => p.role === "with")) {
+    t.add(r, rootAt);
+    const withs = parts.filter((p) => p.role === "with");
+    for (const p of withs) {
       t.add(this.role(this.participantSignal(p), "with"), rootAt);
     }
-    at = rootAt + r.length + GAP_PARTICIPANT;
+    // the root span spells operators, root, current, then any with-participants,
+    // which sound at the same time
+    spans.push({
+      at: rootAt,
+      len: rLen,
+      syms: [
+        ...cl.ops.map((o) => ops.byId.get(o) ?? ""),
+        ...cl.root.map((id) => this.symOf.get(id) ?? ""),
+        currents.byId.get(cl.current) ?? "",
+        ...withs.flatMap((p) => this.refSyms(p)),
+      ],
+    });
+    at = rootAt + rLen + GAP_PARTICIPANT;
     for (const p of parts.filter((p) => p.role !== "lead" && p.role !== "with")) {
       const x = this.participantSignal(p);
       const start = p.role === "as" ? Math.max(0, at - GAP_PARTICIPANT - AS_OVERLAP) : at;
       t.add(this.role(x, p.role), start);
+      spans.push({ at: start, len: x.length, syms: this.refSyms(p) });
       at = start + x.length + GAP_PARTICIPANT;
     }
+    this.clauseSpans = spans;
     return t;
   }
 
@@ -238,8 +364,8 @@ class Renderer {
   }
 
   mood(m: string): Signal {
-    if (m === "ask") return concat(fades(sine(880, ms(60), 0.3), ms(5)), fades(sine(1318.5102276514797, ms(60), 0.3), ms(5)));
-    if (m === "urge") return fades(sine(220, ms(100), 0.4), ms(5));
+    if (m === "ask") return concat(fades(buzz(880, ms(60), 0.25), ms(5)), fades(buzz(1318.5102276514797, ms(60), 0.25), ms(5)));
+    if (m === "urge") return fades(buzz(220, ms(100), 0.35), ms(5));
     return zeros(0);
   }
 
@@ -260,16 +386,22 @@ class Renderer {
           track = new Track();
           track.add(st, 0);
         }
+        const clauseSpans = this.clauseSpans;
         if (ci > 0) {
-          const click = this.click(cl.link ?? "seq");
+          const link = cl.link ?? "seq";
+          const click = this.click(link);
+          const linkSym = link === "seq" ? [] : [links.byId.get(link) ?? ""];
           if (prevLean) {
             at -= LEAN_OVERLAP;
             out.add(pan(click, 0), at + Math.floor((LEAN_OVERLAP - click.length) / 2));
+            this.spans.push({ at, len: LEAN_OVERLAP, syms: linkSym });
           } else {
             out.add(pan(click, 0), at + Math.floor((GAP_CLAUSE - click.length) / 2));
+            this.spans.push({ at, len: GAP_CLAUSE, syms: linkSym });
             at += GAP_CLAUSE;
           }
         }
+        for (const sp of clauseSpans) this.spans.push({ at: sp.at + at, len: sp.len, syms: sp.syms });
         out.add({ L: track.L, R: track.R }, at);
         at += track.length;
         prevLean = cl.current === "lean";
@@ -289,10 +421,17 @@ class Renderer {
 export function render(input: string | Ir, opts: RenderOptions): Float32Array[] {
   const lex = opts.lexicon ?? defaultLexicon;
   const ir = typeof input === "string" ? parse(input, lex) : input;
-  const t = new Renderer(opts.bank, lex).utterance(ir);
+  const renderer = new Renderer(opts.bank, lex);
+  const t = renderer.utterance(ir);
   const n = t.length;
-  const L = zeros(n), R = zeros(n);
+  let L = zeros(n), R = zeros(n);
   L.set(t.L); R.set(t.R);
+  L = saturate(L, DRIVE);
+  R = saturate(R, DRIVE);
+  if (opts.script ?? true) {
+    writeScript(L, renderer.spans);
+    writeScript(R, renderer.spans);
+  }
   if ((opts.channels ?? 2) === 1) {
     const m = zeros(n);
     for (let i = 0; i < n; i++) m[i] = (L[i] + R[i]) * Math.SQRT1_2;

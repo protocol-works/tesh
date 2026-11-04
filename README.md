@@ -53,12 +53,24 @@ font/                 Tesh Strata typeface and its generator
 
 ## Root bank
 
-The roots in `lexicon/roots/` are **placeholders**: additive tones for processes, filtered noise for entities. To install a Stable Audio root, replace its file (48 kHz; any bit depth), set `f0_hz` in `lexicon.json` to the measured fundamental for pitched processes, and run:
+The roots in `lexicon/roots/` are generated with Stable Audio 3 Small-SFX by `tools/generate_bank.py`, run inside a [stable-audio-3](https://github.com/Stability-AI/stable-audio-3) checkout. Each root gets four candidates from its prompt plus the shared suffix; the default pick (processes: clearest pitch; entities: most early energy) is installed. Candidates are kept locally in `lexicon/candidates/` (not committed).
+
+**Reproducibility.** `lexicon.json` records, for every root, the seed of each candidate, the installed pick, the full prompt and its `generation_run`. Each entry in `generation_runs` records the model revision, stable-audio-3 commit, torch version, device, steps, guidance scale, duration, processing parameters and the generator's hash. With the same model revision, code, torch version and device, a seed regenerates bit-identically:
+
+```bash
+cd ~/Repos/stable-audio-3
+uv run python ~/Repos/tesh/tools/generate_bank.py --verify observe=2   # identical=True
+uv run python ~/Repos/tesh/tools/generate_bank.py --pick observe=1     # install another candidate
+```
+
+After changing any root:
 
 ```bash
 bun tools/freeze.ts      # records sha256 and duration, checks format
 bun tools/gen-vectors.ts # re-renders golden vectors
 ```
+
+`tools/gen-placeholders.ts` regenerates the synthetic placeholder bank used before generation.
 
 ## Typeface
 

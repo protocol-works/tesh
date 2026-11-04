@@ -702,6 +702,146 @@
           }
         ]
       }
+    },
+    {
+      "id": "15",
+      "text": "⊛⬭⫽↘ : ●▤▸ ∀◎⟷◇⇀ ⊥ ⌇⁂⊡ : ◑⬭◌",
+      "word": "think+body+break-settle: mi+ground-lead, all+observe+relate+other-toward but speak+pattern-hold: they+body-witness",
+      "ir": {
+        "tesh": "0.4",
+        "lexicon": "pilot-0.1",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "think",
+                  "body",
+                  "break"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "mi",
+                      "ground"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "all",
+                      "observe",
+                      "relate",
+                      "other"
+                    ],
+                    "role": "toward"
+                  }
+                ]
+              },
+              {
+                "ops": [],
+                "root": [
+                  "speak",
+                  "pattern"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "they",
+                      "body"
+                    ],
+                    "role": "witness"
+                  }
+                ],
+                "link": "but"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "text": "⤳→ : ●▸ . ⟷⊡ : ●⋈ ○⋈ . ⊛◎⤳↗ : ◑▸",
+      "word": "move-go: mi-lead . relate-hold: mi-between, yu-between . think+observe+move-bud: they-lead",
+      "ir": {
+        "tesh": "0.4",
+        "lexicon": "pilot-0.1",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "move"
+                ],
+                "current": "go",
+                "participants": [
+                  {
+                    "ref": [
+                      "mi"
+                    ],
+                    "role": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "relate"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "mi"
+                    ],
+                    "role": "between"
+                  },
+                  {
+                    "ref": [
+                      "yu"
+                    ],
+                    "role": "between"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "think",
+                  "observe",
+                  "move"
+                ],
+                "current": "bud",
+                "participants": [
+                  {
+                    "ref": [
+                      "they"
+                    ],
+                    "role": "lead"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,175 @@
+{
+ "method": "1. Features for every candidate in lexicon/candidates/: mean and deviation\n     of 64 log-mel bands, plus envelope shape (attack time, decay slope,\n     duration, spectral flux), z-scored over all candidates.\n  2. Graph over all candidates: locally scaled Gaussian affinity\n     w_ij = exp(-d_ij^2 / (s_i s_j)), s_i the distance to the 7th neighbor.\n  3. Normalized Laplacian eigenmap to 8 dimensions.\n  4. Choose one candidate per root maximizing the minimum embedded distance\n     between any two chosen roots (sum of distances breaks ties). Processes\n     may only use candidates with pitch clarity of at least 0.4, unless none\n     of theirs reaches it. Coordinate ascent from 200 random starts.\n  5. Report root pairs that stay close whichever candidates are chosen.",
+ "distance_scale_median": 4.047,
+ "before": {
+  "picks": {
+   "relate": 3,
+   "observe": 1,
+   "think": 4,
+   "speak": 2,
+   "listen": 0,
+   "make": 5,
+   "move": 2,
+   "rest": 3,
+   "open": 5,
+   "close": 0,
+   "grow": 1,
+   "break": 2,
+   "remain": 1,
+   "light": 3,
+   "water": 4,
+   "ground": 1,
+   "pattern": 2,
+   "body": 0,
+   "time": 0,
+   "other": 2
+  },
+  "min_distance": 0.814,
+  "sum": 789.4
+ },
+ "after": {
+  "picks": {
+   "relate": 1,
+   "observe": 1,
+   "think": 5,
+   "speak": 1,
+   "listen": 0,
+   "make": 5,
+   "move": 2,
+   "rest": 3,
+   "open": 0,
+   "close": 2,
+   "grow": 0,
+   "break": 2,
+   "remain": 3,
+   "light": 1,
+   "water": 3,
+   "ground": 1,
+   "pattern": 2,
+   "body": 0,
+   "time": 2,
+   "other": 2
+  },
+  "min_distance": 2.005,
+  "sum": 821.3
+ },
+ "nearest_neighbor_after": {
+  "relate": [
+   "speak",
+   2.948
+  ],
+  "observe": [
+   "make",
+   2.331
+  ],
+  "think": [
+   "body",
+   2.853
+  ],
+  "speak": [
+   "open",
+   2.168
+  ],
+  "listen": [
+   "grow",
+   2.422
+  ],
+  "make": [
+   "body",
+   2.005
+  ],
+  "move": [
+   "body",
+   2.725
+  ],
+  "rest": [
+   "ground",
+   2.1
+  ],
+  "open": [
+   "speak",
+   2.168
+  ],
+  "close": [
+   "pattern",
+   2.023
+  ],
+  "grow": [
+   "observe",
+   2.34
+  ],
+  "break": [
+   "observe",
+   2.365
+  ],
+  "remain": [
+   "move",
+   2.919
+  ],
+  "light": [
+   "other",
+   3.641
+  ],
+  "water": [
+   "speak",
+   2.301
+  ],
+  "ground": [
+   "rest",
+   2.1
+  ],
+  "pattern": [
+   "close",
+   2.023
+  ],
+  "body": [
+   "make",
+   2.005
+  ],
+  "time": [
+   "break",
+   2.666
+  ],
+  "other": [
+   "relate",
+   3.478
+  ]
+ },
+ "inherently_close_pairs": [
+  {
+   "pair": [
+    "rest",
+    "ground"
+   ],
+   "best_case_distance": 2.677
+  },
+  {
+   "pair": [
+    "close",
+    "pattern"
+   ],
+   "best_case_distance": 2.689
+  },
+  {
+   "pair": [
+    "observe",
+    "break"
+   ],
+   "best_case_distance": 2.73
+  },
+  {
+   "pair": [
+    "observe",
+    "ground"
+   ],
+   "best_case_distance": 2.791
+  },
+  {
+   "pair": [
+    "open",
+    "water"
+   ],
+   "best_case_distance": 3.101
+  }
+ ]
+}

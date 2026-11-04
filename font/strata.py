@@ -320,6 +320,22 @@ def main():
         f.write(specimen_svg(glyphs))
     with open(os.path.join(HERE, "glyphs.json"), "w", encoding="utf-8") as f:
         json.dump({"roots": ROOTS, "currents": CURRENTS, "roles": ROLES}, f, indent=2)
+    # Geometry for the synthesizer's spectral script layer (design units,
+    # side bearings applied, y up from the baseline, height CAP).
+    geo = {
+        "cap": CAP,
+        "glyphs": {
+            chr(cp): {
+                "id": gid,
+                "class": cls,
+                "advance": round(w + 2 * SB),
+                "rects": [[round(x0 + SB), round(y0), round(x1 + SB), round(y1)] for x0, y0, x1, y1 in rs],
+            }
+            for cp, (gid, cls, rs, w) in sorted(glyphs.items())
+        },
+    }
+    with open(os.path.join(ROOT, "spec", "glyphs.json"), "w", encoding="utf-8") as f:
+        json.dump(geo, f, ensure_ascii=False, indent=1)
     print(f"{len(glyphs)} glyphs; closest roots: {closest[1]} and {closest[2]}, distance {closest[0]}")
 
 

@@ -205,3 +205,23 @@ def sine(hz: float, length: int, g: float = 1.0) -> Signal:
 
 def peak(x: Signal) -> float:
     return float(np.max(np.abs(x))) if len(x) else 0.0
+
+
+def saturate(x: Signal, drive: float) -> Signal:
+    return np.tanh(drive * x) / math.tanh(drive)
+
+
+def ringmod(a: Signal, b: Signal, g: float = 1.0) -> Signal:
+    n = min(len(a), len(b))
+    return a[:n] * b[:n] * g
+
+
+def buzz(hz: float, length: int, g: float = 1.0) -> Signal:
+    y = zeros(length)
+    i = idx(length)
+    k = 1
+    while k * hz < 8000:
+        w = (2 * math.pi * hz * k) / SR
+        y = y + (g * np.sin(w * i)) / k
+        k += 2
+    return y

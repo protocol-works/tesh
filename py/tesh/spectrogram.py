@@ -1,0 +1,45 @@
+"""Spectrogram PNG, numpy only. Log frequency, so the Tesh script layer
+(9 to 18 kHz, one octave) reads with the same proportions as the font."""
+from __future__ import annotations
+
+import struct
+import zlib
+
+import numpy as np
+
+
+def spectrogram(x: np.ndarray, sr: int, n_fft: int = 2048, hop: int = 128,
+                f_min: float = 60.0, f_max: float = 20000.0, height: int = 480,
+                floor_db: float = -90.0) -> np.ndarray:
+    """Returns an image array [height, frames] in 0..1, low frequencies at the bottom."""
+    x = np.asarray(x, dtype=np.float64)
+    win = np.hanning(n_fft)
+    frames = max(1, 1 + (len(x) - n_fft) // hop)
+    pad = np.concatenate([x, np.zeros(n_fft)])
+    spec = np.empty((n_fft // 2 + 1, frames))
+    for t in range(frames):
+        seg = pad[t * hop: t * hop + n_fft] * win
+        spec[:, t] = np.abs(np.fft.rfft(seg))
+    db = 20 * np.log10(spec / (spec.max() or 1) + 1e-12)
+    freqs = np.fft.rfftfreq(n_fft, 1 / sr)
+    rows = np.geomspace(f_min, f_max, height)
+    img = np.empty((height, frames))
+    for t in range(frames):
+        img[:, t] = np.interp(rows, freqs, db[:, t])
+    img = np.clip((img - floor_db) / -floor_db, 0, 1)
+    return img[::-1]
+
+
+def write_png(path: str, img: np.ndarray) -> None:
+    """Grayscale PNG from an array in 0..1."""
+    a = (np.clip(img, 0, 1) * 255).astype(np.uint8)
+    h, w = a.shape
+    raw = b"".join(b"\x00" + a[r].tobytes() for r in range(h))
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(png)

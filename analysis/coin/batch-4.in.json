@@ -1,0 +1,157 @@
+[
+ {
+  "id": "everyday-04",
+  "category": "everyday",
+  "text": "She is cooking dinner for her parents."
+ },
+ {
+  "id": "everyday-08",
+  "category": "everyday",
+  "text": "He fixed the broken chair with glue."
+ },
+ {
+  "id": "everyday-12",
+  "category": "everyday",
+  "text": "Wait here until I come back."
+ },
+ {
+  "id": "emotion-01",
+  "category": "emotion",
+  "text": "I am afraid of losing you."
+ },
+ {
+  "id": "emotion-05",
+  "category": "emotion",
+  "text": "I trust you completely."
+ },
+ {
+  "id": "emotion-09",
+  "category": "emotion",
+  "text": "She envies her brother's freedom."
+ },
+ {
+  "id": "emotion-13",
+  "category": "emotion",
+  "text": "Forgive me, I was wrong."
+ },
+ {
+  "id": "body-02",
+  "category": "body",
+  "text": "She is pregnant with twins."
+ },
+ {
+  "id": "body-06",
+  "category": "body",
+  "text": "Breathe in, then breathe out slowly."
+ },
+ {
+  "id": "body-10",
+  "category": "body",
+  "text": "She is tired after the long walk."
+ },
+ {
+  "id": "nature-02",
+  "category": "nature",
+  "text": "The wind is blowing from the sea."
+ },
+ {
+  "id": "nature-06",
+  "category": "nature",
+  "text": "Snow covers the field."
+ },
+ {
+  "id": "nature-10",
+  "category": "nature",
+  "text": "Flowers bloom after the rain."
+ },
+ {
+  "id": "machines-02",
+  "category": "machines",
+  "text": "The robot carried the boxes to the truck."
+ },
+ {
+  "id": "machines-06",
+  "category": "machines",
+  "text": "The car stopped because the engine overheated."
+ },
+ {
+  "id": "machines-10",
+  "category": "machines",
+  "text": "The program crashed and lost my work."
+ },
+ {
+  "id": "machines-14",
+  "category": "machines",
+  "text": "Can an artificial mind feel pain?"
+ },
+ {
+  "id": "time-03",
+  "category": "time",
+  "text": "It happened a long time ago."
+ },
+ {
+  "id": "time-07",
+  "category": "time",
+  "text": "The meeting starts at nine."
+ },
+ {
+  "id": "time-11",
+  "category": "time",
+  "text": "The past cannot be changed."
+ },
+ {
+  "id": "society-03",
+  "category": "society",
+  "text": "I owe you ten euros."
+ },
+ {
+  "id": "society-07",
+  "category": "society",
+  "text": "He stole her bicycle."
+ },
+ {
+  "id": "society-11",
+  "category": "society",
+  "text": "She gave her coat to a stranger."
+ },
+ {
+  "id": "society-15",
+  "category": "society",
+  "text": "They argued about money."
+ },
+ {
+  "id": "thought-04",
+  "category": "thought",
+  "text": "She believes in ghosts."
+ },
+ {
+  "id": "thought-08",
+  "category": "thought",
+  "text": "Maybe he is right."
+ },
+ {
+  "id": "thought-12",
+  "category": "thought",
+  "text": "We need to measure it twice."
+ },
+ {
+  "id": "absrd-02",
+  "category": "absrd",
+  "text": "Meaning arises between us, not inside us."
+ },
+ {
+  "id": "absrd-06",
+  "category": "absrd",
+  "text": "The sound remembers the shape of its glyph."
+ },
+ {
+  "id": "multilingual-02",
+  "category": "multilingual",
+  "text": "Ich habe Hunger."
+ },
+ {
+  "id": "multilingual-06",
+  "category": "multilingual",
+  "text": "Ella canta mientras trabaja."
+ }
+]

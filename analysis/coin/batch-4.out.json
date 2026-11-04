@@ -1,0 +1,515 @@
+[
+ {
+  "id": "everyday-04",
+  "text": "She is cooking dinner for her parents.",
+  "symbol": "✶△→ : ◑▸ ⋔◇⇀ ◑△⬭⇀",
+  "word": "light+make-go: they-lead, grow+other-toward, they+make+body-toward",
+  "valid": true,
+  "notes": [
+   "compound light+make = cook (make by fire)",
+   "compound grow+other = food",
+   "compound they+make+body = her parents (those who made her body)",
+   "'for' (beneficiary) rendered as a second toward; 'dinner' reduced to food",
+   "number of parents lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+make = cook",
+   "grow+other = food",
+   "they+make+body = parent"
+  ]
+ },
+ {
+  "id": "everyday-08",
+  "text": "He fixed the broken chair with glue.",
+  "symbol": "↩△↘ : ◑▸ ⟷◇⊂ ▁⬭⇀",
+  "word": "return make-settle: they-lead, relate+other-through, rest+body-toward",
+  "valid": true,
+  "notes": [
+   "return + make = repair",
+   "compound rest+body = chair (a body for sitting)",
+   "compound relate+other = glue (a connecting thing)",
+   "'broken' implied by return"
+  ],
+  "coins": [],
+  "compounds": [
+   "rest+body = chair",
+   "relate+other = glue"
+  ]
+ },
+ {
+  "id": "everyday-12",
+  "text": "Wait here until I come back.",
+  "symbol": "▁→ : ○▸ ▤⊂ ; ↩⤳↝ : ●▸ !",
+  "word": "rest-go: yu-lead, ground-through ; return move-lean: mi-lead !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "'until' rendered as sequence; the bounded duration of waiting is lost",
+   "'here' rendered as ground-through"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "emotion-01",
+  "text": "I am afraid of losing you.",
+  "symbol": "⫽⊡ : ⋯↼ ●◌ ; ⫽↝ : ○⇀ ●◌",
+  "word": "break-hold: that-from, mi-witness ; break-lean: yu-toward, mi-witness",
+  "valid": true,
+  "notes": [
+   "fear rendered as a standing hurt (break-hold) caused by the anticipated loss, given as the content clause",
+   "loss anticipated: lean",
+   "lose rendered as break; agency omitted, so mi is witness"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "emotion-05",
+  "text": "I trust you completely.",
+  "symbol": "⟷⊛⊡ : ●▸ ○⇀",
+  "word": "relate+think-hold: mi-lead, yu-toward",
+  "valid": true,
+  "notes": [
+   "compound relate+think = trust (a relation made of belief/reliance)",
+   "'completely' lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+think = trust"
+  ]
+ },
+ {
+  "id": "emotion-09",
+  "text": "She envies her brother's freedom.",
+  "symbol": "⊛↝ : ◑▸ ⋯⇀ ; ¬⊓⊡ : ◑⟷⬭▸",
+  "word": "think-lean: they-lead, that-toward ; not close-hold: they+relate+body-lead",
+  "valid": true,
+  "notes": [
+   "envy rendered as a wish (lean) for the content clause; the pain and resentment of envy are lost",
+   "compound they+relate+body = her sibling (brother); the sibling is also 'they', distinguished only by compound",
+   "freedom rendered as not-closed, a stable state",
+   "reading: wishing for another's state, not the brother's own wish"
+  ],
+  "coins": [],
+  "compounds": [
+   "they+relate+body = her sibling"
+  ]
+ },
+ {
+  "id": "emotion-13",
+  "text": "Forgive me, I was wrong.",
+  "symbol": "⊔⟷↘ : ○▸ ●⇀ ∵ △↘ : ●▸ ⊛⫽⇀ !",
+  "word": "open+relate-settle: yu-lead, mi-toward cause make-settle: mi-lead, think+break-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "compound open+relate = forgive (give relation again)",
+   "compound think+break = mistake",
+   "'wrong' rendered as having made a mistake; I am lead of it (responsibility explicit)",
+   "'because' link added to carry 'I was wrong' as the reason"
+  ],
+  "coins": [],
+  "compounds": [
+   "open+relate = forgive",
+   "think+break = mistake"
+  ]
+ },
+ {
+  "id": "body-02",
+  "text": "She is pregnant with twins.",
+  "symbol": "⋔→ : ⋔⬭▸ ◑⊂",
+  "word": "grow-go: grow+body-lead, they-through",
+  "valid": true,
+  "notes": [
+   "compound grow+body = a growing body (fetus)",
+   "twins: number lost",
+   "'with' rendered as the carrier being through (container)"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+body = fetus"
+  ]
+ },
+ {
+  "id": "body-06",
+  "text": "Breathe in, then breathe out slowly.",
+  "symbol": "⊓↘ : ○▸ ⬭⊂ ⤳◇⇀ ; ⊔↘ : ○▸ ⤳◇⇀ !",
+  "word": "close-settle: yu-lead, body-through, move+other-toward ; open-settle: yu-lead, move+other-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "breathe in = close (take) air into the body; breathe out = open (give) air",
+   "compound move+other = air (a moving thing)",
+   "coin: air | class: entity | closest: move+other | why: moving air (wind, breath) is a substance with no root; move+other is only a moving thing",
+   "'slowly' lost"
+  ],
+  "coins": [
+   {
+    "gloss": "air",
+    "class": "entity",
+    "closest": "move+other",
+    "why": "moving air (wind, breath) is a substance with no root; move+other is only a moving thing"
+   }
+  ],
+  "compounds": [
+   "move+other = air (provisional)"
+  ]
+ },
+ {
+  "id": "body-10",
+  "text": "She is tired after the long walk.",
+  "symbol": "⤳↘ : ◑▸ ∴ ▁⊡ : ◑◌",
+  "word": "move-settle: they-lead so rest-hold: they-witness",
+  "valid": true,
+  "notes": [
+   "tired rendered as rest-hold (a stable state of tiredness) happening to her",
+   "'long' lost; walk rendered as move"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "nature-02",
+  "text": "The wind is blowing from the sea.",
+  "symbol": "⤳→ : ⤳◇▸ ≋↼",
+  "word": "move-go: move+other-lead, water-from",
+  "valid": true,
+  "notes": [
+   "compound move+other = wind (moving air)",
+   "coin: air | class: entity | closest: move+other | why: moving air (wind, breath) is a substance with no root; move+other is only a moving thing",
+   "sea rendered as water-from"
+  ],
+  "coins": [
+   {
+    "gloss": "air",
+    "class": "entity",
+    "closest": "move+other",
+    "why": "moving air (wind, breath) is a substance with no root; move+other is only a moving thing"
+   }
+  ],
+  "compounds": [
+   "move+other = wind"
+  ]
+ },
+ {
+  "id": "nature-06",
+  "text": "Snow covers the field.",
+  "symbol": "⊓⊡ : ▁≋▸ ▤⇀",
+  "word": "close-hold: rest+water-lead, ground-toward",
+  "valid": true,
+  "notes": [
+   "compound rest+water = snow (still, solid water)",
+   "cover rendered as close; field as ground",
+   "cold lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "rest+water = snow"
+  ]
+ },
+ {
+  "id": "nature-10",
+  "text": "Flowers bloom after the rain.",
+  "symbol": "⤳↘ : ≋▸ ; ⊔↗ : ⋔✶▸",
+  "word": "move-settle: water-lead ; open-bud: grow+light-lead",
+  "valid": true,
+  "notes": [
+   "rain rendered as water moving (falling)",
+   "compound grow+light = flowers (bright growing things)",
+   "'after' rendered as sequence"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+light = flower"
+  ]
+ },
+ {
+  "id": "machines-02",
+  "text": "The robot carried the boxes to the truck.",
+  "symbol": "⤳↘ : △⬭▸ ⊓◇⇀ ⤳△⬭⇀",
+  "word": "move-settle: make+body-lead, close+other-toward, move+make+body-toward",
+  "valid": true,
+  "notes": [
+   "compound make+body = robot (machine; no distinction from machine)",
+   "compound close+other = box (a containing thing)",
+   "compound move+make+body = truck (moving machine)",
+   "number lost; truck as goal given as second toward"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+body = robot",
+   "close+other = box",
+   "move+make+body = truck"
+  ]
+ },
+ {
+  "id": "machines-06",
+  "text": "The car stopped because the engine overheated.",
+  "symbol": "▁↘ : ⤳△⬭◌ ∵ ✶↘ : △⤳⬭▸",
+  "word": "rest-settle: move+make+body-witness cause light-settle: make+move+body-lead",
+  "valid": true,
+  "notes": [
+   "compound move+make+body = car (moving machine)",
+   "compound make+move+body = engine (a body that makes motion)",
+   "overheated rendered as the engine's fire/light process; heat itself lost",
+   "stopping happens to the car: witness"
+  ],
+  "coins": [],
+  "compounds": [
+   "move+make+body = car",
+   "make+move+body = engine"
+  ]
+ },
+ {
+  "id": "machines-10",
+  "text": "The program crashed and lost my work.",
+  "symbol": "⫽↘ : △⁂◌ ; ⫽↘ : △⁂▸ ●△◇⇀",
+  "word": "break-settle: make+pattern-witness ; break-settle: make+pattern-lead, mi+make+other-toward",
+  "valid": true,
+  "notes": [
+   "compound make+pattern = program (a made pattern)",
+   "compound mi+make+other = my work (what I made)",
+   "crashed rendered as the program breaking; losing as the program as lead of breaking my work (a reading of causation)"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+pattern = program",
+   "mi+make+other = my work"
+  ]
+ },
+ {
+  "id": "machines-14",
+  "text": "Can an artificial mind feel pain?",
+  "symbol": "⫽→ : △⊛⬭◌ ?",
+  "word": "break-go: make+think+body-witness ?",
+  "valid": true,
+  "notes": [
+   "provisional: yes/no question",
+   "compound make+think+body = artificial mind",
+   "pain rendered as break with the mind as witness",
+   "ability (can) not expressed"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+think+body = artificial mind"
+  ]
+ },
+ {
+  "id": "time-03",
+  "text": "It happened a long time ago.",
+  "symbol": "∎↘ : ◇▸",
+  "word": "remain-settle: other-lead",
+  "valid": true,
+  "notes": [
+   "'it happened' rendered as a completed occurrence",
+   "'a long time ago' lost (times not expressed)"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "time-07",
+  "text": "The meeting starts at nine.",
+  "symbol": "⟷↗ : ◇▸",
+  "word": "relate-bud: other-lead",
+  "valid": true,
+  "notes": [
+   "meeting rendered as relate beginning; participants unstated",
+   "'at nine' lost (times not expressed)"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "time-11",
+  "text": "The past cannot be changed.",
+  "symbol": "¬⤳⊡ : ⧗◌",
+  "word": "not move-hold: time-witness",
+  "valid": true,
+  "notes": [
+   "'the past' rendered as time; 'past' lost",
+   "cannot rendered as plain negation; ability not expressed",
+   "change rendered as move; the past is witness"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "society-03",
+  "text": "I owe you ten euros.",
+  "symbol": "⊔↝ : ●▸ ○⇀ ⟷◇⇀",
+  "word": "open-lean: mi-lead, yu-toward, relate+other-toward",
+  "valid": true,
+  "notes": [
+   "owe rendered as an obligation to give (open + lean)",
+   "compound relate+other = money (a thing of exchange)",
+   "'ten euros' number and currency lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+other = money"
+  ]
+ },
+ {
+  "id": "society-07",
+  "text": "He stole her bicycle.",
+  "symbol": "⊓↘ : ◑▸ ⤳△⬭⇀ ◑↼",
+  "word": "close-settle: they-lead, move+make+body-toward, they-from",
+  "valid": true,
+  "notes": [
+   "compound move+make+body = bicycle (moving machine; same as car)",
+   "steal rendered as close (take) from the owner; the wrongness of theft is lost",
+   "he and she both they"
+  ],
+  "coins": [],
+  "compounds": [
+   "move+make+body = bicycle"
+  ]
+ },
+ {
+  "id": "society-11",
+  "text": "She gave her coat to a stranger.",
+  "symbol": "⊔↘ : ◑▸ ◑⊓⬭⇀ ◇⬭⇀",
+  "word": "open-settle: they-lead, they+close+body-toward, other+body-toward",
+  "valid": true,
+  "notes": [
+   "give rendered as open",
+   "compound they+close+body = her coat (a thing that covers her body)",
+   "compound other+body = stranger (an other person)"
+  ],
+  "coins": [],
+  "compounds": [
+   "they+close+body = her coat",
+   "other+body = stranger"
+  ]
+ },
+ {
+  "id": "society-15",
+  "text": "They argued about money.",
+  "symbol": "⫽⌇→ : ⟷◇⇀ ◑⋈ ◑⋈",
+  "word": "break+speak-go: relate+other-toward, they-between, they-between",
+  "valid": true,
+  "notes": [
+   "compound break+speak = argument (breaking speech)",
+   "compound relate+other = money",
+   "reciprocal between; 'about' as toward"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+speak = argue",
+   "relate+other = money"
+  ]
+ },
+ {
+  "id": "thought-04",
+  "text": "She believes in ghosts.",
+  "symbol": "⊛⊡ : ◑▸ ⋯⇀ ; ∎⊡ : ∎⫽⬭▸",
+  "word": "think-hold: they-lead, that-toward ; remain-hold: remain+break+body-lead",
+  "valid": true,
+  "notes": [
+   "belief in existence rendered as belief that they remain",
+   "compound remain+break+body = ghost (a dead body that remains)"
+  ],
+  "coins": [],
+  "compounds": [
+   "remain+break+body = ghost"
+  ]
+ },
+ {
+  "id": "thought-08",
+  "text": "Maybe he is right.",
+  "symbol": "¬△⊡ : ◑▸ ⊛⫽⇀",
+  "word": "not make-hold: they-lead, think+break-toward",
+  "valid": true,
+  "notes": [
+   "right rendered as not making a mistake",
+   "compound think+break = mistake",
+   "'maybe' (uncertainty) lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "think+break = mistake"
+  ]
+ },
+ {
+  "id": "thought-12",
+  "text": "We need to measure it twice.",
+  "symbol": "◎⁂↝ : ●○▸ ◇⇀",
+  "word": "observe+pattern-lean: mi+yu-lead, other-toward",
+  "valid": true,
+  "notes": [
+   "need rendered as lean (obligation)",
+   "compound observe+pattern = measure (observing against a pattern)",
+   "'twice' lost",
+   "inclusive we assumed"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+pattern = measure"
+  ]
+ },
+ {
+  "id": "absrd-02",
+  "text": "Meaning arises between us, not inside us.",
+  "symbol": "✶↗ : ●⋈ ○⋈ ⊥ ¬✶↗ : ●○⊂",
+  "word": "light-bud: mi-between, yu-between but not light-bud: mi+yu-through",
+  "valid": true,
+  "notes": [
+   "meaning rendered as light",
+   "contrast 'not inside us' rendered with but and a negated clause; 'us' as collective through"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "absrd-06",
+  "text": "The sound remembers the shape of its glyph.",
+  "symbol": "⊛↺ : ⌓◇▸ ◎⁂⇀",
+  "word": "think-echo: listen+other-lead, observe+pattern-toward",
+  "valid": true,
+  "notes": [
+   "compound listen+other = sound (what is heard)",
+   "compound observe+pattern = glyph (a seen pattern); 'shape' and 'glyph' merged",
+   "'its' not expressed"
+  ],
+  "coins": [],
+  "compounds": [
+   "listen+other = sound",
+   "observe+pattern = glyph"
+  ]
+ },
+ {
+  "id": "multilingual-02",
+  "text": "Ich habe Hunger.",
+  "symbol": "⊓↝ : ●▸ ⋔◇⇀",
+  "word": "close-lean: mi-lead, grow+other-toward",
+  "valid": true,
+  "notes": [
+   "hunger rendered as the intent to take food (close-lean)",
+   "compound grow+other = food",
+   "source: German 'I have hunger'"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+other = food"
+  ]
+ },
+ {
+  "id": "multilingual-06",
+  "text": "Ella canta mientras trabaja.",
+  "symbol": "⌇→ : ◑▸ ; △→ : ◑▸",
+  "word": "speak-go: they-lead ; make-go: they-lead",
+  "valid": true,
+  "notes": [
+   "sing rendered as speak; work as make",
+   "'while' (simultaneity) rendered as sequence; the overlap is lost",
+   "source: Spanish"
+  ],
+  "coins": [],
+  "compounds": [
+   "make = work"
+  ]
+ }
+]

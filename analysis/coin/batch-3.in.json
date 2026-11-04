@@ -1,0 +1,157 @@
+[
+ {
+  "id": "everyday-03",
+  "category": "everyday",
+  "text": "The door is locked, use the back entrance."
+ },
+ {
+  "id": "everyday-07",
+  "category": "everyday",
+  "text": "My phone battery died again."
+ },
+ {
+  "id": "everyday-11",
+  "category": "everyday",
+  "text": "I bought bread, but I forgot the milk."
+ },
+ {
+  "id": "everyday-15",
+  "category": "everyday",
+  "text": "The coffee is too hot to drink."
+ },
+ {
+  "id": "emotion-04",
+  "category": "emotion",
+  "text": "He is angry because nobody listened to him."
+ },
+ {
+  "id": "emotion-08",
+  "category": "emotion",
+  "text": "Don't worry, everything will be fine."
+ },
+ {
+  "id": "emotion-12",
+  "category": "emotion",
+  "text": "I am bored and lonely tonight."
+ },
+ {
+  "id": "body-01",
+  "category": "body",
+  "text": "My head hurts."
+ },
+ {
+  "id": "body-05",
+  "category": "body",
+  "text": "The wound is healing slowly."
+ },
+ {
+  "id": "body-09",
+  "category": "body",
+  "text": "The baby was born at dawn."
+ },
+ {
+  "id": "nature-01",
+  "category": "nature",
+  "text": "The sun rises over the mountains."
+ },
+ {
+  "id": "nature-05",
+  "category": "nature",
+  "text": "The fire burned the whole forest."
+ },
+ {
+  "id": "nature-09",
+  "category": "nature",
+  "text": "The earthquake shook the city."
+ },
+ {
+  "id": "machines-01",
+  "category": "machines",
+  "text": "The machine is learning from our conversations."
+ },
+ {
+  "id": "machines-05",
+  "category": "machines",
+  "text": "The model generated a picture of a cat."
+ },
+ {
+  "id": "machines-09",
+  "category": "machines",
+  "text": "Does the machine understand what it says?"
+ },
+ {
+  "id": "machines-13",
+  "category": "machines",
+  "text": "The camera is recording us."
+ },
+ {
+  "id": "time-02",
+  "category": "time",
+  "text": "Time heals all wounds."
+ },
+ {
+  "id": "time-06",
+  "category": "time",
+  "text": "I forgot your birthday."
+ },
+ {
+  "id": "time-10",
+  "category": "time",
+  "text": "Wait a moment."
+ },
+ {
+  "id": "society-02",
+  "category": "society",
+  "text": "They elected a new leader."
+ },
+ {
+  "id": "society-06",
+  "category": "society",
+  "text": "We share the apartment with two friends."
+ },
+ {
+  "id": "society-10",
+  "category": "society",
+  "text": "They signed the contract today."
+ },
+ {
+  "id": "society-14",
+  "category": "society",
+  "text": "He promised to return the book."
+ },
+ {
+  "id": "thought-03",
+  "category": "thought",
+  "text": "Let me explain why this matters."
+ },
+ {
+  "id": "thought-07",
+  "category": "thought",
+  "text": "If you ask, I will tell you the truth."
+ },
+ {
+  "id": "thought-11",
+  "category": "thought",
+  "text": "Imagine a world without borders."
+ },
+ {
+  "id": "absrd-01",
+  "category": "absrd",
+  "text": "The observer constitutes the observed."
+ },
+ {
+  "id": "absrd-05",
+  "category": "absrd",
+  "text": "A symbol is a relation that has forgotten it is one."
+ },
+ {
+  "id": "multilingual-01",
+  "category": "multilingual",
+  "text": "Je pense à toi tous les jours."
+ },
+ {
+  "id": "multilingual-05",
+  "category": "multilingual",
+  "text": "Ты меня слышишь?"
+ }
+]

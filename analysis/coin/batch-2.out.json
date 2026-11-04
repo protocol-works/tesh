@@ -1,0 +1,490 @@
+[
+ {
+  "id": "everyday-02",
+  "text": "I'm going to the market tomorrow morning.",
+  "symbol": "⤳↝ : ●▸ ⊔⊓▤⇀",
+  "word": "move-lean: mi-lead, open+close+ground-toward",
+  "valid": true,
+  "notes": [
+   "tomorrow morning not expressed",
+   "going as intended motion, lean",
+   "market rendered as place of giving and taking"
+  ],
+  "coins": [],
+  "compounds": [
+   "open+close+ground = market (place of exchange)"
+  ]
+ },
+ {
+  "id": "everyday-06",
+  "text": "Please wash your hands before eating.",
+  "symbol": "⊓⋔↝ : ○▸ ⇒ △≋↘ : ○▸ ○△⬭⇀ !",
+  "word": "close+grow-lean: yu-lead cond make+water-settle: yu-lead, yu+make+body-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "'before eating' rendered as cond with eating as about-to (lean): when about to eat, wash",
+   "politeness 'please' lost",
+   "washing rendered as making with water; hands as possessed maker-body"
+  ],
+  "coins": [],
+  "compounds": [
+   "close+grow = eat (take in for growth)",
+   "make+water = wash",
+   "yu+make+body = your hands (maker body)"
+  ]
+ },
+ {
+  "id": "everyday-10",
+  "text": "The children are playing in the garden.",
+  "symbol": "△▁→ : ⋔⬭▸ ⋔▤⊂",
+  "word": "make+rest-go: grow+body-lead, grow+ground-through",
+  "valid": true,
+  "notes": [
+   "play rendered as making that is rest",
+   "number lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+rest = play",
+   "grow+body = child",
+   "grow+ground = garden"
+  ]
+ },
+ {
+  "id": "everyday-14",
+  "text": "They are moving to a new city next month.",
+  "symbol": "⤳↝ : ◑▸ △▤⇀",
+  "word": "move-lean: they-lead, make+ground-toward",
+  "valid": true,
+  "notes": [
+   "next month not expressed",
+   "'new city' as make+ground, a made place",
+   "moving house read as relocating"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+ground = new city (a made place)"
+  ]
+ },
+ {
+  "id": "emotion-03",
+  "text": "I miss my grandmother.",
+  "symbol": "⫽⟷⊡ : ●▸ ●⧗⬭⇀",
+  "word": "break+relate-hold: mi-lead, mi+time+body-toward",
+  "valid": true,
+  "notes": [
+   "missing rendered as a broken yet standing relation",
+   "grandmother as elder-body; possessor attached by compound"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+relate = longing/absence",
+   "time+body = elder (grandmother)"
+  ]
+ },
+ {
+  "id": "emotion-07",
+  "text": "I feel ashamed of what I said.",
+  "symbol": "⫽◎⊡ : ⋯↼ ●◌ ; ⌇↘ : ●▸",
+  "word": "break+observe-hold: that-from, mi-witness ; speak-settle: mi-lead",
+  "valid": true,
+  "notes": [
+   "shame rendered as a broken self-seeing that happens to the experiencer",
+   "content clause: what I said",
+   "guilt versus shame distinction partly lost"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+observe = shame"
+  ]
+ },
+ {
+  "id": "emotion-11",
+  "text": "He hopes she will call him.",
+  "symbol": "⊛↝ : ◑▸ ⋯⇀ ; ⌇↝ : ◑▸ ◑⇀",
+  "word": "think-lean: they-lead, that-toward ; speak-lean: they-lead, they-toward",
+  "valid": true,
+  "notes": [
+   "hope rendered as lean-shaped thinking",
+   "he, she and him all collapse to they; the two parties are not distinguished",
+   "call rendered as speak"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "emotion-15",
+  "text": "I am proud of you.",
+  "symbol": "✶⟷⊡ : ●▸ ○⇀",
+  "word": "light+relate-hold: mi-lead, yu-toward",
+  "valid": true,
+  "notes": [
+   "pride rendered as a relation that shines"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+relate = pride/esteem"
+  ]
+ },
+ {
+  "id": "body-04",
+  "text": "I am hungry and thirsty.",
+  "symbol": "⫽⊓⋔⊡ : ●◌ ; ⫽⊓≋⊡ : ●◌",
+  "word": "break+close+grow-hold: mi-witness ; break+close+water-hold: mi-witness",
+  "valid": true,
+  "notes": [
+   "hunger and thirst as broken intake of food and of water, undergone by the body"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+close+grow = hunger",
+   "break+close+water = thirst"
+  ]
+ },
+ {
+  "id": "body-08",
+  "text": "The old man died peacefully in his sleep.",
+  "symbol": "⫽↘ : ▁⊂ ⧗⬭◌",
+  "word": "break-settle: rest-through, time+body-witness",
+  "valid": true,
+  "notes": [
+   "peacefully not expressed",
+   "male gender lost; old man as elder-body",
+   "dying as break, undergone"
+  ],
+  "coins": [],
+  "compounds": [
+   "time+body = elder"
+  ]
+ },
+ {
+  "id": "body-12",
+  "text": "Eat something, you are weak.",
+  "symbol": "⊓⋔↝ : ○▸ ◇⇀ ! . ⫽△⊡ : ○◌",
+  "word": "close+grow-lean: yu-lead, other-toward ! . break+make-hold: yu-witness",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "split into two sentences so the imperative does not cover the reason",
+   "weak rendered as broken capacity to make",
+   "'something' as other"
+  ],
+  "coins": [],
+  "compounds": [
+   "close+grow = eat",
+   "break+make = weak"
+  ]
+ },
+ {
+  "id": "nature-04",
+  "text": "Birds fly south for the winter.",
+  "symbol": "⤳↺ : ⤳⬭▸ ▤⇀ ∵ ∎⊡ : ⫽✶⧗▸",
+  "word": "move-echo: move+body-lead, ground-toward cause remain-hold: break+light+time-lead",
+  "valid": true,
+  "notes": [
+   "birds as moving bodies; flying and south not expressed beyond ground-toward",
+   "'for the winter' rendered as cause",
+   "winter as time of fading light",
+   "recurring yearly migration as echo"
+  ],
+  "coins": [],
+  "compounds": [
+   "move+body = bird (moving body)",
+   "break+light+time = winter"
+  ]
+ },
+ {
+  "id": "nature-08",
+  "text": "The stars are very bright tonight.",
+  "symbol": "✶⊡ : ✶⬭▸",
+  "word": "light-hold: light+body-lead",
+  "valid": true,
+  "notes": [
+   "'very' and 'tonight' not expressed"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+body = star"
+  ]
+ },
+ {
+  "id": "nature-12",
+  "text": "Seeds sleep in the frozen soil.",
+  "symbol": "▁⊡ : ⋔◇▸ ▁▤⊂",
+  "word": "rest-hold: grow+other-lead, rest+ground-through",
+  "valid": true,
+  "notes": [
+   "frozen soil as stilled ground",
+   "sleeping as rest"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+other = seed (what grows)",
+   "rest+ground = frozen soil"
+  ]
+ },
+ {
+  "id": "machines-04",
+  "text": "The network is down.",
+  "symbol": "⫽⊡ : ⟷⁂◌",
+  "word": "break-hold: relate+pattern-witness",
+  "valid": true,
+  "notes": [
+   "down rendered as broken, undergone"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+pattern = network"
+  ]
+ },
+ {
+  "id": "machines-08",
+  "text": "The sensor measures the temperature every second.",
+  "symbol": "◎↺ : ◎△⬭▸ ∀⧗⊂ ✶◇⇀",
+  "word": "observe-echo: observe+make+body-lead, all+time-through, light+other-toward",
+  "valid": true,
+  "notes": [
+   "every second rendered as at all moments; the unit second lost",
+   "measuring rendered as observing",
+   "temperature as the thing of light/heat"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+make+body = sensor (observing machine)",
+   "light+other = temperature (heat thing)"
+  ]
+ },
+ {
+  "id": "machines-12",
+  "text": "The algorithm sorts the names by length.",
+  "symbol": "△⁂→ : ⊛⁂▸ ◎▤⊂ ⌇✶⇀",
+  "word": "make+pattern-go: think+pattern-lead, observe+ground-through, speak+light-toward",
+  "valid": true,
+  "notes": [
+   "sorting as making pattern",
+   "length as measured extent",
+   "by length as through"
+  ],
+  "coins": [],
+  "compounds": [
+   "think+pattern = algorithm",
+   "speak+light = name",
+   "observe+ground = length (measured extent)"
+  ]
+ },
+ {
+  "id": "time-01",
+  "text": "I remember the first time we met.",
+  "symbol": "⊛↺ : ●▸ ⋯⇀ ; ⟷↗ : ●◑▸",
+  "word": "think-echo: mi-lead, that-toward ; relate-bud: mi+they-lead",
+  "valid": true,
+  "notes": [
+   "first time we met rendered as the meeting beginning (bud)",
+   "we is exclusive of the addressee here",
+   "content clause follows"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "time-05",
+  "text": "We will meet again someday.",
+  "symbol": "↩⟷↝ : ●○▸",
+  "word": "return relate-lean: mi+yu-lead",
+  "valid": true,
+  "notes": [
+   "someday not expressed",
+   "inclusive we assumed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "time-09",
+  "text": "Yesterday I was young; today I am old.",
+  "symbol": "∎↘ : ●▸ ⋔⬭⧉ ; ∎⊡ : ●▸ ⧗⬭⧉",
+  "word": "remain-settle: mi-lead, grow+body-as ; remain-hold: mi-lead, time+body-as",
+  "valid": true,
+  "notes": [
+   "yesterday and today not expressed; past vs present carried by settle and hold",
+   "young as grow+body, old as time+body"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+body = young",
+   "time+body = old"
+  ]
+ },
+ {
+  "id": "society-01",
+  "text": "She works as a nurse at the hospital.",
+  "symbol": "△→ : ◑▸ ⟷⋔▤⊂ ⟷⋔⬭⧉",
+  "word": "make-go: they-lead, relate+grow+ground-through, relate+grow+body-as",
+  "valid": true,
+  "notes": [
+   "she's name/gender lost",
+   "work as make",
+   "nurse as care-body; hospital as care-place"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+grow+body = nurse (one who cares)",
+   "relate+grow+ground = hospital (care place)"
+  ]
+ },
+ {
+  "id": "society-05",
+  "text": "The workers went on strike.",
+  "symbol": "⊓↘ : △⬭▸ △⇀",
+  "word": "close-settle: make+body-lead, make-toward",
+  "valid": true,
+  "notes": [
+   "strike rendered as workers refusing work"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+body = worker"
+  ]
+ },
+ {
+  "id": "society-09",
+  "text": "Can you help me carry this?",
+  "symbol": "⤳→ : ●▸ ○∥ ◇⇀ ?",
+  "word": "move-go: mi-lead, yu-with, other-toward ?",
+  "valid": true,
+  "notes": [
+   "provisional: yes/no question",
+   "ability (can) not expressed",
+   "help rendered as with: I carry, you accompany"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "society-13",
+  "text": "Our team won the game.",
+  "symbol": "⊓↘ : ⟷⬭▸ ●⊂ △▁⇀",
+  "word": "close-settle: relate+body-lead, mi-through, make+rest-toward",
+  "valid": true,
+  "notes": [
+   "win rendered as take",
+   "our as mi-through, assumed exclusive",
+   "game as play"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+body = team",
+   "make+rest = game/play"
+  ]
+ },
+ {
+  "id": "thought-02",
+  "text": "I don't know the answer.",
+  "symbol": "¬⊛⊡ : ●▸ ✶⇀",
+  "word": "not think-hold: mi-lead, light-toward",
+  "valid": true,
+  "notes": [
+   "answer rendered as light (meaning)"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "thought-06",
+  "text": "He decided to stay.",
+  "symbol": "⊛↘ : ◑▸ ⋯⇀ ; ∎↝ : ◑▸",
+  "word": "think-settle: they-lead, that-toward ; remain-lean: they-lead",
+  "valid": true,
+  "notes": [
+   "decision as settled thinking"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "thought-10",
+  "text": "That is a lie.",
+  "symbol": "∎⊡ : ◇▸ △⫽⌇⧉",
+  "word": "remain-hold: other-lead, make+break+speak-as",
+  "valid": true,
+  "notes": [
+   "that as other",
+   "lie rendered as deliberately broken speech"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+break+speak = lie"
+  ]
+ },
+ {
+  "id": "thought-14",
+  "text": "He doubts everything.",
+  "symbol": "⊓⊛↺ : ◑▸ ∀◇⇀",
+  "word": "close+think-echo: they-lead, all+other-toward",
+  "valid": true,
+  "notes": [
+   "doubt as repeatedly withholding thought"
+  ],
+  "coins": [],
+  "compounds": [
+   "close+think = doubt (refused belief)"
+  ]
+ },
+ {
+  "id": "absrd-04",
+  "text": "Attention is a form of care.",
+  "symbol": "∎⊡ : ◎⟷▸ ⟷⋔⧉",
+  "word": "remain-hold: observe+relate-lead, relate+grow-as",
+  "valid": true,
+  "notes": [
+   "care as a relation that grows"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+relate = attention",
+   "relate+grow = care"
+  ]
+ },
+ {
+  "id": "absrd-08",
+  "text": "We are tracing attention backwards through time.",
+  "symbol": "↩◎→ : ●○▸ ⧗⊂ ◎⟷⇀",
+  "word": "return observe-go: mi+yu-lead, time-through, observe+relate-toward",
+  "valid": true,
+  "notes": [
+   "tracing as observing; backwards as return",
+   "inclusive we"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+relate = attention"
+  ]
+ },
+ {
+  "id": "multilingual-04",
+  "text": "雨が降っています。",
+  "symbol": "≋→",
+  "word": "water-go",
+  "valid": true,
+  "notes": [
+   "it is raining as water going; progressive form lost"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "multilingual-08",
+  "text": "私はあなたを信じています。",
+  "symbol": "⊛⟷⊡ : ●▸ ○⇀",
+  "word": "think+relate-hold: mi-lead, yu-toward",
+  "valid": true,
+  "notes": [
+   "believe in rendered as trust: a relation of belief"
+  ],
+  "coins": [],
+  "compounds": [
+   "think+relate = trust"
+  ]
+ }
+]

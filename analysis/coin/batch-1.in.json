@@ -1,0 +1,162 @@
+[
+ {
+  "id": "everyday-01",
+  "category": "everyday",
+  "text": "Can you pass me the salt?"
+ },
+ {
+  "id": "everyday-05",
+  "category": "everyday",
+  "text": "We missed the last train home."
+ },
+ {
+  "id": "everyday-09",
+  "category": "everyday",
+  "text": "It is raining, so take an umbrella."
+ },
+ {
+  "id": "everyday-13",
+  "category": "everyday",
+  "text": "Turn off the lights when you leave."
+ },
+ {
+  "id": "emotion-02",
+  "category": "emotion",
+  "text": "She laughed until she cried."
+ },
+ {
+  "id": "emotion-06",
+  "category": "emotion",
+  "text": "We were happy that summer."
+ },
+ {
+  "id": "emotion-10",
+  "category": "emotion",
+  "text": "I am grateful for your patience."
+ },
+ {
+  "id": "emotion-14",
+  "category": "emotion",
+  "text": "They love each other deeply."
+ },
+ {
+  "id": "body-03",
+  "category": "body",
+  "text": "He is sleeping deeply."
+ },
+ {
+  "id": "body-07",
+  "category": "body",
+  "text": "My hands are cold."
+ },
+ {
+  "id": "body-11",
+  "category": "body",
+  "text": "He is sick with a fever."
+ },
+ {
+  "id": "nature-03",
+  "category": "nature",
+  "text": "The river floods every spring."
+ },
+ {
+  "id": "nature-07",
+  "category": "nature",
+  "text": "The tree grew taller than the house."
+ },
+ {
+  "id": "nature-11",
+  "category": "nature",
+  "text": "The moon pulls the tide."
+ },
+ {
+  "id": "machines-03",
+  "category": "machines",
+  "text": "Delete the file, then restart the computer."
+ },
+ {
+  "id": "machines-07",
+  "category": "machines",
+  "text": "I sent you a message yesterday."
+ },
+ {
+  "id": "machines-11",
+  "category": "machines",
+  "text": "Charge the battery overnight."
+ },
+ {
+  "id": "machines-15",
+  "category": "machines",
+  "text": "The code compiles, but the tests fail."
+ },
+ {
+  "id": "time-04",
+  "category": "time",
+  "text": "Soon the war will end."
+ },
+ {
+  "id": "time-08",
+  "category": "time",
+  "text": "Everything changes, nothing stays."
+ },
+ {
+  "id": "time-12",
+  "category": "time",
+  "text": "He always arrives late."
+ },
+ {
+  "id": "society-04",
+  "category": "society",
+  "text": "The teacher explained the lesson again."
+ },
+ {
+  "id": "society-08",
+  "category": "society",
+  "text": "The judge found him guilty."
+ },
+ {
+  "id": "society-12",
+  "category": "society",
+  "text": "The city is building a new bridge."
+ },
+ {
+  "id": "thought-01",
+  "category": "thought",
+  "text": "I think, therefore I am."
+ },
+ {
+  "id": "thought-05",
+  "category": "thought",
+  "text": "Choose one, not both."
+ },
+ {
+  "id": "thought-09",
+  "category": "thought",
+  "text": "I learned to swim when I was five."
+ },
+ {
+  "id": "thought-13",
+  "category": "thought",
+  "text": "I want to understand you."
+ },
+ {
+  "id": "absrd-03",
+  "category": "absrd",
+  "text": "The machine and the human are writing this together."
+ },
+ {
+  "id": "absrd-07",
+  "category": "absrd",
+  "text": "Nobody owns a conversation."
+ },
+ {
+  "id": "multilingual-03",
+  "category": "multilingual",
+  "text": "El perro duerme bajo la mesa."
+ },
+ {
+  "id": "multilingual-07",
+  "category": "multilingual",
+  "text": "Das Fenster ist offen."
+ }
+]

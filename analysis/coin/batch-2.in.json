@@ -1,0 +1,162 @@
+[
+ {
+  "id": "everyday-02",
+  "category": "everyday",
+  "text": "I'm going to the market tomorrow morning."
+ },
+ {
+  "id": "everyday-06",
+  "category": "everyday",
+  "text": "Please wash your hands before eating."
+ },
+ {
+  "id": "everyday-10",
+  "category": "everyday",
+  "text": "The children are playing in the garden."
+ },
+ {
+  "id": "everyday-14",
+  "category": "everyday",
+  "text": "They are moving to a new city next month."
+ },
+ {
+  "id": "emotion-03",
+  "category": "emotion",
+  "text": "I miss my grandmother."
+ },
+ {
+  "id": "emotion-07",
+  "category": "emotion",
+  "text": "I feel ashamed of what I said."
+ },
+ {
+  "id": "emotion-11",
+  "category": "emotion",
+  "text": "He hopes she will call him."
+ },
+ {
+  "id": "emotion-15",
+  "category": "emotion",
+  "text": "I am proud of you."
+ },
+ {
+  "id": "body-04",
+  "category": "body",
+  "text": "I am hungry and thirsty."
+ },
+ {
+  "id": "body-08",
+  "category": "body",
+  "text": "The old man died peacefully in his sleep."
+ },
+ {
+  "id": "body-12",
+  "category": "body",
+  "text": "Eat something, you are weak."
+ },
+ {
+  "id": "nature-04",
+  "category": "nature",
+  "text": "Birds fly south for the winter."
+ },
+ {
+  "id": "nature-08",
+  "category": "nature",
+  "text": "The stars are very bright tonight."
+ },
+ {
+  "id": "nature-12",
+  "category": "nature",
+  "text": "Seeds sleep in the frozen soil."
+ },
+ {
+  "id": "machines-04",
+  "category": "machines",
+  "text": "The network is down."
+ },
+ {
+  "id": "machines-08",
+  "category": "machines",
+  "text": "The sensor measures the temperature every second."
+ },
+ {
+  "id": "machines-12",
+  "category": "machines",
+  "text": "The algorithm sorts the names by length."
+ },
+ {
+  "id": "time-01",
+  "category": "time",
+  "text": "I remember the first time we met."
+ },
+ {
+  "id": "time-05",
+  "category": "time",
+  "text": "We will meet again someday."
+ },
+ {
+  "id": "time-09",
+  "category": "time",
+  "text": "Yesterday I was young; today I am old."
+ },
+ {
+  "id": "society-01",
+  "category": "society",
+  "text": "She works as a nurse at the hospital."
+ },
+ {
+  "id": "society-05",
+  "category": "society",
+  "text": "The workers went on strike."
+ },
+ {
+  "id": "society-09",
+  "category": "society",
+  "text": "Can you help me carry this?"
+ },
+ {
+  "id": "society-13",
+  "category": "society",
+  "text": "Our team won the game."
+ },
+ {
+  "id": "thought-02",
+  "category": "thought",
+  "text": "I don't know the answer."
+ },
+ {
+  "id": "thought-06",
+  "category": "thought",
+  "text": "He decided to stay."
+ },
+ {
+  "id": "thought-10",
+  "category": "thought",
+  "text": "That is a lie."
+ },
+ {
+  "id": "thought-14",
+  "category": "thought",
+  "text": "He doubts everything."
+ },
+ {
+  "id": "absrd-04",
+  "category": "absrd",
+  "text": "Attention is a form of care."
+ },
+ {
+  "id": "absrd-08",
+  "category": "absrd",
+  "text": "We are tracing attention backwards through time."
+ },
+ {
+  "id": "multilingual-04",
+  "category": "multilingual",
+  "text": "雨が降っています。"
+ },
+ {
+  "id": "multilingual-08",
+  "category": "multilingual",
+  "text": "私はあなたを信じています。"
+ }
+]

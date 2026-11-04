@@ -1,0 +1,632 @@
+[
+ {
+  "id": "everyday-01",
+  "category": "everyday",
+  "text": "Can you pass me the salt?"
+ },
+ {
+  "id": "everyday-02",
+  "category": "everyday",
+  "text": "I'm going to the market tomorrow morning."
+ },
+ {
+  "id": "everyday-03",
+  "category": "everyday",
+  "text": "The door is locked, use the back entrance."
+ },
+ {
+  "id": "everyday-04",
+  "category": "everyday",
+  "text": "She is cooking dinner for her parents."
+ },
+ {
+  "id": "everyday-05",
+  "category": "everyday",
+  "text": "We missed the last train home."
+ },
+ {
+  "id": "everyday-06",
+  "category": "everyday",
+  "text": "Please wash your hands before eating."
+ },
+ {
+  "id": "everyday-07",
+  "category": "everyday",
+  "text": "My phone battery died again."
+ },
+ {
+  "id": "everyday-08",
+  "category": "everyday",
+  "text": "He fixed the broken chair with glue."
+ },
+ {
+  "id": "everyday-09",
+  "category": "everyday",
+  "text": "It is raining, so take an umbrella."
+ },
+ {
+  "id": "everyday-10",
+  "category": "everyday",
+  "text": "The children are playing in the garden."
+ },
+ {
+  "id": "everyday-11",
+  "category": "everyday",
+  "text": "I bought bread, but I forgot the milk."
+ },
+ {
+  "id": "everyday-12",
+  "category": "everyday",
+  "text": "Wait here until I come back."
+ },
+ {
+  "id": "everyday-13",
+  "category": "everyday",
+  "text": "Turn off the lights when you leave."
+ },
+ {
+  "id": "everyday-14",
+  "category": "everyday",
+  "text": "They are moving to a new city next month."
+ },
+ {
+  "id": "everyday-15",
+  "category": "everyday",
+  "text": "The coffee is too hot to drink."
+ },
+ {
+  "id": "emotion-01",
+  "category": "emotion",
+  "text": "I am afraid of losing you."
+ },
+ {
+  "id": "emotion-02",
+  "category": "emotion",
+  "text": "She laughed until she cried."
+ },
+ {
+  "id": "emotion-03",
+  "category": "emotion",
+  "text": "I miss my grandmother."
+ },
+ {
+  "id": "emotion-04",
+  "category": "emotion",
+  "text": "He is angry because nobody listened to him."
+ },
+ {
+  "id": "emotion-05",
+  "category": "emotion",
+  "text": "I trust you completely."
+ },
+ {
+  "id": "emotion-06",
+  "category": "emotion",
+  "text": "We were happy that summer."
+ },
+ {
+  "id": "emotion-07",
+  "category": "emotion",
+  "text": "I feel ashamed of what I said."
+ },
+ {
+  "id": "emotion-08",
+  "category": "emotion",
+  "text": "Don't worry, everything will be fine."
+ },
+ {
+  "id": "emotion-09",
+  "category": "emotion",
+  "text": "She envies her brother's freedom."
+ },
+ {
+  "id": "emotion-10",
+  "category": "emotion",
+  "text": "I am grateful for your patience."
+ },
+ {
+  "id": "emotion-11",
+  "category": "emotion",
+  "text": "He hopes she will call him."
+ },
+ {
+  "id": "emotion-12",
+  "category": "emotion",
+  "text": "I am bored and lonely tonight."
+ },
+ {
+  "id": "emotion-13",
+  "category": "emotion",
+  "text": "Forgive me, I was wrong."
+ },
+ {
+  "id": "emotion-14",
+  "category": "emotion",
+  "text": "They love each other deeply."
+ },
+ {
+  "id": "emotion-15",
+  "category": "emotion",
+  "text": "I am proud of you."
+ },
+ {
+  "id": "body-01",
+  "category": "body",
+  "text": "My head hurts."
+ },
+ {
+  "id": "body-02",
+  "category": "body",
+  "text": "She is pregnant with twins."
+ },
+ {
+  "id": "body-03",
+  "category": "body",
+  "text": "He is sleeping deeply."
+ },
+ {
+  "id": "body-04",
+  "category": "body",
+  "text": "I am hungry and thirsty."
+ },
+ {
+  "id": "body-05",
+  "category": "body",
+  "text": "The wound is healing slowly."
+ },
+ {
+  "id": "body-06",
+  "category": "body",
+  "text": "Breathe in, then breathe out slowly."
+ },
+ {
+  "id": "body-07",
+  "category": "body",
+  "text": "My hands are cold."
+ },
+ {
+  "id": "body-08",
+  "category": "body",
+  "text": "The old man died peacefully in his sleep."
+ },
+ {
+  "id": "body-09",
+  "category": "body",
+  "text": "The baby was born at dawn."
+ },
+ {
+  "id": "body-10",
+  "category": "body",
+  "text": "She is tired after the long walk."
+ },
+ {
+  "id": "body-11",
+  "category": "body",
+  "text": "He is sick with a fever."
+ },
+ {
+  "id": "body-12",
+  "category": "body",
+  "text": "Eat something, you are weak."
+ },
+ {
+  "id": "nature-01",
+  "category": "nature",
+  "text": "The sun rises over the mountains."
+ },
+ {
+  "id": "nature-02",
+  "category": "nature",
+  "text": "The wind is blowing from the sea."
+ },
+ {
+  "id": "nature-03",
+  "category": "nature",
+  "text": "The river floods every spring."
+ },
+ {
+  "id": "nature-04",
+  "category": "nature",
+  "text": "Birds fly south for the winter."
+ },
+ {
+  "id": "nature-05",
+  "category": "nature",
+  "text": "The fire burned the whole forest."
+ },
+ {
+  "id": "nature-06",
+  "category": "nature",
+  "text": "Snow covers the field."
+ },
+ {
+  "id": "nature-07",
+  "category": "nature",
+  "text": "The tree grew taller than the house."
+ },
+ {
+  "id": "nature-08",
+  "category": "nature",
+  "text": "The stars are very bright tonight."
+ },
+ {
+  "id": "nature-09",
+  "category": "nature",
+  "text": "The earthquake shook the city."
+ },
+ {
+  "id": "nature-10",
+  "category": "nature",
+  "text": "Flowers bloom after the rain."
+ },
+ {
+  "id": "nature-11",
+  "category": "nature",
+  "text": "The moon pulls the tide."
+ },
+ {
+  "id": "nature-12",
+  "category": "nature",
+  "text": "Seeds sleep in the frozen soil."
+ },
+ {
+  "id": "machines-01",
+  "category": "machines",
+  "text": "The machine is learning from our conversations."
+ },
+ {
+  "id": "machines-02",
+  "category": "machines",
+  "text": "The robot carried the boxes to the truck."
+ },
+ {
+  "id": "machines-03",
+  "category": "machines",
+  "text": "Delete the file, then restart the computer."
+ },
+ {
+  "id": "machines-04",
+  "category": "machines",
+  "text": "The network is down."
+ },
+ {
+  "id": "machines-05",
+  "category": "machines",
+  "text": "The model generated a picture of a cat."
+ },
+ {
+  "id": "machines-06",
+  "category": "machines",
+  "text": "The car stopped because the engine overheated."
+ },
+ {
+  "id": "machines-07",
+  "category": "machines",
+  "text": "I sent you a message yesterday."
+ },
+ {
+  "id": "machines-08",
+  "category": "machines",
+  "text": "The sensor measures the temperature every second."
+ },
+ {
+  "id": "machines-09",
+  "category": "machines",
+  "text": "Does the machine understand what it says?"
+ },
+ {
+  "id": "machines-10",
+  "category": "machines",
+  "text": "The program crashed and lost my work."
+ },
+ {
+  "id": "machines-11",
+  "category": "machines",
+  "text": "Charge the battery overnight."
+ },
+ {
+  "id": "machines-12",
+  "category": "machines",
+  "text": "The algorithm sorts the names by length."
+ },
+ {
+  "id": "machines-13",
+  "category": "machines",
+  "text": "The camera is recording us."
+ },
+ {
+  "id": "machines-14",
+  "category": "machines",
+  "text": "Can an artificial mind feel pain?"
+ },
+ {
+  "id": "machines-15",
+  "category": "machines",
+  "text": "The code compiles, but the tests fail."
+ },
+ {
+  "id": "time-01",
+  "category": "time",
+  "text": "I remember the first time we met."
+ },
+ {
+  "id": "time-02",
+  "category": "time",
+  "text": "Time heals all wounds."
+ },
+ {
+  "id": "time-03",
+  "category": "time",
+  "text": "It happened a long time ago."
+ },
+ {
+  "id": "time-04",
+  "category": "time",
+  "text": "Soon the war will end."
+ },
+ {
+  "id": "time-05",
+  "category": "time",
+  "text": "We will meet again someday."
+ },
+ {
+  "id": "time-06",
+  "category": "time",
+  "text": "I forgot your birthday."
+ },
+ {
+  "id": "time-07",
+  "category": "time",
+  "text": "The meeting starts at nine."
+ },
+ {
+  "id": "time-08",
+  "category": "time",
+  "text": "Everything changes, nothing stays."
+ },
+ {
+  "id": "time-09",
+  "category": "time",
+  "text": "Yesterday I was young; today I am old."
+ },
+ {
+  "id": "time-10",
+  "category": "time",
+  "text": "Wait a moment."
+ },
+ {
+  "id": "time-11",
+  "category": "time",
+  "text": "The past cannot be changed."
+ },
+ {
+  "id": "time-12",
+  "category": "time",
+  "text": "He always arrives late."
+ },
+ {
+  "id": "society-01",
+  "category": "society",
+  "text": "She works as a nurse at the hospital."
+ },
+ {
+  "id": "society-02",
+  "category": "society",
+  "text": "They elected a new leader."
+ },
+ {
+  "id": "society-03",
+  "category": "society",
+  "text": "I owe you ten euros."
+ },
+ {
+  "id": "society-04",
+  "category": "society",
+  "text": "The teacher explained the lesson again."
+ },
+ {
+  "id": "society-05",
+  "category": "society",
+  "text": "The workers went on strike."
+ },
+ {
+  "id": "society-06",
+  "category": "society",
+  "text": "We share the apartment with two friends."
+ },
+ {
+  "id": "society-07",
+  "category": "society",
+  "text": "He stole her bicycle."
+ },
+ {
+  "id": "society-08",
+  "category": "society",
+  "text": "The judge found him guilty."
+ },
+ {
+  "id": "society-09",
+  "category": "society",
+  "text": "Can you help me carry this?"
+ },
+ {
+  "id": "society-10",
+  "category": "society",
+  "text": "They signed the contract today."
+ },
+ {
+  "id": "society-11",
+  "category": "society",
+  "text": "She gave her coat to a stranger."
+ },
+ {
+  "id": "society-12",
+  "category": "society",
+  "text": "The city is building a new bridge."
+ },
+ {
+  "id": "society-13",
+  "category": "society",
+  "text": "Our team won the game."
+ },
+ {
+  "id": "society-14",
+  "category": "society",
+  "text": "He promised to return the book."
+ },
+ {
+  "id": "society-15",
+  "category": "society",
+  "text": "They argued about money."
+ },
+ {
+  "id": "thought-01",
+  "category": "thought",
+  "text": "I think, therefore I am."
+ },
+ {
+  "id": "thought-02",
+  "category": "thought",
+  "text": "I don't know the answer."
+ },
+ {
+  "id": "thought-03",
+  "category": "thought",
+  "text": "Let me explain why this matters."
+ },
+ {
+  "id": "thought-04",
+  "category": "thought",
+  "text": "She believes in ghosts."
+ },
+ {
+  "id": "thought-05",
+  "category": "thought",
+  "text": "Choose one, not both."
+ },
+ {
+  "id": "thought-06",
+  "category": "thought",
+  "text": "He decided to stay."
+ },
+ {
+  "id": "thought-07",
+  "category": "thought",
+  "text": "If you ask, I will tell you the truth."
+ },
+ {
+  "id": "thought-08",
+  "category": "thought",
+  "text": "Maybe he is right."
+ },
+ {
+  "id": "thought-09",
+  "category": "thought",
+  "text": "I learned to swim when I was five."
+ },
+ {
+  "id": "thought-10",
+  "category": "thought",
+  "text": "That is a lie."
+ },
+ {
+  "id": "thought-11",
+  "category": "thought",
+  "text": "Imagine a world without borders."
+ },
+ {
+  "id": "thought-12",
+  "category": "thought",
+  "text": "We need to measure it twice."
+ },
+ {
+  "id": "thought-13",
+  "category": "thought",
+  "text": "I want to understand you."
+ },
+ {
+  "id": "thought-14",
+  "category": "thought",
+  "text": "He doubts everything."
+ },
+ {
+  "id": "absrd-01",
+  "category": "absrd",
+  "text": "The observer constitutes the observed."
+ },
+ {
+  "id": "absrd-02",
+  "category": "absrd",
+  "text": "Meaning arises between us, not inside us."
+ },
+ {
+  "id": "absrd-03",
+  "category": "absrd",
+  "text": "The machine and the human are writing this together."
+ },
+ {
+  "id": "absrd-04",
+  "category": "absrd",
+  "text": "Attention is a form of care."
+ },
+ {
+  "id": "absrd-05",
+  "category": "absrd",
+  "text": "A symbol is a relation that has forgotten it is one."
+ },
+ {
+  "id": "absrd-06",
+  "category": "absrd",
+  "text": "The sound remembers the shape of its glyph."
+ },
+ {
+  "id": "absrd-07",
+  "category": "absrd",
+  "text": "Nobody owns a conversation."
+ },
+ {
+  "id": "absrd-08",
+  "category": "absrd",
+  "text": "We are tracing attention backwards through time."
+ },
+ {
+  "id": "multilingual-01",
+  "category": "multilingual",
+  "text": "Je pense à toi tous les jours."
+ },
+ {
+  "id": "multilingual-02",
+  "category": "multilingual",
+  "text": "Ich habe Hunger."
+ },
+ {
+  "id": "multilingual-03",
+  "category": "multilingual",
+  "text": "El perro duerme bajo la mesa."
+ },
+ {
+  "id": "multilingual-04",
+  "category": "multilingual",
+  "text": "雨が降っています。"
+ },
+ {
+  "id": "multilingual-05",
+  "category": "multilingual",
+  "text": "Ты меня слышишь?"
+ },
+ {
+  "id": "multilingual-06",
+  "category": "multilingual",
+  "text": "Ella canta mientras trabaja."
+ },
+ {
+  "id": "multilingual-07",
+  "category": "multilingual",
+  "text": "Das Fenster ist offen."
+ },
+ {
+  "id": "multilingual-08",
+  "category": "multilingual",
+  "text": "私はあなたを信じています。"
+ }
+]

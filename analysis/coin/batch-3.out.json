@@ -1,0 +1,468 @@
+[
+ {
+  "id": "everyday-03",
+  "text": "The door is locked, use the back entrance.",
+  "symbol": "⊓⊡ : ⊔◇⇀ ∴ ⊔→ : ○▸ ⊔▤⊂ !",
+  "word": "close-hold: open+other-toward so open-go: yu-lead, open+ground-through !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "locking agent omitted, not invented",
+   "\"back\" in \"back entrance\" not expressed",
+   "use as open-go: passing through the entrance"
+  ],
+  "coins": [],
+  "compounds": [
+   "open+other = door",
+   "open+ground = entrance"
+  ]
+ },
+ {
+  "id": "everyday-07",
+  "text": "My phone battery died again.",
+  "symbol": "✶↓ : ●⌇⬭⊂",
+  "word": "light-fade: mi+speak+body-through",
+  "valid": true,
+  "notes": [
+   "battery rendered as its light (power) fading; \"died again\" loses the recurrence",
+   "possessor attached by compound"
+  ],
+  "coins": [],
+  "compounds": [
+   "speak+body = phone (a body that speaks)"
+  ]
+ },
+ {
+  "id": "everyday-11",
+  "text": "I bought bread, but I forgot the milk.",
+  "symbol": "⟷⊓↘ : ●▸ ⋔◇⇀ ⊥ ⊛↓ : ⬭≋⇀ ●◌",
+  "word": "relate+close-settle: mi-lead, grow+other-toward but think-fade: body+water-toward, mi-witness",
+  "valid": true,
+  "notes": [
+   "buy rendered as relate+close (take by exchange)",
+   "forgetting happens to the speaker, so witness"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+close = buy",
+   "grow+other = bread (a grown thing)",
+   "body+water = milk"
+  ]
+ },
+ {
+  "id": "everyday-15",
+  "text": "The coffee is too hot to drink.",
+  "symbol": "✶⊡ : ⋔≋⊂ ∴ ¬⊓→ : ◑▸ ⋔≋⇀",
+  "word": "light-hold: grow+water-through so not close-go: they-lead, grow+water-toward",
+  "valid": true,
+  "notes": [
+   "\"too\" degree lost; ability not expressed",
+   "drink rendered as close (take in); coffee as grow+water",
+   "generic agent they"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+water = coffee (plant liquid)"
+  ]
+ },
+ {
+  "id": "emotion-04",
+  "text": "He is angry because nobody listened to him.",
+  "symbol": "✶≋⊡ : ◑◌ ∵ ⌓↘ : ∅⬭▸ ◑⇀",
+  "word": "light+water-hold: they-witness cause listen-settle: none+body-lead, they-toward",
+  "valid": true,
+  "notes": [
+   "anger as hot emotion; undergone by him, so witness",
+   "\"he\" rendered as they"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+water = anger (hot emotion)"
+  ]
+ },
+ {
+  "id": "emotion-08",
+  "text": "Don't worry, everything will be fine.",
+  "symbol": "¬⊛≋↺ : ○▸ ! . ¬⫽↝ : ∀◇◌",
+  "word": "not think+water-echo: yu-lead ! . not break-lean: all+other-witness",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "\"fine\" rendered as not broken",
+   "split into two sentences because ! marks a whole sentence",
+   "worry as recurring emotional thought"
+  ],
+  "coins": [],
+  "compounds": [
+   "think+water = worry"
+  ]
+ },
+ {
+  "id": "emotion-12",
+  "text": "I am bored and lonely tonight.",
+  "symbol": "▁≋⊡ : ●◌ ; ⫽⟷⊡ : ●◌",
+  "word": "rest+water-hold: mi-witness ; break+relate-hold: mi-witness",
+  "valid": true,
+  "notes": [
+   "\"tonight\" not expressed",
+   "bored as stilled emotion, lonely as broken relation; both undergone"
+  ],
+  "coins": [],
+  "compounds": [
+   "rest+water = boredom",
+   "break+relate = loneliness"
+  ]
+ },
+ {
+  "id": "body-01",
+  "text": "My head hurts.",
+  "symbol": "⫽→ : ●⊂ ⬭◌",
+  "word": "break-go: mi-through, body-witness",
+  "valid": true,
+  "notes": [
+   "head generalized to body",
+   "pain happens to the body, so witness"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "body-05",
+  "text": "The wound is healing slowly.",
+  "symbol": "⫽↓ : ⫽⬭◌",
+  "word": "break-fade: break+body-witness",
+  "valid": true,
+  "notes": [
+   "\"slowly\" not expressed",
+   "healing as the wound fading"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+body = wound"
+  ]
+ },
+ {
+  "id": "body-09",
+  "text": "The baby was born at dawn.",
+  "symbol": "⋔↗ : ✶⧗⊂ ⋔⬭◌",
+  "word": "grow-bud: light+time-through, grow+body-witness",
+  "valid": true,
+  "notes": [
+   "birth as living beginning; happens to the baby, so witness"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+body = baby",
+   "light+time = dawn"
+  ]
+ },
+ {
+  "id": "nature-01",
+  "text": "The sun rises over the mountains.",
+  "symbol": "⤳↗ : ✶▸ ⋔▤⊂",
+  "word": "move-bud: light-lead, grow+ground-through",
+  "valid": true,
+  "notes": [
+   "\"rises\" rendered as beginning to move; \"over\" as through"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+ground = mountain"
+  ]
+ },
+ {
+  "id": "nature-05",
+  "text": "The fire burned the whole forest.",
+  "symbol": "⫽↘ : ✶▸ ∀⋔▤⇀",
+  "word": "break-settle: light-lead, all+grow+ground-toward",
+  "valid": true,
+  "notes": [
+   "burning rendered as breaking by fire; \"whole\" rendered as all",
+   "fire as light"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+ground = forest"
+  ]
+ },
+ {
+  "id": "nature-09",
+  "text": "The earthquake shook the city.",
+  "symbol": "⤳↘ : ⤳▤▸ △▤⇀",
+  "word": "move-settle: move+ground-lead, make+ground-toward",
+  "valid": true,
+  "notes": [
+   "shaking rendered as move"
+  ],
+  "coins": [],
+  "compounds": [
+   "move+ground = earthquake",
+   "make+ground = city"
+  ]
+ },
+ {
+  "id": "machines-01",
+  "text": "The machine is learning from our conversations.",
+  "symbol": "⋔→ : △⬭▸ ●⌇⁂↼",
+  "word": "grow-go: make+body-lead, mi+speak+pattern-from",
+  "valid": true,
+  "notes": [
+   "\"our\" rendered as mi possessor only (compound limit); addressee dropped"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+body = machine",
+   "speak+pattern = conversation"
+  ]
+ },
+ {
+  "id": "machines-05",
+  "text": "The model generated a picture of a cat.",
+  "symbol": "△↘ : ⊛⁂▸ ⬭✶⁂⇀",
+  "word": "make-settle: think+pattern-lead, body+light+pattern-toward",
+  "valid": true,
+  "notes": [
+   "species \"cat\" lost; any body"
+  ],
+  "coins": [],
+  "compounds": [
+   "think+pattern = model",
+   "body+light+pattern = picture of a body"
+  ]
+ },
+ {
+  "id": "machines-09",
+  "text": "Does the machine understand what it says?",
+  "symbol": "⊛⊡ : △⬭▸ ⋯⇀ ; ⌇→ : △⬭▸ ?",
+  "word": "think-hold: make+body-lead, that-toward ; speak-go: make+body-lead ?",
+  "valid": true,
+  "notes": [
+   "provisional: yes/no question"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+body = machine"
+  ]
+ },
+ {
+  "id": "machines-13",
+  "text": "The camera is recording us.",
+  "symbol": "◎⊓→ : ◎△⬭▸ ●○⇀",
+  "word": "observe+close-go: observe+make+body-lead, mi+yu-toward",
+  "valid": true,
+  "notes": [
+   "\"us\" rendered inclusive"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+close = record (keep what is observed)",
+   "observe+make+body = camera"
+  ]
+ },
+ {
+  "id": "time-02",
+  "text": "Time heals all wounds.",
+  "symbol": "⫽↓ : ⧗↼ ∀⫽⬭◌",
+  "word": "break-fade: time-from, all+break+body-witness",
+  "valid": true,
+  "notes": [
+   "time as origin/cause, not agent",
+   "healing as wounds fading"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+body = wound"
+  ]
+ },
+ {
+  "id": "time-06",
+  "text": "I forgot your birthday.",
+  "symbol": "⊛↓ : ○⋔⧗⇀ ●◌",
+  "word": "think-fade: yu+grow+time-toward, mi-witness",
+  "valid": true,
+  "notes": [
+   "possessor by compound"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+time = birthday"
+  ]
+ },
+ {
+  "id": "time-10",
+  "text": "Wait a moment.",
+  "symbol": "▁→ : ○▸ !",
+  "word": "rest-go: yu-lead !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "\"a moment\" (duration) not expressed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "society-02",
+  "text": "They elected a new leader.",
+  "symbol": "⊓↘ : ◑▸ △⤳⬭⇀",
+  "word": "close-settle: they-lead, make+move+body-toward",
+  "valid": true,
+  "notes": [
+   "\"new\" not expressed",
+   "elect rendered as close (take)",
+   "coin: choose | class: process | closest: close | why: selecting among alternatives is not carried by take or keep"
+  ],
+  "coins": [
+   {
+    "gloss": "choose",
+    "class": "process",
+    "closest": "close",
+    "why": "selecting among alternatives is not carried by take or keep"
+   }
+  ],
+  "compounds": [
+   "make+move+body = leader"
+  ]
+ },
+ {
+  "id": "society-06",
+  "text": "We share the apartment with two friends.",
+  "symbol": "⊔⊡ : ●▸ ⟷⬭∥ △▤⇀",
+  "word": "open-hold: mi-lead, relate+body-with, make+ground-toward",
+  "valid": true,
+  "notes": [
+   "\"two\" not expressed",
+   "share rendered as open (give access); friends as with"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+body = friend",
+   "make+ground = apartment"
+  ]
+ },
+ {
+  "id": "society-10",
+  "text": "They signed the contract today.",
+  "symbol": "⌇↘ : ◑▸ ⟷⁂⇀",
+  "word": "speak-settle: they-lead, relate+pattern-toward",
+  "valid": true,
+  "notes": [
+   "\"today\" not expressed",
+   "sign as speak"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+pattern = contract"
+  ]
+ },
+ {
+  "id": "society-14",
+  "text": "He promised to return the book.",
+  "symbol": "⌇↘ : ◑▸ ⋯⇀ ; ↩⊔↝ : ◑▸ ⌇⬭⇀",
+  "word": "speak-settle: they-lead, that-toward ; return open-lean: they-lead, speak+body-toward",
+  "valid": true,
+  "notes": [
+   "promise as speak with an intended content clause",
+   "return the book as return open (give back)"
+  ],
+  "coins": [],
+  "compounds": [
+   "speak+body = book"
+  ]
+ },
+ {
+  "id": "thought-03",
+  "text": "Let me explain why this matters.",
+  "symbol": "⌇↝ : ●▸ ⋯⇀ ; ✶⊡ : ◇▸",
+  "word": "speak-lean: mi-lead, that-toward ; light-hold: other-lead",
+  "valid": true,
+  "notes": [
+   "\"let me\" rendered as lean",
+   "\"why\" and \"matters\" (has meaning) compressed into a content clause"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "thought-07",
+  "text": "If you ask, I will tell you the truth.",
+  "symbol": "⌇→ : ○▸ ⇒ ⌇↝ : ●▸ ○⇀ ∎◇⇀",
+  "word": "speak-go: yu-lead cond speak-lean: mi-lead, yu-toward, remain+other-toward",
+  "valid": true,
+  "notes": [
+   "truth rendered as what remains/is"
+  ],
+  "coins": [],
+  "compounds": [
+   "remain+other = truth (what is)"
+  ]
+ },
+ {
+  "id": "thought-11",
+  "text": "Imagine a world without borders.",
+  "symbol": "▁⊛→ : ○▸ ⋯⇀ ; ¬⫽⊡ : ▤◌ !",
+  "word": "rest+think-go: yu-lead, that-toward ; not break-hold: ground-witness !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "imagine as dream; borders rendered as division",
+   "\"world\" as ground"
+  ],
+  "coins": [],
+  "compounds": [
+   "rest+think = imagine/dream"
+  ]
+ },
+ {
+  "id": "absrd-01",
+  "text": "The observer constitutes the observed.",
+  "symbol": "△⊡ : ◎⬭▸ ◎◇⇀",
+  "word": "make-hold: observe+body-lead, observe+other-toward",
+  "valid": true,
+  "notes": [
+   "constitutes rendered as make; reciprocity not asserted by the source"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+body = observer",
+   "observe+other = observed"
+  ]
+ },
+ {
+  "id": "absrd-05",
+  "text": "A symbol is a relation that has forgotten it is one.",
+  "symbol": "∎⊡ : ✶▸ ⟷⧉ ; ⊛↓ : ⋯⇀ ✶◌ ; ∎⊡ : ✶▸ ⟷⧉",
+  "word": "remain-hold: light-lead, relate-as ; think-fade: that-toward, light-witness ; remain-hold: light-lead, relate-as",
+  "valid": true,
+  "notes": [
+   "symbol as light (signal); relative clause by coreference",
+   "that-toward points to the third clause"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "multilingual-01",
+  "text": "Je pense à toi tous les jours.",
+  "symbol": "⊛↺ : ●▸ ∀⧗⊂ ○⇀",
+  "word": "think-echo: mi-lead, all+time-through, yu-toward",
+  "valid": true,
+  "notes": [
+   "\"day\" rendered as time"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "multilingual-05",
+  "text": "Ты меня слышишь?",
+  "symbol": "⌓→ : ○▸ ●⇀ ?",
+  "word": "listen-go: yu-lead, mi-toward ?",
+  "valid": true,
+  "notes": [
+   "provisional: yes/no question"
+  ],
+  "coins": [],
+  "compounds": []
+ }
+]

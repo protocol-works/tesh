@@ -32,7 +32,13 @@ def main():
     ps.K, ps.DIMS = 5, 6
     others = [r for r in lex["roots"] if r["id"] != rid]
     target = next(r for r in lex["roots"] if r["id"] == rid)
-    base = [ps.features(os.path.join(TESH, "lexicon", "roots_base", f'{r["id"]}.wav'), 48000, mel) for r in others]
+    def base_path(r):
+        # the uninscribed sound; a root not yet inscribed has only its installed pick
+        p = os.path.join(TESH, "lexicon", "roots_base", f'{r["id"]}.wav')
+        return p if os.path.exists(p) else os.path.join(TESH, "lexicon", r["file"])
+
+    others = [r for r in others if os.path.exists(base_path(r))]
+    base = [ps.features(base_path(r), 48000, mel) for r in others]
     allowed = [k for k, m in enumerate(target["candidates"])
                if target["class"] != "process" or (m.get("clarity") or 0) >= ps.CLARITY_MIN] or list(range(len(target["candidates"])))
     scores = []

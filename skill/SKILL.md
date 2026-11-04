@@ -1,8 +1,8 @@
 ---
 name: tesh
 description: Translate any sentence, in any human language, into Tesh, the ABSRD spoken register for relational grammar. Outputs Tesh text in symbol form and word form, ready for the Tesh synthesizer. Use when asked to translate into Tesh, or to speak or write in Tesh.
-version: 0.6.0
-lexicon: pilot-0.1
+version: 0.7.0
+lexicon: pilot-0.2
 ---
 
 # Tesh
@@ -147,13 +147,13 @@ Two quantifiers can begin a participant ref. They do not count toward the three-
 
 | Sym | Word | Meaning | Example |
 |---|---|---|---|
-| ∀ | all | all, every, each, everything | `all+other` / `∀◇` everything; `all+body` / `∀⬭` everyone |
-| ∅ | none | no, none, nothing, nobody | `none+other` / `∅◇` nothing; `none+body` / `∅⬭` nobody |
+| ∀ | all | all, every, each, everything | `all+other` / `∀◇` everything; `all+person` / `∀⬠` everyone |
+| ∅ | none | no, none, nothing, nobody | `none+other` / `∅◇` nothing; `none+person` / `∅⬠` nobody |
 
-- "Nobody saw it" → `observe-settle: none+body-lead, other-toward`. Prefer `none` over `not` when the source negates a participant rather than the process.
+- "Nobody saw it" → `observe-settle: none+person-lead, other-toward`. Prefer `none` over `not` when the source negates a participant rather than the process.
 - Other quantities (numbers, "some", "many", "few") are not expressed; note the loss.
 
-## Lexicon (pilot-0.1)
+## Lexicon (pilot-0.2)
 
 | Sym | Word | Class | Covers |
 |---|---|---|---|
@@ -165,18 +165,38 @@ Two quantifiers can begin a participant ref. They do not count toward the three-
 | △ | make | process | make, build, cause, do, constitute, bring into being |
 | ⤳ | move | process | go, come, travel, carry, change, become different |
 | ▁ | rest | process | rest, sleep, wait, stop, sit, tire |
-| ⊔ | open | process | open, allow, admit, give |
-| ⊓ | close | process | close, refuse, keep, take |
+| ⊔ | open | process | open, allow, admit, let in, reveal |
+| ⊓ | close | process | close, refuse, seal, shut, hide |
 | ⋔ | grow | process | grow, live, increase, learn, branch |
-| ⫽ | break | process | break, divide, lose, hurt, fail, separate, die |
+| ⫽ | break | process | break, divide, lose, fail, separate |
 | ∎ | remain | process | remain, exist, persist, be there, be |
-| ✶ | light | entity | light, signal, idea, meaning, sun, fire |
-| ≋ | water | entity | water, flow, liquid, sea, rain, emotion |
-| ▤ | ground | entity | ground, earth, place, house, home, city, world, substrate |
+| ∿ | feel | process | feel, sense, emotion, mood, fear, joy, pain as felt |
+| ⟡ | want | process | want, wish, need, desire, hope, intend |
+| ◉ | know | process | know, be sure, recognize, understand fully |
+| ⊕ | give | process | give, offer, pass, pay, send, lend |
+| ⊖ | take | process | take, have, own, keep, steal, catch |
+| ⨯ | hurt | process | hurt, harm, injure, ache, suffer, damage |
+| ⊘ | end | process | end, die, cease, finish, stop for good |
+| ⋒ | care | process | care, help, tend, protect, heal, nurse |
+| ⋐ | eat | process | eat, drink, consume, feed, take in |
+| ⋎ | choose | process | choose, decide, select, elect, prefer |
+| ⧓ | oppose | process | oppose, fight, argue, resist, compete, conflict |
+| ⟐ | play | process | play, game, joke, pretend, explore for joy |
+| ✶ | light | entity | light, signal, idea, meaning, sun |
+| ≋ | water | entity | water, flow, liquid, sea, rain |
+| ▤ | ground | entity | ground, earth, land, world, substrate |
 | ⁂ | pattern | entity | pattern, structure, language, code, rule, system |
-| ⬭ | body | entity | body, organism, person, animal, vessel, object, device |
+| ⬭ | body | entity | body, organism, vessel, object, device |
 | ⧗ | time | entity | time, day, moment, age, duration, history |
 | ◇ | other | entity | the other, something, thing, anything not self; also "what" in questions |
+| ⬠ | person | entity | person, human, someone, people, individual |
+| ∽ | air | entity | air, wind, breath, sky, atmosphere |
+| ⟁ | heat | entity | heat, fire, warmth, fever, energy; cold is not heat |
+| ⊜ | food | entity | food, meal, bread, nourishment, fuel |
+| ⌂ | place | entity | place, home, house, room, city, location, dwelling |
+| ⟟ | plant | entity | plant, tree, flower, seed, forest, grass |
+| ⊗ | value | entity | value, money, worth, price, debt, wealth |
+| ⬟ | animal | entity | animal, creature, bird, beast, fish |
 
 The pilot lexicon is deliberately small. Map each concept to its nearest root by function, not by surface word. "Love" is a sustained relation: `relate-hold`. "Forget" is a thought ending: `think-fade`.
 
@@ -204,9 +224,9 @@ Compounds are free; coin them whenever needed. Keep them to three elements or fe
 3. **Map each process to a root or compound.**
 4. **Choose a current** by the shape of the process.
 5. **Assign participants and roles.** Use pronouns for persons in the conversation; use roots or compounds for everything else.
-6. **Remove copulas.** "X is Y" becomes `remain-hold: X-lead, Y-as`, or a better process if one fits ("the sky is bright" → `light-hold: ground-through`).
+6. **Remove copulas.** "X is Y" becomes `remain-hold: X-lead, Y-as`, or a better process if one fits ("the sky is bright" → `light-hold: air-through`).
 7. **Express possession.**
-   - By default the possessor is a `through` participant. "My body hurts" → `break-go: mi-through, body-witness`.
+   - By default the possessor is a `through` participant. "My body hurts" → `hurt-go: mi-through, body-witness`.
    - If the clause already has another `through` participant, or more than one possessed thing, attach possessors by compound instead. Pronouns count toward the three-element limit. "Your words opened something in me" → `open-settle: yu+speak+other-lead, mi-through, other-toward`. "My house is not your house" → `not remain-hold: mi+ground-lead, yu+ground-as`.
 8. **Split complex sentences** into clauses joined by links (see Links).
    - **Content clauses** ("that…", "what…", reported speech): the content is a `that` participant; the content clause follows directly. "I think that you are listening" → `think-hold: mi-lead, that-toward ; listen-go: yu-lead`. Belief and knowledge are stable states: `hold`.
@@ -221,7 +241,7 @@ Compounds are free; coin them whenever needed. Keep them to three elements or fe
 
 ## Coin proposals
 
-Prefer a compound. Propose a new base root only when no compound of three elements or fewer carries the **core** meaning (not merely a nuance). Use the closest compound in the meantime and add the proposal to `Notes:` as `coin: <gloss> | class: process or entity | closest: <compound> | why: <one line>`. Never invent a new symbol yourself; new base roots are added by researchers.
+Prefer a compound. Propose a new base root only when no compound of three elements or fewer carries the **core** meaning (not merely a nuance). Also propose one when the best compound is a stretch: it uses a root for a sense far outside that root's Covers, or the same compound already stands for an unrelated concept in this translation or a common one (`relate+other` cannot be both glue and money). Use the closest compound in the meantime and add the proposal to `Notes:` as `coin: <gloss> | class: process or entity | closest: <compound> | why: <one line>`. Never invent a new symbol yourself; new base roots are added by researchers.
 
 ## Questions and imperatives (provisional)
 
@@ -279,8 +299,8 @@ Notes:
 
 **Spanish:** Mi casa no es tu casa.
 ```
-Symbol: ¬∎⊡ : ●▤▸ ○▤⧉
-Word:   not remain-hold: mi+ground-lead, yu+ground-as
+Symbol: ¬∎⊡ : ●⌂▸ ○⌂⧉
+Word:   not remain-hold: mi+place-lead, yu+place-as
 ```
 Notes:
 - two possessions in one clause, so possessors attached by compound
@@ -296,11 +316,11 @@ Notes:
 
 **English:** I came back, but nobody was there.
 ```
-Symbol: ↩⤳↘ : ●▸ ⊥ ∎↘ : ∅⬭▸ ▤⊂
-Word:   return move-settle: mi-lead but remain-settle: none+body-lead, ground-through
+Symbol: ↩⤳↘ : ●▸ ⊥ ∎↘ : ∅⬠▸ ⌂⊂
+Word:   return move-settle: mi-lead but remain-settle: none+person-lead, place-through
 ```
 Notes:
-- "there" rendered as ground-through
+- "there" rendered as place-through
 
 **German:** Kannst du mich hören?
 ```

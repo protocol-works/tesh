@@ -1,0 +1,476 @@
+[
+ {
+  "id": "everyday-01",
+  "text": "Can you pass me the salt?",
+  "symbol": "⊔↘ : ○▸ ●⇀ ≋▤⇀ ?",
+  "word": "open-settle: yu-lead, mi-toward, water+ground-toward ?",
+  "valid": true,
+  "notes": [
+   "provisional: yes/no question",
+   "ability (\"can\") not expressed; polite request force lost",
+   "pass rendered as open (give); salt as water+ground (sea-earth)"
+  ],
+  "coins": [],
+  "compounds": [
+   "water+ground = salt (sea-earth)"
+  ]
+ },
+ {
+  "id": "everyday-05",
+  "text": "We missed the last train home.",
+  "symbol": "¬⟷↘ : ●○▸ ⤳⬭⇀",
+  "word": "not relate-settle: mi+yu-lead, move+body-toward",
+  "valid": true,
+  "notes": [
+   "missing rendered as a failed meeting with the vehicle",
+   "\"last\" and \"home\" not expressed",
+   "inclusive we assumed"
+  ],
+  "coins": [],
+  "compounds": [
+   "move+body = train (a body that moves)"
+  ]
+ },
+ {
+  "id": "everyday-09",
+  "text": "It is raining, so take an umbrella.",
+  "symbol": "≋→ ∴ ⊓↘ : ○▸ ≋⊓⬭⇀ !",
+  "word": "water-go so close-settle: yu-lead, water+close+body-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "rain as water process; take as close",
+   "\"it\" dummy subject dropped"
+  ],
+  "coins": [],
+  "compounds": [
+   "water+close+body = umbrella (body that shuts out water)"
+  ]
+ },
+ {
+  "id": "everyday-13",
+  "text": "Turn off the lights when you leave.",
+  "symbol": "⤳↘ : ○▸ ▤↼ ⇒ ⊓↘ : ○▸ ✶⬭⇀ !",
+  "word": "move-settle: yu-lead, ground-from cond close-settle: yu-lead, light+body-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "turn off rendered as close; lights as light+body",
+   "leaving rendered as moving away from a place"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+body = lamp, light fixture"
+  ]
+ },
+ {
+  "id": "emotion-02",
+  "text": "She laughed until she cried.",
+  "symbol": "⌇✶↺ : ◑▸ ; ⌇≋↘ : ◑▸",
+  "word": "speak+light-echo: they-lead ; speak+water-settle: they-lead",
+  "valid": true,
+  "notes": [
+   "\"until\" rendered as ; (sequence); duration relation lost",
+   "laugh as speak+light; cry as speak+water"
+  ],
+  "coins": [],
+  "compounds": [
+   "speak+light = laugh (signal of brightness)",
+   "speak+water = cry (signal of emotion-water)"
+  ]
+ },
+ {
+  "id": "emotion-06",
+  "text": "We were happy that summer.",
+  "symbol": "≋✶⊡ : ●○◌",
+  "word": "water+light-hold: mi+yu-witness",
+  "valid": true,
+  "notes": [
+   "happiness as a stable state undergone, so witness",
+   "\"that summer\" (time) not expressed",
+   "inclusive we assumed"
+  ],
+  "coins": [],
+  "compounds": [
+   "water+light = joy (bright emotion)"
+  ]
+ },
+ {
+  "id": "emotion-10",
+  "text": "I am grateful for your patience.",
+  "symbol": "≋⟷⊡ : ○▁↼ ●◌",
+  "word": "water+relate-hold: yu+rest-from, mi-witness",
+  "valid": true,
+  "notes": [
+   "gratitude as an emotion-relation state",
+   "patience as yu+rest (your waiting), cause of the feeling"
+  ],
+  "coins": [],
+  "compounds": [
+   "water+relate = gratitude (emotion of relation)",
+   "yu+rest = your patience (waiting)"
+  ]
+ },
+ {
+  "id": "emotion-14",
+  "text": "They love each other deeply.",
+  "symbol": "⟷⊡ : ◑⋈ ◑⋈",
+  "word": "relate-hold: they-between, they-between",
+  "valid": true,
+  "notes": [
+   "love as sustained relation",
+   "\"deeply\" not expressed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "body-03",
+  "text": "He is sleeping deeply.",
+  "symbol": "▁→ : ◑▸",
+  "word": "rest-go: they-lead",
+  "valid": true,
+  "notes": [
+   "\"deeply\" not expressed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "body-07",
+  "text": "My hands are cold.",
+  "symbol": "¬⬭✶⊡ : ●⊂ ⊔⊓⬭◌",
+  "word": "not body+light-hold: mi-through, open+close+body-witness",
+  "valid": true,
+  "notes": [
+   "hands as open+close+body; cold as absence of body-heat",
+   "coin: cold | class: process | closest: not body+light | why: temperature has no root; negated heat only approximates"
+  ],
+  "coins": [
+   {
+    "gloss": "cold",
+    "class": "process",
+    "closest": "not body+light",
+    "why": "temperature has no root; negated heat only approximates"
+   }
+  ],
+  "compounds": [
+   "open+close+body = hand",
+   "body+light = bodily heat"
+  ]
+ },
+ {
+  "id": "body-11",
+  "text": "He is sick with a fever.",
+  "symbol": "⫽⊡ : ⬭✶↼ ◑◌",
+  "word": "break-hold: body+light-from, they-witness",
+  "valid": true,
+  "notes": [
+   "sick as break; fever as body+light (bodily heat), origin"
+  ],
+  "coins": [],
+  "compounds": [
+   "body+light = bodily heat, fever"
+  ]
+ },
+ {
+  "id": "nature-03",
+  "text": "The river floods every spring.",
+  "symbol": "≋↺ : ⤳≋▸ ▤⇀",
+  "word": "water-echo: move+water-lead, ground-toward",
+  "valid": true,
+  "notes": [
+   "flood as water recurring over ground",
+   "\"spring\" not expressed beyond echo"
+  ],
+  "coins": [],
+  "compounds": [
+   "move+water = river"
+  ]
+ },
+ {
+  "id": "nature-07",
+  "text": "The tree grew taller than the house.",
+  "symbol": "⋔↘ : ⋔⬭▸ ▤↼",
+  "word": "grow-settle: grow+body-lead, ground-from",
+  "valid": true,
+  "notes": [
+   "comparison \"taller than\" approximated as growing beyond/away from the house",
+   "tree as grow+body; house as ground"
+  ],
+  "coins": [],
+  "compounds": [
+   "grow+body = tree (growing body)"
+  ]
+ },
+ {
+  "id": "nature-11",
+  "text": "The moon pulls the tide.",
+  "symbol": "⤳→ : ✶⬭▸ ⤳≋⇀",
+  "word": "move-go: light+body-lead, move+water-toward",
+  "valid": true,
+  "notes": [
+   "moon as light+body; tide as move+water; pull as move"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+body = moon",
+   "move+water = tide, river"
+  ]
+ },
+ {
+  "id": "machines-03",
+  "text": "Delete the file, then restart the computer.",
+  "symbol": "⫽↘ : ○▸ ⊓⁂⇀ ; ↩△↗ : ○▸ ⊛△⬭⇀ !",
+  "word": "break-settle: yu-lead, close+pattern-toward ; return make-bud: yu-lead, think+make+body-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "delete as break; file as close+pattern (kept pattern); restart as return make-bud"
+  ],
+  "coins": [],
+  "compounds": [
+   "close+pattern = file",
+   "think+make+body = computer"
+  ]
+ },
+ {
+  "id": "machines-07",
+  "text": "I sent you a message yesterday.",
+  "symbol": "⌇↘ : ●▸ ○⇀ ✶⇀",
+  "word": "speak-settle: mi-lead, yu-toward, light-toward",
+  "valid": true,
+  "notes": [
+   "message as light (signal)",
+   "\"yesterday\" not expressed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "machines-11",
+  "text": "Charge the battery overnight.",
+  "symbol": "⊔→ : ○▸ ⊓✶⬭⇀ ✶⇀ !",
+  "word": "open-go: yu-lead, close+light+body-toward, light-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "charge as giving light; \"overnight\" not expressed"
+  ],
+  "coins": [],
+  "compounds": [
+   "close+light+body = battery (body holding light)"
+  ]
+ },
+ {
+  "id": "machines-15",
+  "text": "The code compiles, but the tests fail.",
+  "symbol": "△↘ : ⁂▸ ; ⫽↘ : ◎⁂◌",
+  "word": "make-settle: pattern-lead ; break-settle: observe+pattern-witness",
+  "valid": true,
+  "notes": [
+   "link ; used instead of but because the contrast is mild; tests as observe+pattern"
+  ],
+  "coins": [],
+  "compounds": [
+   "observe+pattern = test",
+   "pattern = code"
+  ]
+ },
+ {
+  "id": "time-04",
+  "text": "Soon the war will end.",
+  "symbol": "⫽⟷↓",
+  "word": "break+relate-fade",
+  "valid": true,
+  "notes": [
+   "\"soon\" not expressed",
+   "will end rendered as fade (shape), not lean"
+  ],
+  "coins": [],
+  "compounds": [
+   "break+relate = war (relation of breaking)"
+  ]
+ },
+ {
+  "id": "time-08",
+  "text": "Everything changes, nothing stays.",
+  "symbol": "⤳→ : ∀◇▸ ; ∎⊡ : ∅◇▸",
+  "word": "move-go: all+other-lead ; remain-hold: none+other-lead",
+  "valid": true,
+  "notes": [
+   "change as move"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "time-12",
+  "text": "He always arrives late.",
+  "symbol": "⤳↺ : ◑▸",
+  "word": "move-echo: they-lead",
+  "valid": true,
+  "notes": [
+   "\"late\" not expressed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "society-04",
+  "text": "The teacher explained the lesson again.",
+  "symbol": "⌇↺ : △⋔⬭▸ ⋔⁂⇀",
+  "word": "speak-echo: make+grow+body-lead, grow+pattern-toward",
+  "valid": true,
+  "notes": [
+   "again as echo",
+   "teacher as make+grow+body; lesson as grow+pattern"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+grow+body = teacher",
+   "grow+pattern = lesson"
+  ]
+ },
+ {
+  "id": "society-08",
+  "text": "The judge found him guilty.",
+  "symbol": "⊛↘ : ⁂⊛⬭▸ ⋯⇀ ; ⫽⊡ : ◑▸ ⁂⇀",
+  "word": "think-settle: pattern+think+body-lead, that-toward ; break-hold: they-lead, pattern-toward",
+  "valid": true,
+  "notes": [
+   "content clause; guilty as having broken the rules",
+   "judge as pattern+think+body"
+  ],
+  "coins": [],
+  "compounds": [
+   "pattern+think+body = judge (mind of rules)"
+  ]
+ },
+ {
+  "id": "society-12",
+  "text": "The city is building a new bridge.",
+  "symbol": "△→ : ▤▸ ⟷▤⇀",
+  "word": "make-go: ground-lead, relate+ground-toward",
+  "valid": true,
+  "notes": [
+   "city as ground, institutional agency not distinguished",
+   "\"new\" not expressed"
+  ],
+  "coins": [],
+  "compounds": [
+   "relate+ground = bridge (connecting place)"
+  ]
+ },
+ {
+  "id": "thought-01",
+  "text": "I think, therefore I am.",
+  "symbol": "⊛→ : ●▸ ∴ ∎⊡ : ●▸",
+  "word": "think-go: mi-lead so remain-hold: mi-lead",
+  "valid": true,
+  "notes": [
+   "\"therefore\" as so"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "thought-05",
+  "text": "Choose one, not both.",
+  "symbol": "⊓↘ : ○▸ ◇⇀ ; ¬⊓↘ : ○▸ ∀◇⇀ !",
+  "word": "close-settle: yu-lead, other-toward ; not close-settle: yu-lead, all+other-toward !",
+  "valid": true,
+  "notes": [
+   "provisional: imperative",
+   "choose as close (take); \"both\" as all+other"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "thought-09",
+  "text": "I learned to swim when I was five.",
+  "symbol": "⋔↘ : ●▸ ⋯⇀ ; ⤳→ : ●▸ ≋⊂",
+  "word": "grow-settle: mi-lead, that-toward ; move-go: mi-lead, water-through",
+  "valid": true,
+  "notes": [
+   "swim as move in water",
+   "\"when I was five\" age not expressed"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "thought-13",
+  "text": "I want to understand you.",
+  "symbol": "⊛↝ : ●▸ ○⇀",
+  "word": "think-lean: mi-lead, yu-toward",
+  "valid": true,
+  "notes": [
+   "want expressed by lean; understand as think"
+  ],
+  "coins": [],
+  "compounds": []
+ },
+ {
+  "id": "absrd-03",
+  "text": "The machine and the human are writing this together.",
+  "symbol": "⌇→ : △⬭▸ ⬭▸ ⌇⁂⇀",
+  "word": "speak-go: make+body-lead, body-lead, speak+pattern-toward",
+  "valid": true,
+  "notes": [
+   "joint action as two leads",
+   "\"this\" demonstrative lost; the text as speak+pattern",
+   "human as body"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+body = machine",
+   "speak+pattern = text, language"
+  ]
+ },
+ {
+  "id": "absrd-07",
+  "text": "Nobody owns a conversation.",
+  "symbol": "⊓⊡ : ∅⬭▸ ⌇⁂⇀",
+  "word": "close-hold: none+body-lead, speak+pattern-toward",
+  "valid": true,
+  "notes": [
+   "own as close (keep)",
+   "conversation as speak+pattern"
+  ],
+  "coins": [],
+  "compounds": [
+   "speak+pattern = conversation"
+  ]
+ },
+ {
+  "id": "multilingual-03",
+  "text": "El perro duerme bajo la mesa.",
+  "symbol": "▁→ : ⬭▸ △▤⊂",
+  "word": "rest-go: body-lead, make+ground-through",
+  "valid": true,
+  "notes": [
+   "\"under\" not expressed",
+   "dog as body (animal); table as make+ground"
+  ],
+  "coins": [],
+  "compounds": [
+   "make+ground = table (made surface)"
+  ]
+ },
+ {
+  "id": "multilingual-07",
+  "text": "Das Fenster ist offen.",
+  "symbol": "⊔⊡ : ✶▤▸",
+  "word": "open-hold: light+ground-lead",
+  "valid": true,
+  "notes": [
+   "window as light+ground (place of light)"
+  ],
+  "coins": [],
+  "compounds": [
+   "light+ground = window"
+  ]
+ }
+]

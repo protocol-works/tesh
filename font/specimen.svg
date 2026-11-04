@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1126" width="1024" height="1126">
 <rect x="10.0" y="10.0" width="34.6" height="6.9" fill="currentColor"/>
 <rect x="10.0" y="33.0" width="10.4" height="6.9" fill="currentColor"/>
 <rect x="34.2" y="33.0" width="10.4" height="6.9" fill="currentColor"/>
@@ -148,221 +148,242 @@
 <rect x="726.8" y="317.2" width="34.6" height="6.9" fill="currentColor"/>
 <rect x="747.5" y="351.8" width="13.8" height="6.9" fill="currentColor"/>
 <text x="726.8" y="392.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊺ touch</text>
-<rect x="839.6" y="317.2" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="839.6" y="340.2" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="829.2" y="363.3" width="34.6" height="6.9" fill="currentColor"/>
-<text x="829.2" y="392.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">✶ light</text>
-<rect x="931.6" y="317.2" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="952.3" y="340.2" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="931.6" y="363.3" width="34.6" height="6.9" fill="currentColor"/>
-<text x="931.6" y="392.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≋ water</text>
-<rect x="10.0" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="34.2" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="10.0" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="10.0" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">▤ ground</text>
-<rect x="112.4" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="136.6" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="112.4" y="442.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="136.6" y="442.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="112.4" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="112.4" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⁂ pattern</text>
-<rect x="225.2" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="214.8" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="214.8" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⬭ body</text>
-<rect x="317.2" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="337.9" y="454.2" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="829.2" y="317.2" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="839.6" y="351.8" width="13.8" height="6.9" fill="currentColor"/>
+<text x="829.2" y="392.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⫪ govern</text>
+<rect x="931.6" y="317.2" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="931.6" y="351.8" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="955.8" y="351.8" width="10.4" height="6.9" fill="currentColor"/>
+<text x="931.6" y="392.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌮ guide</text>
+<rect x="10.0" y="419.6" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="10.0" y="465.7" width="13.8" height="6.9" fill="currentColor"/>
+<text x="10.0" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⚑ win</text>
+<rect x="112.4" y="419.6" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="133.1" y="465.7" width="13.8" height="6.9" fill="currentColor"/>
+<text x="112.4" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⋕ judge</text>
+<rect x="214.8" y="419.6" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="214.8" y="431.1" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="214.8" y="442.6" width="34.6" height="6.9" fill="currentColor"/>
+<text x="214.8" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌆ cold</text>
+<rect x="327.6" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="327.6" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="317.2" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="317.2" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⧗ time</text>
-<rect x="440.3" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="419.6" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="317.2" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">✶ light</text>
+<rect x="419.6" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="440.3" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="419.6" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="419.6" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◇ other</text>
-<rect x="542.7" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="419.6" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≋ water</text>
+<rect x="522.0" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="546.2" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
 <rect x="522.0" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="522.0" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⬠ person</text>
-<rect x="624.4" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="522.0" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">▤ ground</text>
+<rect x="624.4" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="648.6" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="442.6" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="648.6" y="442.6" width="10.4" height="6.9" fill="currentColor"/>
 <rect x="624.4" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="624.4" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∽ air</text>
+<text x="624.4" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⁂ pattern</text>
 <rect x="737.2" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="726.8" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="726.8" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="726.8" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟁ heat</text>
-<rect x="839.6" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="849.9" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="726.8" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⬭ body</text>
+<rect x="829.2" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="849.9" y="454.2" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="829.2" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="829.2" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊜ food</text>
-<rect x="931.6" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="955.8" y="419.6" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="942.0" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="829.2" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⧗ time</text>
+<rect x="952.3" y="419.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="931.6" y="442.6" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="931.6" y="465.7" width="34.6" height="6.9" fill="currentColor"/>
-<text x="931.6" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌂ place</text>
-<rect x="20.4" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="20.4" y="556.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="931.6" y="494.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◇ other</text>
+<rect x="30.7" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="10.0" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
-<text x="10.0" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟟ plant</text>
-<rect x="112.4" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="136.6" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="112.4" y="545.0" width="13.8" height="6.9" fill="currentColor"/>
+<text x="10.0" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⬠ person</text>
+<rect x="112.4" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="112.4" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
-<text x="112.4" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊗ value</text>
-<rect x="235.5" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="214.8" y="556.6" width="13.8" height="6.9" fill="currentColor"/>
+<text x="112.4" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∽ air</text>
+<rect x="225.2" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="214.8" y="545.0" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="214.8" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
-<text x="214.8" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⬟ animal</text>
-<rect x="317.2" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="341.4" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
-<rect x="317.2" y="556.6" width="34.6" height="6.9" fill="currentColor"/>
+<text x="214.8" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟁ heat</text>
+<rect x="327.6" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="337.9" y="545.0" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="317.2" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
-<text x="317.2" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◧ side</text>
-<rect x="419.6" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="419.6" y="533.5" width="34.6" height="6.9" fill="currentColor"/>
+<text x="317.2" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊜ food</text>
+<rect x="419.6" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="443.8" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="430.0" y="545.0" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="419.6" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
-<text x="419.6" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟓ part</text>
-<rect x="522.0" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="522.0" y="545.0" width="34.6" height="6.9" fill="currentColor"/>
+<text x="419.6" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌂ place</text>
+<rect x="532.4" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="532.4" y="556.6" width="13.8" height="6.9" fill="currentColor"/>
 <rect x="522.0" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
-<text x="522.0" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌘ kind</text>
-<rect x="636.5" y="522.0" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="624.4" y="568.1" width="12.1" height="6.9" fill="currentColor"/>
-<text x="624.4" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↗ bud</text>
-<rect x="738.9" y="522.0" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="726.8" y="545.0" width="12.1" height="6.9" fill="currentColor"/>
-<text x="726.8" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">→ go</text>
-<rect x="841.3" y="522.0" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="829.2" y="522.0" width="12.1" height="6.9" fill="currentColor"/>
-<rect x="829.2" y="568.1" width="12.1" height="6.9" fill="currentColor"/>
-<text x="829.2" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊡ hold</text>
-<rect x="943.7" y="522.0" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="931.6" y="522.0" width="12.1" height="6.9" fill="currentColor"/>
-<text x="931.6" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↘ settle</text>
-<rect x="22.1" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="10.0" y="624.4" width="12.1" height="6.9" fill="currentColor"/>
-<rect x="10.0" y="647.4" width="12.1" height="6.9" fill="currentColor"/>
-<rect x="10.0" y="670.5" width="12.1" height="6.9" fill="currentColor"/>
-<text x="10.0" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↺ echo</text>
-<rect x="124.5" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="112.4" y="635.9" width="12.1" height="6.9" fill="currentColor"/>
-<rect x="112.4" y="659.0" width="12.1" height="6.9" fill="currentColor"/>
-<text x="112.4" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↓ fade</text>
+<text x="522.0" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟟ plant</text>
+<rect x="624.4" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="648.6" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="545.0" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
+<text x="624.4" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊗ value</text>
+<rect x="747.5" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="726.8" y="556.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="726.8" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
+<text x="726.8" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⬟ animal</text>
+<rect x="829.2" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="853.4" y="522.0" width="10.4" height="6.9" fill="currentColor"/>
+<rect x="829.2" y="556.6" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="829.2" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
+<text x="829.2" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◧ side</text>
+<rect x="931.6" y="522.0" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="931.6" y="533.5" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="931.6" y="568.1" width="34.6" height="6.9" fill="currentColor"/>
+<text x="931.6" y="597.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟓ part</text>
+<rect x="10.0" y="624.4" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="10.0" y="647.4" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="10.0" y="670.5" width="34.6" height="6.9" fill="currentColor"/>
+<text x="10.0" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌘ kind</text>
+<rect x="133.1" y="624.4" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="112.4" y="635.9" width="34.6" height="6.9" fill="currentColor"/>
+<rect x="112.4" y="670.5" width="34.6" height="6.9" fill="currentColor"/>
+<text x="112.4" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⏣ group</text>
 <rect x="226.9" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="214.8" y="624.4" width="12.1" height="6.9" fill="currentColor"/>
-<rect x="214.8" y="647.4" width="12.1" height="6.9" fill="currentColor"/>
-<text x="214.8" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↝ lean</text>
-<rect x="317.2" y="670.5" width="20.7" height="6.9" fill="currentColor"/>
-<text x="317.2" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">▸ lead</text>
-<rect x="419.6" y="659.0" width="20.7" height="6.9" fill="currentColor"/>
-<rect x="419.6" y="670.5" width="20.7" height="6.9" fill="currentColor"/>
-<text x="419.6" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∥ with</text>
-<rect x="522.0" y="659.0" width="8.6" height="6.9" fill="currentColor"/>
-<rect x="522.0" y="670.5" width="8.6" height="6.9" fill="currentColor"/>
-<text x="522.0" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊂ through</text>
-<rect x="636.5" y="659.0" width="8.6" height="6.9" fill="currentColor"/>
-<rect x="624.4" y="670.5" width="20.7" height="6.9" fill="currentColor"/>
-<text x="624.4" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇀ toward</text>
-<rect x="726.8" y="659.0" width="8.6" height="6.9" fill="currentColor"/>
-<rect x="726.8" y="670.5" width="20.7" height="6.9" fill="currentColor"/>
-<text x="726.8" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↼ from</text>
-<rect x="829.2" y="659.0" width="8.6" height="6.9" fill="currentColor"/>
-<rect x="841.3" y="670.5" width="8.6" height="6.9" fill="currentColor"/>
-<text x="829.2" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⋈ between</text>
-<rect x="931.6" y="659.0" width="8.6" height="6.9" fill="currentColor"/>
-<text x="931.6" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊸ about</text>
-<rect x="22.1" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
-<rect x="10.0" y="772.9" width="8.6" height="6.9" fill="currentColor"/>
-<text x="10.0" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⧉ as</text>
-<rect x="124.5" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
-<rect x="124.5" y="772.9" width="8.6" height="6.9" fill="currentColor"/>
-<text x="112.4" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∝ like</text>
-<rect x="214.8" y="761.4" width="20.7" height="6.9" fill="currentColor"/>
-<text x="214.8" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◌ witness</text>
-<rect x="317.2" y="761.4" width="13.8" height="18.4" fill="currentColor"/>
-<text x="317.2" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">● mi</text>
-<rect x="419.6" y="761.4" width="13.8" height="4.6" fill="currentColor"/>
-<rect x="419.6" y="775.2" width="13.8" height="4.6" fill="currentColor"/>
-<rect x="419.6" y="766.0" width="4.6" height="9.2" fill="currentColor"/>
-<rect x="428.8" y="766.0" width="4.6" height="9.2" fill="currentColor"/>
-<text x="419.6" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">○ yu</text>
-<rect x="522.0" y="761.4" width="6.9" height="18.4" fill="currentColor"/>
-<rect x="528.9" y="761.4" width="6.9" height="4.6" fill="currentColor"/>
-<rect x="528.9" y="775.2" width="6.9" height="4.6" fill="currentColor"/>
-<rect x="531.2" y="766.0" width="4.6" height="9.2" fill="currentColor"/>
-<text x="522.0" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◑ they</text>
-<rect x="624.4" y="749.8" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="624.4" y="761.4" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="624.4" y="772.9" width="13.8" height="6.9" fill="currentColor"/>
-<text x="624.4" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∀ all</text>
-<rect x="726.8" y="749.8" width="13.8" height="4.6" fill="currentColor"/>
-<rect x="726.8" y="775.2" width="13.8" height="4.6" fill="currentColor"/>
-<rect x="726.8" y="754.4" width="4.6" height="20.7" fill="currentColor"/>
-<rect x="736.0" y="754.4" width="4.6" height="20.7" fill="currentColor"/>
-<text x="726.8" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∅ none</text>
-<rect x="829.2" y="772.9" width="13.8" height="6.9" fill="currentColor"/>
-<text x="829.2" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⦶ one</text>
-<rect x="931.6" y="761.4" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="931.6" y="772.9" width="13.8" height="6.9" fill="currentColor"/>
-<text x="931.6" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⦷ two</text>
-<rect x="10.0" y="863.8" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="10.0" y="875.3" width="13.8" height="6.9" fill="currentColor"/>
-<text x="10.0" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∃ some</text>
-<rect x="112.4" y="852.2" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="121.0" y="852.2" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="112.4" y="863.8" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="121.0" y="863.8" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="112.4" y="875.3" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="121.0" y="875.3" width="5.2" height="6.9" fill="currentColor"/>
-<text x="112.4" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⧻ many</text>
-<rect x="214.8" y="875.3" width="6.9" height="6.9" fill="currentColor"/>
-<text x="214.8" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⨼ few</text>
-<rect x="317.2" y="852.2" width="6.9" height="30.0" fill="currentColor"/>
-<rect x="327.6" y="852.2" width="6.9" height="6.9" fill="currentColor"/>
-<text x="317.2" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌖ this</text>
-<rect x="419.6" y="852.2" width="6.9" height="30.0" fill="currentColor"/>
-<rect x="430.0" y="852.2" width="6.9" height="30.0" fill="currentColor"/>
-<text x="419.6" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≗ same</text>
-<rect x="522.0" y="852.2" width="6.9" height="30.0" fill="currentColor"/>
-<rect x="532.4" y="875.3" width="6.9" height="6.9" fill="currentColor"/>
-<text x="522.0" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≠ else</text>
-<rect x="624.4" y="829.2" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="631.3" y="829.2" width="6.9" height="18.4" fill="currentColor"/>
-<text x="624.4" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">¬ not</text>
-<rect x="726.8" y="829.2" width="6.9" height="18.4" fill="currentColor"/>
-<rect x="733.7" y="829.2" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="733.7" y="840.7" width="6.9" height="6.9" fill="currentColor"/>
-<text x="726.8" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↩ return</text>
-<rect x="829.2" y="829.2" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="829.2" y="840.7" width="13.8" height="6.9" fill="currentColor"/>
-<text x="829.2" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇈ very</text>
-<rect x="931.6" y="829.2" width="13.8" height="6.9" fill="currentColor"/>
-<rect x="936.8" y="840.7" width="3.5" height="6.9" fill="currentColor"/>
-<text x="931.6" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇡ more</text>
-<rect x="10.0" y="931.6" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="10.0" y="943.1" width="13.8" height="6.9" fill="currentColor"/>
-<text x="10.0" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟠ can</text>
-<rect x="112.4" y="931.6" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="121.0" y="931.6" width="5.2" height="6.9" fill="currentColor"/>
-<rect x="117.6" y="943.1" width="3.5" height="6.9" fill="currentColor"/>
-<text x="112.4" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≀ maybe</text>
-<rect x="214.8" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="226.3" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<text x="214.8" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇒ cond</text>
-<rect x="317.2" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="328.7" y="931.6" width="6.9" height="6.9" fill="currentColor"/>
-<text x="317.2" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∵ cause</text>
-<rect x="419.6" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="431.1" y="977.7" width="6.9" height="6.9" fill="currentColor"/>
-<text x="419.6" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∴ so</text>
-<rect x="533.5" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="522.0" y="954.6" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="545.0" y="954.6" width="6.9" height="6.9" fill="currentColor"/>
-<text x="522.0" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊥ but</text>
-<rect x="624.4" y="954.6" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="635.9" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<text x="624.4" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≺ before</text>
-<rect x="726.8" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
-<rect x="738.3" y="954.6" width="6.9" height="6.9" fill="currentColor"/>
-<text x="726.8" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≻ after</text>
-<rect x="829.2" y="977.7" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="840.7" y="977.7" width="6.9" height="6.9" fill="currentColor"/>
-<rect x="852.2" y="977.7" width="6.9" height="6.9" fill="currentColor"/>
-<text x="829.2" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⋯ that</text>
+<rect x="214.8" y="670.5" width="12.1" height="6.9" fill="currentColor"/>
+<text x="214.8" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↗ bud</text>
+<rect x="329.3" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="317.2" y="647.4" width="12.1" height="6.9" fill="currentColor"/>
+<text x="317.2" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">→ go</text>
+<rect x="431.7" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="419.6" y="624.4" width="12.1" height="6.9" fill="currentColor"/>
+<rect x="419.6" y="670.5" width="12.1" height="6.9" fill="currentColor"/>
+<text x="419.6" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊡ hold</text>
+<rect x="534.1" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="522.0" y="624.4" width="12.1" height="6.9" fill="currentColor"/>
+<text x="522.0" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↘ settle</text>
+<rect x="636.5" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="624.4" y="624.4" width="12.1" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="647.4" width="12.1" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="670.5" width="12.1" height="6.9" fill="currentColor"/>
+<text x="624.4" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↺ echo</text>
+<rect x="738.9" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="726.8" y="635.9" width="12.1" height="6.9" fill="currentColor"/>
+<rect x="726.8" y="659.0" width="12.1" height="6.9" fill="currentColor"/>
+<text x="726.8" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↓ fade</text>
+<rect x="841.3" y="624.4" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="829.2" y="624.4" width="12.1" height="6.9" fill="currentColor"/>
+<rect x="829.2" y="647.4" width="12.1" height="6.9" fill="currentColor"/>
+<text x="829.2" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↝ lean</text>
+<rect x="931.6" y="670.5" width="20.7" height="6.9" fill="currentColor"/>
+<text x="931.6" y="699.4" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">▸ lead</text>
+<rect x="10.0" y="761.4" width="20.7" height="6.9" fill="currentColor"/>
+<rect x="10.0" y="772.9" width="20.7" height="6.9" fill="currentColor"/>
+<text x="10.0" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∥ with</text>
+<rect x="112.4" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<rect x="112.4" y="772.9" width="8.6" height="6.9" fill="currentColor"/>
+<text x="112.4" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊂ through</text>
+<rect x="226.9" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<rect x="214.8" y="772.9" width="20.7" height="6.9" fill="currentColor"/>
+<text x="214.8" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇀ toward</text>
+<rect x="317.2" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<rect x="317.2" y="772.9" width="20.7" height="6.9" fill="currentColor"/>
+<text x="317.2" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↼ from</text>
+<rect x="419.6" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<rect x="431.7" y="772.9" width="8.6" height="6.9" fill="currentColor"/>
+<text x="419.6" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⋈ between</text>
+<rect x="522.0" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<text x="522.0" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊸ about</text>
+<rect x="636.5" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="772.9" width="8.6" height="6.9" fill="currentColor"/>
+<text x="624.4" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⧉ as</text>
+<rect x="738.9" y="761.4" width="8.6" height="6.9" fill="currentColor"/>
+<rect x="738.9" y="772.9" width="8.6" height="6.9" fill="currentColor"/>
+<text x="726.8" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∝ like</text>
+<rect x="829.2" y="761.4" width="20.7" height="6.9" fill="currentColor"/>
+<text x="829.2" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◌ witness</text>
+<rect x="931.6" y="761.4" width="13.8" height="18.4" fill="currentColor"/>
+<text x="931.6" y="801.8" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">● mi</text>
+<rect x="10.0" y="863.8" width="13.8" height="4.6" fill="currentColor"/>
+<rect x="10.0" y="877.6" width="13.8" height="4.6" fill="currentColor"/>
+<rect x="10.0" y="868.4" width="4.6" height="9.2" fill="currentColor"/>
+<rect x="19.2" y="868.4" width="4.6" height="9.2" fill="currentColor"/>
+<text x="10.0" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">○ yu</text>
+<rect x="112.4" y="863.8" width="6.9" height="18.4" fill="currentColor"/>
+<rect x="119.3" y="863.8" width="6.9" height="4.6" fill="currentColor"/>
+<rect x="119.3" y="877.6" width="6.9" height="4.6" fill="currentColor"/>
+<rect x="121.6" y="868.4" width="4.6" height="9.2" fill="currentColor"/>
+<text x="112.4" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">◑ they</text>
+<rect x="214.8" y="852.2" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="214.8" y="863.8" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="214.8" y="875.3" width="13.8" height="6.9" fill="currentColor"/>
+<text x="214.8" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∀ all</text>
+<rect x="317.2" y="852.2" width="13.8" height="4.6" fill="currentColor"/>
+<rect x="317.2" y="877.6" width="13.8" height="4.6" fill="currentColor"/>
+<rect x="317.2" y="856.8" width="4.6" height="20.7" fill="currentColor"/>
+<rect x="326.4" y="856.8" width="4.6" height="20.7" fill="currentColor"/>
+<text x="317.2" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∅ none</text>
+<rect x="419.6" y="875.3" width="13.8" height="6.9" fill="currentColor"/>
+<text x="419.6" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⦶ one</text>
+<rect x="522.0" y="863.8" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="522.0" y="875.3" width="13.8" height="6.9" fill="currentColor"/>
+<text x="522.0" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⦷ two</text>
+<rect x="624.4" y="863.8" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="875.3" width="13.8" height="6.9" fill="currentColor"/>
+<text x="624.4" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∃ some</text>
+<rect x="726.8" y="852.2" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="735.4" y="852.2" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="726.8" y="863.8" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="735.4" y="863.8" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="726.8" y="875.3" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="735.4" y="875.3" width="5.2" height="6.9" fill="currentColor"/>
+<text x="726.8" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⧻ many</text>
+<rect x="829.2" y="875.3" width="6.9" height="6.9" fill="currentColor"/>
+<text x="829.2" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⨼ few</text>
+<rect x="931.6" y="852.2" width="6.9" height="30.0" fill="currentColor"/>
+<rect x="942.0" y="852.2" width="6.9" height="6.9" fill="currentColor"/>
+<text x="931.6" y="904.2" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⌖ this</text>
+<rect x="10.0" y="954.6" width="6.9" height="30.0" fill="currentColor"/>
+<rect x="20.4" y="954.6" width="6.9" height="30.0" fill="currentColor"/>
+<text x="10.0" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≗ same</text>
+<rect x="112.4" y="954.6" width="6.9" height="30.0" fill="currentColor"/>
+<rect x="122.8" y="977.7" width="6.9" height="6.9" fill="currentColor"/>
+<text x="112.4" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≠ else</text>
+<rect x="214.8" y="931.6" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="221.7" y="931.6" width="6.9" height="18.4" fill="currentColor"/>
+<text x="214.8" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">¬ not</text>
+<rect x="317.2" y="931.6" width="6.9" height="18.4" fill="currentColor"/>
+<rect x="324.1" y="931.6" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="324.1" y="943.1" width="6.9" height="6.9" fill="currentColor"/>
+<text x="317.2" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">↩ return</text>
+<rect x="419.6" y="931.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="419.6" y="943.1" width="13.8" height="6.9" fill="currentColor"/>
+<text x="419.6" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇈ very</text>
+<rect x="522.0" y="931.6" width="13.8" height="6.9" fill="currentColor"/>
+<rect x="527.2" y="943.1" width="3.5" height="6.9" fill="currentColor"/>
+<text x="522.0" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇡ more</text>
+<rect x="624.4" y="931.6" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="624.4" y="943.1" width="13.8" height="6.9" fill="currentColor"/>
+<text x="624.4" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⟠ can</text>
+<rect x="726.8" y="931.6" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="735.4" y="931.6" width="5.2" height="6.9" fill="currentColor"/>
+<rect x="732.0" y="943.1" width="3.5" height="6.9" fill="currentColor"/>
+<text x="726.8" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≀ maybe</text>
+<rect x="829.2" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="840.7" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
+<text x="829.2" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⇒ cond</text>
+<rect x="931.6" y="931.6" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="943.1" y="931.6" width="6.9" height="6.9" fill="currentColor"/>
+<text x="931.6" y="1006.6" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∵ cause</text>
+<rect x="10.0" y="1034.0" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="21.5" y="1080.1" width="6.9" height="6.9" fill="currentColor"/>
+<text x="10.0" y="1109.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">∴ so</text>
+<rect x="123.9" y="1034.0" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="112.4" y="1057.0" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="135.4" y="1057.0" width="6.9" height="6.9" fill="currentColor"/>
+<text x="112.4" y="1109.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⊥ but</text>
+<rect x="214.8" y="1057.0" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="226.3" y="1034.0" width="6.9" height="53.0" fill="currentColor"/>
+<text x="214.8" y="1109.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≺ before</text>
+<rect x="317.2" y="1034.0" width="6.9" height="53.0" fill="currentColor"/>
+<rect x="328.7" y="1057.0" width="6.9" height="6.9" fill="currentColor"/>
+<text x="317.2" y="1109.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">≻ after</text>
+<rect x="419.6" y="1080.1" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="431.1" y="1080.1" width="6.9" height="6.9" fill="currentColor"/>
+<rect x="442.6" y="1080.1" width="6.9" height="6.9" fill="currentColor"/>
+<text x="419.6" y="1109.0" font-size="11" fill="currentColor" opacity=".6" font-family="monospace">⋯ that</text>
 </svg>

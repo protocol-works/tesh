@@ -105,6 +105,11 @@ ROOTS = {
     "far": "F.S..",
     "inside": "F.C..",
     "touch": "F..R.",
+    "govern": "F..C.",
+    "guide": "F..S.",
+    "win": "F...L",
+    "judge": "F...R",
+    "cold": "FFF..",
     # entities: level 0 partial, level 4 = F
     "light": "C.C.F",
     "water": "L.R.F",
@@ -124,6 +129,7 @@ ROOTS = {
     "side": "S..FF",
     "part": "LF..F",
     "kind": "L.F.F",
+    "group": "RF..F",
 }
 
 # currents: spine plus ticks on these levels

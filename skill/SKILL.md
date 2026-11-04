@@ -1,8 +1,8 @@
 ---
 name: tesh
 description: Translate any sentence, in any human language, into Tesh, the ABSRD spoken register for relational grammar. Outputs Tesh text in symbol form and word form, ready for the Tesh synthesizer. Use when asked to translate into Tesh, or to speak or write in Tesh.
-version: 0.8.0
-lexicon: pilot-0.3
+version: 0.9.0
+lexicon: pilot-0.4
 ---
 
 # Tesh
@@ -216,7 +216,7 @@ Times are `through` participants headed by `time`:
 
 Repetition ("once", "twice", "again") stays with the `echo` current and the `return` operator; `one+time` never means "once". A single event is `settle`: "I saw you once" → `observe-settle: mi-lead, yu-toward`. Clock and calendar times ("at nine", "in 2026") are not expressed; note the loss.
 
-## Lexicon (pilot-0.3)
+## Lexicon (pilot-0.4)
 
 | Sym | Word | Class | Covers |
 |---|---|---|---|
@@ -258,6 +258,11 @@ Repetition ("once", "twice", "again") stays with the `echo` current and the `ret
 | ⊷ | far | process | be far, distant from |
 | ◙ | inside | process | be inside, within, enclosed by |
 | ⊺ | touch | process | touch, be in contact with |
+| ⫪ | govern | process | govern, rule, administer, legislate, decide for others |
+| ⌮ | guide | process | guide, lead, head, direct, steer |
+| ⚑ | win | process | win, succeed, defeat, prevail |
+| ⋕ | judge | process | judge, rule on, sentence, assess, find guilty |
+| ⌆ | cold | process | cold, cool, freezing, frozen, ice |
 | ✶ | light | entity | light, signal, idea, meaning, sun |
 | ≋ | water | entity | water, flow, liquid, sea, rain |
 | ▤ | ground | entity | ground, earth, land, world, substrate |
@@ -276,6 +281,31 @@ Repetition ("once", "twice", "again") stays with the `echo` current and the `ret
 | ◧ | side | entity | side, one side, edge |
 | ⟓ | part | entity | part, piece, member of a whole |
 | ⌘ | kind | entity | kind, sort, type |
+| ⏣ | group | entity | group, party, team, organization, crowd, tribe, coalition |
+
+## Common compounds
+
+Use these rather than coining a new compound for the same concept, so that one concept keeps one sound.
+
+| Concept | Compound |
+|---|---|
+| government, administration | `govern+group` |
+| president, ruler, governor | `govern+person` |
+| leader, head of a group | `guide+person` |
+| law, rule, policy | `govern+pattern` |
+| institution, organization with rules | `pattern+group` |
+| country, state (as a polity) | `govern+place` |
+| court | `judge+group` |
+| voter | `choose+person` |
+| election, vote | `choose-go` with the voters as `lead` |
+| worker | `make+person` |
+| machine, robot | `make+body` |
+| language, conversation | `speak+pattern` |
+| word, words | `speak+part` |
+| wound, injury | `break+body` |
+| illness, disease | `hurt+body` |
+| trade, exchange | `give+take` |
+| war, armed conflict | `oppose+hurt` |
 
 ## Frames
 

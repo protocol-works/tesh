@@ -7,7 +7,7 @@
       "word": "observe+relate-hold: mi-between, yu-between",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -45,7 +45,7 @@
       "word": "light-fade",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -69,7 +69,7 @@
       "word": "not observe-settle: mi-lead, other-toward",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -108,7 +108,7 @@
       "word": "think-go: mi-lead, yu-with",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -145,7 +145,7 @@
       "word": "move-go: time-lead cond remain-fade: all+other-witness",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -193,7 +193,7 @@
       "word": "speak-settle: they-lead, mi-toward, that-toward ; think-echo: water-lead, all+other-toward",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -259,7 +259,7 @@
       "word": "return move-settle: mi-lead but remain-settle: none+body-lead, ground-through",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -315,7 +315,7 @@
       "word": "listen-go: yu-lead, mi-toward ?",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "ask",
@@ -352,7 +352,7 @@
       "word": "not think-fade: other-toward, yu-witness !",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "urge",
@@ -391,7 +391,7 @@
       "word": "not remain-hold: mi+ground-lead, yu+ground-as",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -432,7 +432,7 @@
       "word": "think-hold: mi-lead, that-toward ; not think-fade: mi-toward, yu-witness but speak-go: none+body-lead, mi-toward",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -516,7 +516,7 @@
       "word": "observe-go: mi-between, yu-between so move-go: mi+yu-lead, mi+yu-toward",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -577,7 +577,7 @@
       "word": "make-lean: mi+yu-lead, pattern-toward cause grow-bud: pattern-lead",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -631,7 +631,7 @@
       "word": "open-settle: yu+speak+other-lead, mi-through, other-toward . close-echo: they-lead, body-from, break+body-witness",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -709,7 +709,7 @@
       "word": "think+body+break-settle: mi+ground-lead, all+observe+relate+other-toward but speak+pattern-hold: they+body-witness",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -770,7 +770,7 @@
       "word": "move-go: mi-lead . relate-hold: mi-between, yu-between . think+observe+move-bud: they-lead",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -849,7 +849,7 @@
       "word": "can speak-go: many+person-lead, bad+other-toward, yu-about",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -896,7 +896,7 @@
       "word": "more big-hold: yu-lead, mi-from",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -935,7 +935,7 @@
       "word": "maybe not true-hold: that-lead ; happen-settle: same+other-lead, this+place-through, this+time-through",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -1000,7 +1000,7 @@
       "word": "near-hold: two+air+animal-lead, plant-toward before move-settle: yu-lead",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -1055,7 +1055,7 @@
       "word": "end-settle: very+many+person-witness after live-settle: they-lead, very+big+time-through",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -1112,7 +1112,7 @@
       "word": "make-settle: yu-lead, some+food-toward, else+other-as, this+kind+person-like !",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "urge",
@@ -1165,7 +1165,7 @@
       "word": "not more live-go: one+person-lead ; touch-go: few+part-lead, ground-toward",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -1223,7 +1223,7 @@
       "word": "inside-hold: other-lead, place-toward ; very good-hold: that-lead ; above-hold: air-lead, below+kind-toward",
       "ir": {
         "tesh": "0.5",
-        "lexicon": "pilot-0.3",
+        "lexicon": "pilot-0.4",
         "sentences": [
           {
             "mood": "state",
@@ -1286,6 +1286,95 @@
                       "kind"
                     ],
                     "role": "toward"
+                  }
+                ],
+                "link": "seq"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "25",
+      "text": "⚑↘ : ⫪⏣▸ ∵ ⋎→ : ⧻⬠▸ ; ⋕↘ : ⋕⏣▸ ⌮⬠⇀ ; ⌆⊡ : ≋▸",
+      "word": "win-settle: govern+group-lead cause choose-go: many+person-lead ; judge-settle: judge+group-lead, guide+person-toward ; cold-hold: water-lead",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.4",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "win"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "govern",
+                      "group"
+                    ],
+                    "role": "lead"
+                  }
+                ]
+              },
+              {
+                "ops": [],
+                "root": [
+                  "choose"
+                ],
+                "current": "go",
+                "participants": [
+                  {
+                    "ref": [
+                      "many",
+                      "person"
+                    ],
+                    "role": "lead"
+                  }
+                ],
+                "link": "cause"
+              },
+              {
+                "ops": [],
+                "root": [
+                  "judge"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "judge",
+                      "group"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "guide",
+                      "person"
+                    ],
+                    "role": "toward"
+                  }
+                ],
+                "link": "seq"
+              },
+              {
+                "ops": [],
+                "root": [
+                  "cold"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "water"
+                    ],
+                    "role": "lead"
                   }
                 ],
                 "link": "seq"

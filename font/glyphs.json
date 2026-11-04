@@ -38,6 +38,11 @@
     "far": "F.S..",
     "inside": "F.C..",
     "touch": "F..R.",
+    "govern": "F..C.",
+    "guide": "F..S.",
+    "win": "F...L",
+    "judge": "F...R",
+    "cold": "FFF..",
     "light": "C.C.F",
     "water": "L.R.F",
     "ground": "S...F",
@@ -55,7 +60,8 @@
     "animal": "R..LF",
     "side": "S..FF",
     "part": "LF..F",
-    "kind": "L.F.F"
+    "kind": "L.F.F",
+    "group": "RF..F"
   },
   "currents": {
     "bud": [

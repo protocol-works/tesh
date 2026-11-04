@@ -1,0 +1,23 @@
+{
+ "raw": {
+  "procrustes_disparity": 0.8484,
+  "procrustes_p": 0.2264,
+  "mantel_r": -0.0184,
+  "mantel_p": 0.5629,
+  "mantel_p_within_class": 0.9616
+ },
+ "styled": {
+  "procrustes_disparity": 0.7493,
+  "procrustes_p": 0.0156,
+  "mantel_r": 0.3119,
+  "mantel_p": 0.003,
+  "mantel_p_within_class": 0.0242
+ },
+ "styled_halo": {
+  "procrustes_disparity": 0.7475,
+  "procrustes_p": 0.019,
+  "mantel_r": 0.2674,
+  "mantel_p": 0.0066,
+  "mantel_p_within_class": 0.0508
+ }
+}

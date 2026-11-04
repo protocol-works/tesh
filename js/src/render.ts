@@ -35,6 +35,96 @@ const DRIVE = 1.3; // master saturation, gentle
 const SPACE_WET = 0.35; // hyperspace reverb send
 const DOPPLER = 0.015; // toward/from pitch deviation as a participant passes
 
+const HALO_GAIN = 0.25; // current halos relative to the root
+const TONIC_HZ = 220; // A3, tonic of A minor pentatonic; halo base for unpitched roots
+
+// Meaning style (lexicon `style`, from tools/style_vectors.py): shapes a root's
+// sound by its meaning. a1 brightness, a2 tremolo, a3 room, a4 halo detune.
+function applyStyle(x: Signal, style: number[] | undefined): Signal {
+  if (!style) return x;
+  const [a1, a2, a3] = style;
+  const n = x.length;
+  const lo = onePole(x, fixed(1200));
+  const y = zeros(n);
+  const rate = 2 + 2 * (a2 + 1);
+  const depth = 0.15 * (a2 + 1);
+  for (let i = 0; i < n; i++) {
+    const tilt = lo[i] * (1 - 0.4 * a1) + (x[i] - lo[i]) * (1 + 0.8 * a1);
+    const trem = 1 - depth * (0.5 - 0.5 * Math.cos((2 * Math.PI * rate * i) / SR));
+    y[i] = tilt * trem;
+  }
+  const send = 0.225 * (a3 + 1);
+  if (send > 0) {
+    const wet = reverb(y, 0, 0);
+    const f = Math.min(ms(30), n);
+    for (let i = 0; i < n; i++) {
+      const g = i >= n - f ? (n - 1 - i) / f : 1;
+      y[i] += send * wet[i] * g;
+    }
+  }
+  return y;
+}
+
+// Halo: quiet whale-call tones around the base note, composed by the current.
+function halo(cur: Current, base: number, len: number, detuneCents: number): Signal {
+  const det = Math.pow(2, detuneCents / 1200);
+  const hz = (st: number) => base * Math.pow(2, st / 12) * (st === 0 ? 1 : det);
+  const out = zeros(len + ms(360));
+  const tone = (st: number, at: number, l: number, glide: number, g: number, vhz = 4.5, vst = 0.12) => {
+    if (l > 0) mixInto(out, call(hz(st), l, glide, vhz, vst, g), at);
+  };
+  switch (cur) {
+    case "go":
+      tone(0, 0, len, 0, 0.5);
+      if (detuneCents > 0) mixInto(out, call(base * det, len, 0, 4.5, 0.12, 0.3), 0);
+      break;
+    case "bud":
+      [0, 7, 12].forEach((st, k) => {
+        const at = Math.floor((k * len) / 3);
+        tone(st, at, len - at, 0.5, 0.6);
+      });
+      break;
+    case "hold":
+      tone(0, 0, len, 0, 0.6, 3, 0.08);
+      tone(7, 0, len, 0, 0.5, 3, 0.08);
+      tone(-12, 0, len, 0, 0.35, 3, 0.08);
+      break;
+    case "settle": {
+      const h = Math.floor(len / 2);
+      tone(7, 0, h, 0, 0.6);
+      tone(0, h, len - h, 0, 0.7);
+      break;
+    }
+    case "echo": {
+      const l = Math.floor(len * 0.5);
+      tone(0, 0, l, 0, 0.6);
+      tone(5, ms(180), l, 0, 0.45);
+      tone(12, ms(360), l, 0, 0.3);
+      break;
+    }
+    case "fade": {
+      const a = call(base * Math.pow(2, 0.05 / 12) * det, len, 0.35, 4.5, 0.05, 0.6);
+      const b = call(base * Math.pow(2, -0.05 / 12), len, -0.35, 4.5, 0.05, 0.6);
+      mixInto(out, envelope(a, (i, n) => Math.exp((-4 * i) / n)), 0);
+      mixInto(out, envelope(b, (i, n) => Math.exp((-4 * i) / n)), 0);
+      break;
+    }
+    case "lean":
+      tone(0, 0, len, 0, 0.5);
+      tone(5, 0, len, 0, 0.45);
+      tone(7, 0, len, 0, 0.4);
+      break;
+  }
+  return gain(out, HALO_GAIN);
+}
+
+// semitones from a note to the nearest tonic A, in [-6, 6); a gentle fall if already there
+function toTonic(hz: number): number {
+  let st = 12 * Math.log2(TONIC_HZ / hz);
+  st -= 12 * Math.round(st / 12);
+  return Math.abs(st) < 0.5 ? -2 : st;
+}
+
 // pronoun calls: [glide in semitones, vibrato Hz, vibrato depth in semitones]
 const PRONOUN_CALL: Record<string, [number, number, number]> = {
   mi: [1.5, 5.5, 0.25],
@@ -158,8 +248,10 @@ class Renderer {
   private symOf: Map<string, string>;
   spans: Span[] = [];
   private clauseSpans: Span[] = [];
+  private chorusMix: number;
   constructor(private bank: Bank, lex: Lexicon) {
     this.byId = new Map(lex.roots.map((r) => [r.id, r]));
+    this.chorusMix = (lex as { style_basis?: { chorus_mix?: number } }).style_basis?.chorus_mix ?? 0;
     this.symOf = new Map<string, string>([
       ...lex.roots.map((r) => [r.id, r.sym] as [string, string]),
       ...[pronouns, quantifiers].flatMap((m) => [...m.byId]),
@@ -170,7 +262,21 @@ class Renderer {
     return [...p.ref.map((id) => this.symOf.get(id) ?? ""), roles.byId.get(p.role) ?? ""];
   }
 
+  // A root sounds as itself blended with its meaning chorus: its nearest
+  // neighbors in style space (lexicon `chorus`), at style_basis.chorus_mix.
   private element(id: string): Signal {
+    const entry = this.byId.get(id) as { chorus?: [string, number][] } | undefined;
+    const own = this.ownElement(id);
+    if (!entry?.chorus?.length || !this.chorusMix) return own;
+    const parts = entry.chorus.map(([j, w]) => [this.ownElement(j), w] as const);
+    const n = Math.max(own.length, ...parts.map(([p]) => p.length));
+    const y = zeros(n);
+    mixInto(y, own, 0, 1 - this.chorusMix);
+    for (const [p, w] of parts) mixInto(y, p, 0, this.chorusMix * w);
+    return y;
+  }
+
+  private ownElement(id: string): Signal {
     const hz = pronounHz.get(id);
     if (hz !== undefined) {
       const [glide, vhz, vst] = PRONOUN_CALL[id];
@@ -179,11 +285,12 @@ class Renderer {
     const entry = this.byId.get(id);
     const x = this.bank.get(id);
     if (!entry || !x) throw new Error(`no audio for root "${id}"`);
+    const style = (entry as { style?: number[] }).style;
     if (entry.class === "process" && entry.note && entry.f0_hz) {
       const ratio = noteHz(entry.note) / entry.f0_hz;
-      if (Math.abs(ratio - 1) > 1e-9) return varispeed(x, () => ratio);
+      if (Math.abs(ratio - 1) > 1e-9) return applyStyle(varispeed(x, () => ratio), style);
     }
-    return x;
+    return applyStyle(x, style);
   }
 
   // compound: the last element is the head at full level. Each modifier adds
@@ -227,7 +334,7 @@ class Renderer {
     return this.byId.get(ids[ids.length - 1])?.class === "process";
   }
 
-  private applyCurrent(x: Signal, cur: Current, pitched: boolean): Signal {
+  private applyCurrent(x: Signal, cur: Current, pitched: boolean, tonic = -3): Signal {
     const n0 = x.length;
     switch (cur) {
       case "go":
@@ -241,7 +348,7 @@ class Renderer {
         return crossfade(crossfade(x.slice(0, b), x.slice(a, b), ms(10)), x.slice(b), ms(10));
       }
       case "settle": {
-        const y = pitched ? varispeed(x, (p, n) => semitones(-3 * (p / n))) : x;
+        const y = pitched ? varispeed(x, (p, n) => semitones(tonic * (p / n))) : x;
         return envelope(y, (i, n) => (i < n / 2 ? 1 : (2 * (n - i)) / n));
       }
       case "echo": {
@@ -313,12 +420,15 @@ class Renderer {
   clause(cl: Clause): Track {
     const t = new Track();
     const pitched = this.pitched(cl.root);
+    const head = this.byId.get(cl.root[cl.root.length - 1]);
+    const headHz = pitched && head?.note ? noteHz(head.note) : TONIC_HZ;
+    const headStyle = (head as { style?: number[] } | undefined)?.style;
     const shape = (x: Signal) => {
       for (const op of cl.ops) {
         if (op === "not") x = reverse(x);
         else x = concat(x, fades(reverse(x.slice(Math.max(0, x.length - ms(80)))), ms(5)));
       }
-      return this.applyCurrent(x, cl.current, pitched);
+      return this.applyCurrent(x, cl.current, pitched, toTonic(headHz));
     };
     const st = this.processRoot(cl.root);
     const r = even({ L: shape(st.L), R: shape(st.R) });
@@ -335,6 +445,7 @@ class Renderer {
     }
     const rootAt = at;
     t.add(r, rootAt);
+    t.add(pan(halo(cl.current, headHz, rLen, 35 * ((headStyle?.[3] ?? -1) + 1) / 2), 0), rootAt);
     const withs = parts.filter((p) => p.role === "with");
     for (const p of withs) {
       t.add(this.role(this.participantSignal(p), "with"), rootAt);

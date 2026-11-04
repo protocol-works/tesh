@@ -96,6 +96,26 @@
           "f0_hz": 267.038,
           "sha256": "fc83a35e9dc809429b2028a11b7872818438bd9804b458e534bb1852f8750c6c"
         }
+      ],
+      "style": [
+        0.198,
+        0.0637,
+        0.4486,
+        0.098
+      ],
+      "chorus": [
+        [
+          "break",
+          0.4356
+        ],
+        [
+          "remain",
+          0.3186
+        ],
+        [
+          "make",
+          0.2457
+        ]
       ]
     },
     {
@@ -190,6 +210,26 @@
           "f0_hz": 244.41,
           "sha256": "b2e4be43f2be34cbcddf9e133dedc4d0444a302c4853dd053b23f1bbdd78f4c2"
         }
+      ],
+      "style": [
+        0.4559,
+        0.5784,
+        0.0267,
+        -0.6734
+      ],
+      "chorus": [
+        [
+          "speak",
+          0.4993
+        ],
+        [
+          "think",
+          0.3152
+        ],
+        [
+          "make",
+          0.1855
+        ]
       ]
     },
     {
@@ -338,6 +378,26 @@
           "f0_hz": 293.249,
           "sha256": "aef6c9c14d5d4f2a9db6214e514f3dd0d4a52896fd3591984f5223bd2d29213e"
         }
+      ],
+      "style": [
+        0.2914,
+        -0.1068,
+        0.3583,
+        -1.0
+      ],
+      "chorus": [
+        [
+          "observe",
+          0.416
+        ],
+        [
+          "speak",
+          0.2901
+        ],
+        [
+          "grow",
+          0.2939
+        ]
       ]
     },
     {
@@ -434,6 +494,26 @@
           "f0_hz": 375.999,
           "sha256": "ec850af68c92d7d6958000444370a8aef160b03e1a7167a3710ab10dc966abe6"
         }
+      ],
+      "style": [
+        0.1633,
+        0.4892,
+        -0.1687,
+        -0.3899
+      ],
+      "chorus": [
+        [
+          "observe",
+          0.4732
+        ],
+        [
+          "make",
+          0.2922
+        ],
+        [
+          "listen",
+          0.2347
+        ]
       ]
     },
     {
@@ -530,6 +610,26 @@
           "f0_hz": 259.777,
           "sha256": "d3ee790de175c5e1b695f143022f6dec0179637046952d78c79bf52b54f8204e"
         }
+      ],
+      "style": [
+        0.7628,
+        0.0558,
+        -0.4025,
+        -0.0939
+      ],
+      "chorus": [
+        [
+          "close",
+          0.3509
+        ],
+        [
+          "open",
+          0.3911
+        ],
+        [
+          "speak",
+          0.258
+        ]
       ]
     },
     {
@@ -676,6 +776,26 @@
           "f0_hz": 483.759,
           "sha256": "70c3ccaaf3076908bed1e6c6a4779191b4e49bb5690b713b3a92ec87d4c34a07"
         }
+      ],
+      "style": [
+        0.1184,
+        0.6682,
+        0.2587,
+        0.0721
+      ],
+      "chorus": [
+        [
+          "relate",
+          0.3161
+        ],
+        [
+          "speak",
+          0.3793
+        ],
+        [
+          "remain",
+          0.3046
+        ]
       ]
     },
     {
@@ -773,6 +893,26 @@
           "f0_hz": 123.655,
           "sha256": "5ffe9845e163ffc2dc3e84dc4bf6e0ff879daa0c2e44c0cd9fcaeef4e5b7be68"
         }
+      ],
+      "style": [
+        0.312,
+        -0.5915,
+        0.7488,
+        0.264
+      ],
+      "chorus": [
+        [
+          "break",
+          0.411
+        ],
+        [
+          "relate",
+          0.2704
+        ],
+        [
+          "grow",
+          0.3186
+        ]
       ]
     },
     {
@@ -867,6 +1007,26 @@
           "f0_hz": 151.558,
           "sha256": "fb77eb395322c1bdffc7196e60adcdccb4368cd647e185f3b40cb2d8b8dc96dd"
         }
+      ],
+      "style": [
+        0.391,
+        -0.6239,
+        -0.1279,
+        0.296
+      ],
+      "chorus": [
+        [
+          "break",
+          0.3813
+        ],
+        [
+          "grow",
+          0.338
+        ],
+        [
+          "move",
+          0.2807
+        ]
       ]
     },
     {
@@ -1014,6 +1174,26 @@
           "f0_hz": 392.573,
           "sha256": "2877f7db077dd1bbeb16a545b1d2eedcc5da3bda3df047081c068ee6aec0c914"
         }
+      ],
+      "style": [
+        0.7097,
+        0.3994,
+        -1.0,
+        0.1948
+      ],
+      "chorus": [
+        [
+          "close",
+          0.44
+        ],
+        [
+          "listen",
+          0.3876
+        ],
+        [
+          "speak",
+          0.1724
+        ]
       ]
     },
     {
@@ -1110,6 +1290,26 @@
           "f0_hz": 121.037,
           "sha256": "c4b8bbcead66fbe4180d3440ea18673b05e88ed8c4ba36c46a7fca544d369c4e"
         }
+      ],
+      "style": [
+        0.7479,
+        0.0276,
+        -0.5812,
+        0.6129
+      ],
+      "chorus": [
+        [
+          "open",
+          0.4269
+        ],
+        [
+          "listen",
+          0.3373
+        ],
+        [
+          "rest",
+          0.2358
+        ]
       ]
     },
     {
@@ -1205,6 +1405,26 @@
           "f0_hz": 269.404,
           "sha256": "24c3d94d8a5ece8ed87047117f128dffcef014c781d08e2b53955fdddec8c10b"
         }
+      ],
+      "style": [
+        0.4157,
+        -0.9831,
+        0.3122,
+        -0.3497
+      ],
+      "chorus": [
+        [
+          "move",
+          0.4009
+        ],
+        [
+          "rest",
+          0.4071
+        ],
+        [
+          "break",
+          0.192
+        ]
       ]
     },
     {
@@ -1300,6 +1520,26 @@
           "f0_hz": 246.97,
           "sha256": "211cd3ff61bd74c44369de596a4679f38a695b65772e78a2862abb67ba4b8932"
         }
+      ],
+      "style": [
+        0.4046,
+        -0.2055,
+        0.3427,
+        0.2682
+      ],
+      "chorus": [
+        [
+          "relate",
+          0.4193
+        ],
+        [
+          "move",
+          0.3381
+        ],
+        [
+          "remain",
+          0.2426
+        ]
       ]
     },
     {
@@ -1394,6 +1634,26 @@
           "f0_hz": 170.193,
           "sha256": "898593bc53be6d61f99b77013ef315a7a99e7732421be629dba7fb7596795722"
         }
+      ],
+      "style": [
+        0.4754,
+        0.3567,
+        0.5141,
+        0.4602
+      ],
+      "chorus": [
+        [
+          "relate",
+          0.3946
+        ],
+        [
+          "break",
+          0.3121
+        ],
+        [
+          "make",
+          0.2933
+        ]
       ]
     },
     {
@@ -1471,6 +1731,26 @@
           "f0_hz": null,
           "sha256": "aeb0264f8fe49c9ce8e2c8eaf33a82a0125aba9e405aef52e01fba4340a9604d"
         }
+      ],
+      "style": [
+        -0.782,
+        0.1801,
+        -0.2399,
+        -0.2
+      ],
+      "chorus": [
+        [
+          "pattern",
+          0.3992
+        ],
+        [
+          "body",
+          0.3983
+        ],
+        [
+          "time",
+          0.2026
+        ]
       ]
     },
     {
@@ -1589,6 +1869,26 @@
           "f0_hz": null,
           "sha256": "0dbd8f643b3410fcaf7389a852497a326c88ab1ce3d97c201e4015d4f6a2306e"
         }
+      ],
+      "style": [
+        -0.6783,
+        -0.5182,
+        -0.1591,
+        0.1763
+      ],
+      "chorus": [
+        [
+          "ground",
+          0.4133
+        ],
+        [
+          "time",
+          0.3899
+        ],
+        [
+          "pattern",
+          0.1969
+        ]
       ]
     },
     {
@@ -1665,6 +1965,26 @@
           "f0_hz": null,
           "sha256": "6c99f56d1f175b62f5cc7b5d840e367715cb5e7436e439a4fd71ec32c1ef1f7c"
         }
+      ],
+      "style": [
+        -0.9395,
+        -0.3369,
+        -0.0922,
+        0.332
+      ],
+      "chorus": [
+        [
+          "water",
+          0.4573
+        ],
+        [
+          "body",
+          0.3249
+        ],
+        [
+          "time",
+          0.2178
+        ]
       ]
     },
     {
@@ -1743,6 +2063,26 @@
           "f0_hz": null,
           "sha256": "a97d8b9aac22ef8a3c41663af370f2ecbe177ad8915069a7cd76ea16e90c6a6e"
         }
+      ],
+      "style": [
+        -0.7927,
+        -0.15,
+        -0.4762,
+        -0.3501
+      ],
+      "chorus": [
+        [
+          "light",
+          0.4153
+        ],
+        [
+          "time",
+          0.3658
+        ],
+        [
+          "water",
+          0.2189
+        ]
       ]
     },
     {
@@ -1820,6 +2160,26 @@
           "f0_hz": null,
           "sha256": "866b107e185cb1b79437cb15d4dd22bc21278865b190c7b4c9afd31b69f87229"
         }
+      ],
+      "style": [
+        -1.0,
+        0.1856,
+        -0.0623,
+        0.1421
+      ],
+      "chorus": [
+        [
+          "light",
+          0.4357
+        ],
+        [
+          "ground",
+          0.3432
+        ],
+        [
+          "pattern",
+          0.2211
+        ]
       ]
     },
     {
@@ -1898,6 +2258,26 @@
           "f0_hz": null,
           "sha256": "a66905c98360ac745b08d97d0e3ba75eab83c1bd228bddcecd1744aa8a828dd7"
         }
+      ],
+      "style": [
+        -0.5328,
+        -0.4886,
+        -0.315,
+        -0.1595
+      ],
+      "chorus": [
+        [
+          "water",
+          0.4258
+        ],
+        [
+          "pattern",
+          0.3592
+        ],
+        [
+          "ground",
+          0.215
+        ]
       ]
     },
     {
@@ -1975,6 +2355,26 @@
           "f0_hz": null,
           "sha256": "f167c13b07069811ef4c98add7de060edb421e4b4a3d85c25905c42cfa2fc838"
         }
+      ],
+      "style": [
+        -0.7209,
+        1.0,
+        0.6149,
+        0.2999
+      ],
+      "chorus": [
+        [
+          "make",
+          0.4098
+        ],
+        [
+          "body",
+          0.3715
+        ],
+        [
+          "light",
+          0.2187
+        ]
       ]
     }
   ],
@@ -2033,5 +2433,24 @@
       "reproduce": "cd stable-audio-3 && uv run python <tesh>/tools/generate_bank.py --device mps --steps 8 --candidates 4",
       "note": "Seeds reproduce exactly only with the same model revision, code, torch version and device."
     }
-  ]
+  ],
+  "style_basis": {
+    "encoder": "stabilityai/stable-audio-3-small-sfx t5gemma-b-b-ul2, mean-pooled",
+    "source": "Covers column of skill/SKILL.md",
+    "method": "PCA of centered embeddings; axis scores scaled to max |1|; sign fixed so the first root is positive",
+    "axes": [
+      "brightness",
+      "tremolo",
+      "room",
+      "halo_consonance"
+    ],
+    "explained_variance": [
+      0.2298,
+      0.1009,
+      0.0794,
+      0.071
+    ],
+    "chorus_k": 3,
+    "chorus_mix": 0.4
+  }
 }

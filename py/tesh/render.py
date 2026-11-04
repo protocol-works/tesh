@@ -32,6 +32,88 @@ DRIVE = 1.3
 SPACE_WET = 0.35
 DOPPLER = 0.015
 PRONOUN_CALL = {"mi": (1.5, 5.5, 0.25), "yu": (-1.5, 5.5, 0.25), "they": (0, 8, 0.4)}
+HALO_GAIN = 0.25
+TONIC_HZ = 220
+
+
+def apply_style(x: np.ndarray, style) -> np.ndarray:
+    """Meaning style: a1 brightness, a2 tremolo, a3 room, (a4 halo detune)."""
+    if not style:
+        return x
+    a1, a2, a3 = style[0], style[1], style[2]
+    n = len(x)
+    lo = one_pole(x, fixed(1200))
+    rate = 2 + 2 * (a2 + 1)
+    depth = 0.15 * (a2 + 1)
+    i = idx(n)
+    tilt = lo * (1 - 0.4 * a1) + (x - lo) * (1 + 0.8 * a1)
+    trem = 1 - depth * (0.5 - 0.5 * np.cos((2 * math.pi * rate * i) / SR))
+    y = tilt * trem
+    send = 0.225 * (a3 + 1)
+    if send > 0:
+        wet = reverb(y, 0, 0)
+        f = min(ms(30), n)
+        g = np.ones(n)
+        if f:
+            g[n - f:] = (n - 1 - i[n - f:]) / f
+        y = y + send * wet[:n] * g
+    return y
+
+
+def halo(cur: str, base: float, length: int, detune_cents: float) -> np.ndarray:
+    det = math.pow(2, detune_cents / 1200)
+
+    def hz(st):
+        return base * math.pow(2, st / 12) * (1 if st == 0 else det)
+
+    out = zeros(length + ms(360))
+
+    def tone(st, at, ln, glide, g, vhz=4.5, vst=0.12):
+        if ln > 0:
+            mix_into(out, call(hz(st), ln, glide, vhz, vst, g), at)
+
+    if cur == "go":
+        tone(0, 0, length, 0, 0.5)
+        if detune_cents > 0:
+            mix_into(out, call(base * det, length, 0, 4.5, 0.12, 0.3), 0)
+    elif cur == "bud":
+        for k, st in enumerate((0, 7, 12)):
+            at = (k * length) // 3
+            tone(st, at, length - at, 0.5, 0.6)
+    elif cur == "hold":
+        tone(0, 0, length, 0, 0.6, 3, 0.08)
+        tone(7, 0, length, 0, 0.5, 3, 0.08)
+        tone(-12, 0, length, 0, 0.35, 3, 0.08)
+    elif cur == "settle":
+        h = length // 2
+        tone(7, 0, h, 0, 0.6)
+        tone(0, h, length - h, 0, 0.7)
+    elif cur == "echo":
+        ln = int(math.floor(length * 0.5))
+        tone(0, 0, ln, 0, 0.6)
+        tone(5, ms(180), ln, 0, 0.45)
+        tone(12, ms(360), ln, 0, 0.3)
+    elif cur == "fade":
+        a = call(base * math.pow(2, 0.05 / 12) * det, length, 0.35, 4.5, 0.05, 0.6)
+        b = call(base * math.pow(2, -0.05 / 12), length, -0.35, 4.5, 0.05, 0.6)
+        e = np.exp((-4 * idx(length)) / length)
+        mix_into(out, a * e, 0)
+        mix_into(out, b * e, 0)
+    elif cur == "lean":
+        tone(0, 0, length, 0, 0.5)
+        tone(5, 0, length, 0, 0.45)
+        tone(7, 0, length, 0, 0.4)
+    return gain(out, HALO_GAIN)
+
+
+def to_tonic(hz: float) -> float:
+    st = 12 * math.log2(TONIC_HZ / hz)
+    st -= 12 * _js_round(st / 12)
+    return -2 if abs(st) < 0.5 else st
+
+
+def _js_round(v: float) -> float:
+    return math.floor(v + 0.5)
 
 _NOTE_SEMIS = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
 
@@ -112,6 +194,7 @@ class _Renderer:
     def __init__(self, bank: Bank, lex):
         self.bank = bank
         self.by_id = {r["id"]: r for r in lex["roots"]}
+        self.chorus_mix = (lex.get("style_basis") or {}).get("chorus_mix", 0)
         self.sym_of = {r["id"]: r["sym"] for r in lex["roots"]}
         self.sym_of.update(pronouns.by_id)
         self.sym_of.update(quantifiers.by_id)
@@ -122,6 +205,20 @@ class _Renderer:
         return [self.sym_of.get(i, "") for i in p["ref"]] + [roles.by_id.get(p["role"], "")]
 
     def element(self, rid: str) -> np.ndarray:
+        """A root blended with its meaning chorus (lexicon `chorus`)."""
+        entry = self.by_id.get(rid) or {}
+        own = self.own_element(rid)
+        chorus = entry.get("chorus")
+        if not chorus or not self.chorus_mix:
+            return own
+        parts = [(self.own_element(j), w) for j, w in chorus]
+        y = zeros(max([len(own)] + [len(p) for p, _ in parts]))
+        mix_into(y, own, 0, 1 - self.chorus_mix)
+        for p, w in parts:
+            mix_into(y, p, 0, self.chorus_mix * w)
+        return y
+
+    def own_element(self, rid: str) -> np.ndarray:
         if rid in pronoun_hz:
             glide, vhz, vst = PRONOUN_CALL[rid]
             return call(pronoun_hz[rid], ms(260), glide, vhz, vst, 0.45)
@@ -132,8 +229,8 @@ class _Renderer:
         if entry["class"] == "process" and entry.get("note") and entry.get("f0_hz"):
             ratio = note_hz(entry["note"]) / entry["f0_hz"]
             if abs(ratio - 1) > 1e-9:
-                return varispeed(x, lambda p, n: ratio)
-        return x
+                return apply_style(varispeed(x, lambda p, n: ratio), entry.get("style"))
+        return apply_style(x, entry.get("style"))
 
     def compound(self, ids: List[str]) -> np.ndarray:
         parts = [self.element(i) for i in ids]
@@ -166,7 +263,7 @@ class _Renderer:
         e = self.by_id.get(ids[-1])
         return bool(e and e["class"] == "process")
 
-    def apply_current(self, x: np.ndarray, cur: str, pitched: bool) -> np.ndarray:
+    def apply_current(self, x: np.ndarray, cur: str, pitched: bool, tonic: float = -3) -> np.ndarray:
         n0 = len(x)
         if cur == "go":
             return x
@@ -178,7 +275,7 @@ class _Renderer:
             a, b = int(math.floor(0.25 * n0)), int(math.floor(0.75 * n0))
             return crossfade(crossfade(x[:b], x[a:b], ms(10)), x[b:], ms(10))
         if cur == "settle":
-            y = varispeed(x, lambda p, n: semitones(-3 * (p / n))) if pitched else x
+            y = varispeed(x, lambda p, n: semitones(tonic * (p / n))) if pitched else x
             n = len(y)
             i = idx(n)
             return y * np.where(i < n / 2, 1.0, (2 * (n - i)) / n)
@@ -244,6 +341,9 @@ class _Renderer:
     def clause(self, cl) -> Track:
         t = Track()
         pitched = self.pitched(cl["root"])
+        head = self.by_id.get(cl["root"][-1])
+        head_hz = note_hz(head["note"]) if pitched and head and head.get("note") else TONIC_HZ
+        head_style = (head or {}).get("style")
 
         def shape(x):
             for op in cl["ops"]:
@@ -251,7 +351,7 @@ class _Renderer:
                     x = reverse(x)
                 else:
                     x = concat(x, fades(reverse(x[max(0, len(x) - ms(80)):]), ms(5)))
-            return self.apply_current(x, cl["current"], pitched)
+            return self.apply_current(x, cl["current"], pitched, to_tonic(head_hz))
 
         sl, sr = self.process_root(cl["root"])
         r = even((shape(sl), shape(sr)))
@@ -266,6 +366,8 @@ class _Renderer:
             at += len(x) + GAP_PARTICIPANT
         root_at = at
         t.add(r, root_at)
+        a4 = head_style[3] if head_style else -1
+        t.add(pan(halo(cl["current"], head_hz, r_len, 35 * (a4 + 1) / 2), 0), root_at)
         withs = [p for p in parts if p["role"] == "with"]
         for p in withs:
             t.add(self.role(self.participant_signal(p), "with"), root_at)

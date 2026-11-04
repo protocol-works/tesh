@@ -2,9 +2,10 @@ import grammarJson from "../../spec/grammar.json" with { type: "json" };
 import lexiconJson from "../../lexicon/lexicon.json" with { type: "json" };
 
 export type Current = "bud" | "go" | "hold" | "settle" | "echo" | "fade" | "lean";
-export type Role = "lead" | "with" | "through" | "toward" | "from" | "between" | "as" | "witness";
-export type Op = "not" | "return";
-export type Link = "seq" | "cond" | "cause" | "so" | "but";
+export type Role =
+  | "lead" | "with" | "through" | "toward" | "from" | "between" | "about" | "as" | "like" | "witness";
+export type Op = "not" | "return" | "very" | "more" | "can" | "maybe";
+export type Link = "seq" | "cond" | "cause" | "so" | "but" | "before" | "after";
 export type Mood = "state" | "ask" | "urge";
 
 export type Participant = { ref: string[]; role: Role };
@@ -52,6 +53,12 @@ export const roles = bimap(grammar.roles);
 export const ops = bimap(grammar.ops);
 export const pronouns = bimap(grammar.pronouns);
 export const quantifiers = bimap(grammar.quantifiers);
+export const determiners = bimap(grammar.determiners);
+// degree prefixes: the operators very and more, used inside a participant
+export const DEGREES = new Set<string>(grammar.degrees);
+export const determinerHz = new Map(
+  grammar.determiners.filter((d) => "hz" in d).map((d) => [d.id, (d as { hz: number }).hz]),
+);
 export const links = bimap(grammar.links);
 export const linkWords = new Map(grammar.links.map((l) => [l.word, l.id]));
 export const linkWordById = new Map(grammar.links.map((l) => [l.id, l.word]));

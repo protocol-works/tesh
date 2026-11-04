@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from .grammar import (
-    CONTENT, currents, default_lexicon, link_word_by_id, links, mood_mark, ops,
-    pronouns, quantifiers, roles,
+    CONTENT, DEGREES, currents, default_lexicon, determiners, link_word_by_id, links, mood_mark,
+    ops, pronouns, quantifiers, roles,
 )
 
 
@@ -14,7 +14,9 @@ def format(ir: dict, form: str = "sym", lex=None) -> str:  # noqa: A001
     def sym(i: str) -> str:
         if i == CONTENT["id"]:
             return CONTENT["sym"]
-        return quantifiers.by_id.get(i) or pronouns.by_id.get(i) or root_sym.get(i) or "?"
+        return (quantifiers.by_id.get(i) or determiners.by_id.get(i)
+                or (ops.by_id.get(i) if i in DEGREES else None)
+                or pronouns.by_id.get(i) or root_sym.get(i) or "?")
 
     def participant(p) -> str:
         if form == "sym":

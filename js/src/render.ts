@@ -1,9 +1,10 @@
 import {
   type Clause, type Current, type Ir, type Lexicon, type Participant, type Role,
-  CONTENT, defaultLexicon, pronounHz, quantifiers, currents, roles, ops, pronouns, links,
+  CONTENT, DEGREES, defaultLexicon, determinerHz, determiners, pronounHz, quantifiers, currents,
+  roles, ops, pronouns, links,
 } from "./grammar";
 import { type Span, carve, writeScript } from "./script";
-import { parse, contentRoles } from "./parse";
+import { parse, contentRoles, refStructure } from "./parse";
 import {
   type Signal, SR, ms, zeros, gain, envelope, fades, reverse, concat, mixInto,
   crossfade, varispeed, semitones, biquad, onePole, sweep, fixed, reverb,
@@ -246,6 +247,90 @@ class Track {
   }
 }
 
+// ---- grammar 0.5: degree, quantity, determiners (spec section 2) ----
+
+const db = (d: number) => Math.pow(10, d / 20);
+
+// very: louder and thickened; more: a level ramp from -6 to +3 dB
+function degree(x: Signal, d: string): Signal {
+  if (d === "very") {
+    const y = zeros(x.length + ms(30));
+    mixInto(y, x, 0, db(4));
+    mixInto(y, x, ms(30), db(4) * db(-6));
+    return y;
+  }
+  return envelope(x, (i, n) => db(-6 + (9 * i) / n));
+}
+
+// can: the act's first 120 ms heard once before it, at -12 dB
+function foreshadow(x: Signal): Signal {
+  return concat(gain(fades(x.slice(0, ms(120)), ms(5)), db(-12)), x);
+}
+
+// maybe: 4 Hz tremolo, depth 0.5
+function tremolo(x: Signal): Signal {
+  return envelope(x, (i) => 1 - 0.5 * (0.5 - 0.5 * Math.cos((2 * Math.PI * 4 * i) / SR)));
+}
+
+// a short bandpassed noise burst, seeded by its name
+function burst(name: string, f: number, len: number): Signal {
+  const rnd = prng(hash32(name));
+  let x = zeros(len);
+  for (let i = 0; i < len; i++) x[i] = rnd() * 2 - 1;
+  x = envelope(x, (i, n) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1)));
+  return gain(biquad(x, "bandpass", fixed(f), 4), 0.5);
+}
+
+function quantify(x: Signal, q: string): Signal {
+  switch (q) {
+    case "all": {
+      const y = zeros(x.length + ms(50));
+      for (let k = 0; k < 3; k++) mixInto(y, x, k * ms(25), 0.6);
+      return y;
+    }
+    case "none":
+      return fades(x.slice(0, ms(40)), ms(5));
+    case "one": {
+      const y = x.slice();
+      mixInto(y, burst("one", 3000, ms(10)), 0);
+      return y;
+    }
+    case "two": {
+      const y = zeros(x.length + ms(120));
+      mixInto(y, x, 0, 0.7);
+      mixInto(y, x, ms(120), 0.7);
+      return y;
+    }
+    case "some": {
+      const y = zeros(x.length + ms(25));
+      mixInto(y, x, 0, 0.7);
+      mixInto(y, x, ms(25), 0.7 * db(-9));
+      return y;
+    }
+    case "many": {
+      const y = zeros(x.length + ms(80));
+      for (let k = 0; k < 5; k++) mixInto(y, x, k * ms(20), 0.5 * db(-2 * k));
+      return y;
+    }
+    case "few":
+      return concat(fades(x.slice(0, ms(80)), ms(5)), zeros(ms(60)), fades(x.slice(ms(80), ms(140)), ms(5)));
+  }
+  return x;
+}
+
+function determine(x: Signal, d: string): Signal {
+  if (d === "this") {
+    const y = zeros(Math.max(x.length, ms(60)));
+    mixInto(y, x, 0);
+    mixInto(y, call(determinerHz.get("this") as number, ms(60), 0, 0, 0, 0.3), 0);
+    return y;
+  }
+  if (d === "same") return concat(x, fades(x.slice(0, ms(60)), ms(5)));
+  // else: the second half a semitone up
+  const h = Math.floor(x.length / 2);
+  return crossfade(x.slice(0, h), varispeed(x.slice(h), () => semitones(1)), ms(5));
+}
+
 // ---- synthesis ----
 
 class Renderer {
@@ -259,7 +344,8 @@ class Renderer {
     this.chorusMix = (lex as { style_basis?: { chorus_mix?: number } }).style_basis?.chorus_mix ?? 0;
     this.symOf = new Map<string, string>([
       ...lex.roots.map((r) => [r.id, r.sym] as [string, string]),
-      ...[pronouns, quantifiers].flatMap((m) => [...m.byId]),
+      ...[pronouns, quantifiers, determiners].flatMap((m) => [...m.byId]),
+      ...[...DEGREES].map((d) => [d, ops.byId.get(d) ?? ""] as [string, string]),
     ]);
   }
 
@@ -386,18 +472,15 @@ class Renderer {
     }
   }
 
+  // the head, then its degree, determiner, quantifier and the quantifier's degree
   private participantSignal(pt: Participant): Signal {
-    let ref = pt.ref;
-    const q = quantifiers.byId.has(ref[0]) ? ref[0] : undefined;
-    if (q) ref = ref.slice(1);
-    let x = this.compound(ref);
-    if (q === "all") {
-      const y = zeros(x.length + ms(50));
-      for (let k = 0; k < 3; k++) mixInto(y, x, k * ms(25), 0.6);
-      x = y;
-    } else if (q === "none") {
-      x = fades(x.slice(0, ms(40)), ms(5));
-    }
+    const s = refStructure(pt.ref);
+    if (!s) throw new Error(`invalid participant ${pt.ref.join("+")}`);
+    let x = this.compound(s.head);
+    if (s.headDeg) x = degree(x, s.headDeg);
+    if (s.det) x = determine(x, s.det);
+    if (s.quant) x = quantify(x, s.quant);
+    if (s.quantDeg) x = degree(x, s.quantDeg);
     return x;
   }
 
@@ -423,6 +506,14 @@ class Renderer {
         return { L: concat(x, zeros(ms(12))), R: delay(x, ms(12)) };
       case "as":
         return pan(envelope(x, (i) => Math.min(1, i / AS_OVERLAP)), 0);
+      case "about":
+        return pan(concat(zeros(ms(30)), gain(x, db(-3))), 0);
+      case "like": {
+        const y = zeros(x.length + ms(8));
+        mixInto(y, x, 0);
+        mixInto(y, x, ms(8), 0.5);
+        return pan(y, 0);
+      }
       case "witness": {
         const dry = onePole(gain(x, 0.25), fixed(3000));
         const c = pan(dry, 0);
@@ -445,7 +536,10 @@ class Renderer {
     const shape = (x: Signal) => {
       for (const op of cl.ops) {
         if (op === "not") x = reverse(x);
-        else x = concat(x, fades(reverse(x.slice(Math.max(0, x.length - ms(80)))), ms(5)));
+        else if (op === "return") x = concat(x, fades(reverse(x.slice(Math.max(0, x.length - ms(80)))), ms(5)));
+        else if (op === "very" || op === "more") x = degree(x, op);
+        else if (op === "can") x = foreshadow(x);
+        else if (op === "maybe") x = tremolo(x);
       }
       return this.applyCurrent(x, cl.current, pitched, toTonic(headHz));
     };
@@ -496,19 +590,16 @@ class Renderer {
 
   click(link: string): Signal {
     if (link === "seq") return zeros(0);
-    const f = { cond: 2000, cause: 500, so: 1000, but: 1000 }[link] ?? 1000;
-    const rnd = prng(hash32(link));
     const len = ms(20);
-    let x = zeros(len);
-    for (let i = 0; i < len; i++) x[i] = rnd() * 2 - 1;
-    x = envelope(x, (i, n) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1)));
-    x = gain(biquad(x, "bandpass", fixed(f), 4), 0.5);
-    if (link === "but") {
+    const pair = { but: [1000, 1000], before: [2000, 1000], after: [1000, 2000] }[link];
+    if (pair) {
       const y = zeros(len + ms(40));
-      mixInto(y, x, 0); mixInto(y, x, ms(40));
+      mixInto(y, burst(link, pair[0], len), 0);
+      mixInto(y, burst(link, pair[1], len), ms(40));
       return y;
     }
-    return x;
+    const f = { cond: 2000, cause: 500, so: 1000 }[link] ?? 1000;
+    return burst(link, f, len);
   }
 
   mood(m: string): Signal {

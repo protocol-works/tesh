@@ -31,6 +31,10 @@ roles = BiMap(grammar["roles"])
 ops = BiMap(grammar["ops"])
 pronouns = BiMap(grammar["pronouns"])
 quantifiers = BiMap(grammar["quantifiers"])
+determiners = BiMap(grammar["determiners"])
+# degree prefixes: the operators very and more, used inside a participant
+DEGREES = set(grammar["degrees"])
+determiner_hz: Dict[str, float] = {d["id"]: d["hz"] for d in grammar["determiners"] if "hz" in d}
 links = BiMap(grammar["links"])
 link_words: Dict[str, str] = {l["word"]: l["id"] for l in grammar["links"]}
 link_word_by_id: Dict[str, str] = {l["id"]: l["word"] for l in grammar["links"]}

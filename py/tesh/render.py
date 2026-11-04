@@ -11,11 +11,94 @@ from .dsp import (
     ms, one_pole, peak, prng, reverb, reverse, ringmod, saturate, semitones,
     space_reverb, sweep, varispeed, zeros,
 )
-from .grammar import CONTENT, currents, default_lexicon, links, ops, pronoun_hz, pronouns, quantifiers, roles
+from .grammar import (
+    CONTENT, DEGREES, currents, default_lexicon, determiner_hz, determiners, links, ops, pronoun_hz,
+    pronouns, quantifiers, roles,
+)
 from .script import carve, write_script
-from .parse import content_roles, parse
+from .parse import content_roles, parse, ref_structure
 
 Bank = Dict[str, np.ndarray]
+
+
+# ---- grammar 0.5: degree, quantity, determiners (mirrors js/src/render.ts) ----
+
+def _db(d: float) -> float:
+    return math.pow(10, d / 20)
+
+
+def degree(x: np.ndarray, d: str) -> np.ndarray:
+    """very: louder and thickened; more: a level ramp from -6 to +3 dB."""
+    if d == "very":
+        y = zeros(len(x) + ms(30))
+        mix_into(y, x, 0, _db(4))
+        mix_into(y, x, ms(30), _db(4) * _db(-6))
+        return y
+    n = len(x)
+    return x * np.power(10, (-6 + (9 * idx(n)) / n) / 20) if n else x
+
+
+def foreshadow(x: np.ndarray) -> np.ndarray:
+    """can: the act's first 120 ms heard once before it, at -12 dB."""
+    return concat(gain(fades(x[: ms(120)], ms(5)), _db(-12)), x)
+
+
+def tremolo(x: np.ndarray) -> np.ndarray:
+    """maybe: 4 Hz tremolo, depth 0.5."""
+    return x * (1 - 0.5 * (0.5 - 0.5 * np.cos((2 * math.pi * 4 * idx(len(x))) / SR)))
+
+
+def burst(name: str, f: float, n: int) -> np.ndarray:
+    """A short bandpassed noise burst, seeded by its name."""
+    rnd = prng(hash32(name))
+    x = np.array([rnd() * 2 - 1 for _ in range(n)], dtype=np.float64)
+    x = x * (0.5 - 0.5 * np.cos((2 * math.pi * idx(n)) / (n - 1)))
+    return gain(biquad(x, "bandpass", fixed(f), 4), 0.5)
+
+
+def quantify(x: np.ndarray, q: str) -> np.ndarray:
+    if q == "all":
+        y = zeros(len(x) + ms(50))
+        for k in range(3):
+            mix_into(y, x, k * ms(25), 0.6)
+        return y
+    if q == "none":
+        return fades(x[: ms(40)], ms(5))
+    if q == "one":
+        y = x.copy()
+        mix_into(y, burst("one", 3000, ms(10)), 0)
+        return y
+    if q == "two":
+        y = zeros(len(x) + ms(120))
+        mix_into(y, x, 0, 0.7)
+        mix_into(y, x, ms(120), 0.7)
+        return y
+    if q == "some":
+        y = zeros(len(x) + ms(25))
+        mix_into(y, x, 0, 0.7)
+        mix_into(y, x, ms(25), 0.7 * _db(-9))
+        return y
+    if q == "many":
+        y = zeros(len(x) + ms(80))
+        for k in range(5):
+            mix_into(y, x, k * ms(20), 0.5 * _db(-2 * k))
+        return y
+    if q == "few":
+        return concat(fades(x[: ms(80)], ms(5)), zeros(ms(60)), fades(x[ms(80): ms(140)], ms(5)))
+    return x
+
+
+def determine(x: np.ndarray, d: str) -> np.ndarray:
+    if d == "this":
+        y = zeros(max(len(x), ms(60)))
+        mix_into(y, x, 0)
+        mix_into(y, call(determiner_hz["this"], ms(60), 0, 0, 0, 0.3), 0)
+        return y
+    if d == "same":
+        return concat(x, fades(x[: ms(60)], ms(5)))
+    h = len(x) // 2
+    return crossfade(x[:h], varispeed(x[h:], lambda p, n: semitones(1)), ms(5))
+
 Stereo = Tuple[np.ndarray, np.ndarray]
 
 GAP_PARTICIPANT = ms(30)
@@ -203,6 +286,8 @@ class _Renderer:
         self.sym_of = {r["id"]: r["sym"] for r in lex["roots"]}
         self.sym_of.update(pronouns.by_id)
         self.sym_of.update(quantifiers.by_id)
+        self.sym_of.update(determiners.by_id)
+        self.sym_of.update({d: ops.by_id[d] for d in DEGREES})
         self.spans = []
         self.clause_spans = []
 
@@ -309,18 +394,19 @@ class _Renderer:
         raise ValueError(cur)
 
     def participant_signal(self, pt) -> np.ndarray:
-        ref = pt["ref"]
-        q = ref[0] if ref[0] in quantifiers.by_id else None
-        if q:
-            ref = ref[1:]
-        x = self.compound(ref)
-        if q == "all":
-            y = zeros(len(x) + ms(50))
-            for k in range(3):
-                mix_into(y, x, k * ms(25), 0.6)
-            x = y
-        elif q == "none":
-            x = fades(x[: ms(40)], ms(5))
+        """The head, then its degree, determiner, quantifier and the quantifier's degree."""
+        s = ref_structure(pt["ref"])
+        if s is None:
+            raise ValueError("invalid participant " + "+".join(pt["ref"]))
+        x = self.compound(s["head"])
+        if s["head_deg"]:
+            x = degree(x, s["head_deg"])
+        if s["det"]:
+            x = determine(x, s["det"])
+        if s["quant"]:
+            x = quantify(x, s["quant"])
+        if s["quant_deg"]:
+            x = degree(x, s["quant_deg"])
         return x
 
     def role(self, x: np.ndarray, role: str) -> Stereo:
@@ -340,6 +426,13 @@ class _Renderer:
             return concat(x, zeros(ms(12))), concat(zeros(ms(12)), x)
         if role == "as":
             return pan(x * np.minimum(1, idx(len(x)) / AS_OVERLAP), 0)
+        if role == "about":
+            return pan(concat(zeros(ms(30)), gain(x, _db(-3))), 0)
+        if role == "like":
+            y = zeros(len(x) + ms(8))
+            mix_into(y, x, 0)
+            mix_into(y, x, ms(8), 0.5)
+            return pan(y, 0)
         if role == "witness":
             dry = one_pole(gain(x, 0.25), fixed(3000))
             cl, cr = pan(dry, 0)
@@ -363,8 +456,14 @@ class _Renderer:
             for op in cl["ops"]:
                 if op == "not":
                     x = reverse(x)
-                else:
+                elif op == "return":
                     x = concat(x, fades(reverse(x[max(0, len(x) - ms(80)):]), ms(5)))
+                elif op in ("very", "more"):
+                    x = degree(x, op)
+                elif op == "can":
+                    x = foreshadow(x)
+                elif op == "maybe":
+                    x = tremolo(x)
             return self.apply_current(x, cl["current"], pitched, to_tonic(head_hz))
 
         sl, sr = self.process_root(cl["root"])
@@ -402,18 +501,15 @@ class _Renderer:
     def click(self, link: str) -> np.ndarray:
         if link == "seq":
             return zeros(0)
-        f = {"cond": 2000, "cause": 500, "so": 1000, "but": 1000}.get(link, 1000)
-        rnd = prng(hash32(link))
         n = ms(20)
-        x = np.array([rnd() * 2 - 1 for _ in range(n)], dtype=np.float64)
-        x = x * (0.5 - 0.5 * np.cos((2 * math.pi * idx(n)) / (n - 1)))
-        x = gain(biquad(x, "bandpass", fixed(f), 4), 0.5)
-        if link == "but":
+        pair = {"but": (1000, 1000), "before": (2000, 1000), "after": (1000, 2000)}.get(link)
+        if pair:
             y = zeros(n + ms(40))
-            mix_into(y, x, 0)
-            mix_into(y, x, ms(40))
+            mix_into(y, burst(link, pair[0], n), 0)
+            mix_into(y, burst(link, pair[1], n), ms(40))
             return y
-        return x
+        f = {"cond": 2000, "cause": 500, "so": 1000}.get(link, 1000)
+        return burst(link, f, n)
 
     def mood(self, m: str) -> np.ndarray:
         if m == "ask":

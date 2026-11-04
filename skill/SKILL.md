@@ -1,8 +1,8 @@
 ---
 name: tesh
 description: Translate any sentence, in any human language, into Tesh, the ABSRD spoken register for relational grammar. Outputs Tesh text in symbol form and word form, ready for the Tesh synthesizer. Use when asked to translate into Tesh, or to speak or write in Tesh.
-version: 0.7.0
-lexicon: pilot-0.2
+version: 0.8.0
+lexicon: pilot-0.3
 ---
 
 # Tesh
@@ -39,20 +39,21 @@ UTTERANCE   := SENTENCE (" . " SENTENCE)*
 SENTENCE    := CLAUSE (LINK CLAUSE)* [" ?" | " !"]
 
 # word form
-LINK        := " ; " | " cond " | " cause " | " so " | " but "
+LINK        := " ; " | " cond " | " cause " | " so " | " but " | " before " | " after "
 CLAUSE      := (OP " ")* ROOT "-" CURRENT [": " PARTICIPANT (", " PARTICIPANT)*]
 ROOT        := WORD ("+" WORD)*
 PARTICIPANT := REF "-" ROLE
-REF         := "that" | [QUANT "+"] (PRONOUN | WORD) ("+" (PRONOUN | WORD))*
+REF         := "that" | [[DEG "+"] QUANT "+"] [DET "+"] [DEG "+"] (PRONOUN | WORD) ("+" (PRONOUN | WORD))*
+DEG         := "very" | "more"
 
 # symbol form
-LINK        := " ; " | " ⇒ " | " ∵ " | " ∴ " | " ⊥ "
+LINK        := " ; " | " ⇒ " | " ∵ " | " ∴ " | " ⊥ " | " ≺ " | " ≻ "
 CLAUSE      := OP* ROOTSYM+ CURRSYM [" : " PARTICIPANT (" " PARTICIPANT)*]
-PARTICIPANT := ("⋯" | [QUANTSYM] (PRONSYM | ROOTSYM)+) ROLESYM
+PARTICIPANT := ("⋯" | [[DEGSYM] QUANTSYM] [DETSYM] [DEGSYM] (PRONSYM | ROOTSYM)+) ROLESYM
 ```
 
 - A clause with no participants is valid: `light-fade` / `✶↓`.
-- Write participants in role order: lead, with, through, toward, from, between, as, witness. Two participants with the same role keep source order.
+- Write participants in role order: lead, with, through, toward, from, between, about, as, like, witness. Two participants with the same role keep source order.
 - In symbol form there are no hyphens or commas. Root symbols run together until the current symbol; a participant's symbols run together until its role symbol.
 - `?` and `!` mark the whole sentence and come once, after its last clause: `◎→ : ○▸ ◇⇀ ?`, `✶↓ ?`.
 
@@ -71,7 +72,7 @@ A current describes the **shape** of a process in time, not when it happens. Pas
 | ↝ | lean | intended, expected, about to, wishes, plans, obligation ("must", "should"), most future |
 
 - A completed act whose result is the point ("we have built it, and it stands") is `hold`; a completed event is `settle`.
-- Ability and permission ("can", "may") have no current. Use the current of the process itself and note the loss.
+- Ability and possibility ("can") are the operator `can`; uncertainty ("maybe", "perhaps") is `maybe`. Permission ("may") is a speech act: "you may go" → `speak-go: mi-lead, yu-toward, that-toward ; can move-go: yu-lead`.
 - In imperatives, choose the current by the shape of the requested process: "remember me" asks for recurring thought, `echo`; "come here" asks for a single motion, `settle` or `go`.
 
 ## Roles
@@ -84,10 +85,16 @@ A current describes the **shape** of a process in time, not when it happens. Pas
 | ⇀ | toward | is reached, affected, made or addressed | object, patient, recipient, goal, "to" |
 | ↼ | from | is left, or is the origin or cause | source, cause, "from", "because of" |
 | ⋈ | between | is one side of a mutual relation, shared equally | reciprocal, "each other", "between" |
-| ⧉ | as | is the form or identity the process takes | predicate nominal, "as a", "becomes a", "is a" |
+| ⊸ | about | is what the speaking, thinking, knowing, feeling or hearing is about | topic, "about", "of", "concerning" |
+| ⧉ | as | is the form or identity the process takes | predicate nominal, "as a", "becomes a", "is a"; the thing done (see Frames) |
+| ∝ | like | is what the process or a participant resembles; the way it is done | "like", "as if", "in this way", manner adverbs |
 | ◌ | witness | undergoes the process without being its source | experiencer of forgetting, pain, tiredness, death; bystander |
 
 **Lead or witness.** Ask: does the process come *from* this participant, or happen *to* it? Remembering comes from the one who remembers: `lead`. Thinking, believing and knowing come from the thinker: `lead`. Forgetting happens to the one who forgets: `witness`. Pain happens to the body: `witness`.
+
+**States.** The bearer of a state is `lead`: "the house is big" → `big-hold: place-lead`; "the bird is above the tree" → `above-hold: air+animal-lead, plant-toward` (a second participant of a relational state is `toward`). `witness` stays for what befalls someone (pain, tiredness, forgetting, dying, being happened to). A state of a whole scene with no bearer keeps a `through` site ("the sky is bright" → `light-hold: air-through`). In state clauses a possessor attaches by compound: "my house is big" → `big-hold: mi+place-lead`.
+
+**`as` and `like`.** `as` is identity or form ("as a teacher"); `like` is resemblance and manner ("sings like a bird" → `speak-go: they-lead, air+animal-like`; "speaks well" → `speak-go: they-lead, good+other-like`).
 
 **Reflexives.** When a lead acts on itself ("we change ourselves"), repeat its ref as `toward`: `move-go: mi+yu-lead, mi+yu-toward`. When nothing acts ("the light goes out", Spanish "se apaga"), drop the reflexive.
 
@@ -101,8 +108,17 @@ A current describes the **shape** of a process in time, not when it happens. Pas
 |---|---|---|
 | ¬ | not | negation of the clause |
 | ↩ | return | going back to a prior state: "again" after an ending or interruption, "back", "re-" |
+| ⇈ | very | to a high degree |
+| ⇡ | more | to a greater degree; with a `from` participant, comparative ("bigger than"); with `not`, "anymore" |
+| ⟠ | can | someone can do something; something can happen |
+| ≀ | maybe | maybe, perhaps: the speaker is not sure |
 
 Operators precede the root: `not observe-settle` / `¬◎↘`. Negation applies to the whole clause; contrastive or idiomatic force is noted as lost.
+
+- **Scope decides order.** The leftmost operator has the widest scope: `not can speak-go` "cannot speak"; `can not speak-go` "is able not to speak"; `maybe not true-hold` "maybe it is not true".
+- **Comparison.** Under `more` the standard is a `from` participant: "you are bigger than me" → `more big-hold: yu-lead, mi-from`. A cause is then a `cause` link, never `from`.
+- **Anymore.** `not more X` with no `from`: "they are not alive anymore" → `not more live-go: they-lead`. A process that is ending keeps `fade`.
+- `lean` keeps intention, wishes and expectation; uncertainty is `maybe`.
 
 ## Pronouns
 
@@ -127,15 +143,18 @@ Clauses in a sentence are joined by a link. The link states how the second claus
 | ∵ | cause | A, because B | "because", "since", "as" |
 | ∴ | so | A, therefore B | "so", "therefore", "and so" |
 | ⊥ | but | A, but B | "but", "although", "yet", "however" |
+| ≺ | before | A, before B | "before", "until" |
+| ≻ | after | A, after B | "after", "since" (of time), "once" (of time) |
 
 - "When" and "if" are one link. Tesh has no tense, so a condition and a moment are the same relation.
 - Reorder clauses so the link reads correctly: "B because A" becomes `B ∵ A`; "Because A, B" also becomes `B ∵ A`, or `A ∴ B`. Keep the order of the source when either works.
 - Links always join **adjacent** clauses. A content clause sits between its main clause and the next link, so in `A ; content but B` the `but` joins the content to B. If the contrast belongs to the main clause, put the main clause last or split into two sentences with ` . `.
+- `before` and `after` order clauses; they do not place them relative to now, so Tesh stays without tense. "Before this happened, ..." → `... before happen-settle: this+other-lead`.
 - A content clause (below) always follows its main clause with ` ; `.
 
 ## Content
 
-The participant `that` / `⋯` stands for the content of a thought, a statement or a perception: what is said, thought, seen or asked. Its clause follows directly, joined with ` ; `.
+The participant `that` / `⋯` stands for the content of a thought, a statement or a perception: what is said, thought, seen or asked; or for a state of affairs that is evaluated or asserted ("it is good that you came" → `good-hold: that-lead ; move-settle: yu-lead`; "maybe it is true" → `maybe true-hold: that-lead ; ...`). Its clause follows directly, joined with ` ; `.
 
 - "She told me that the river remembers everything" → `speak-settle: they-lead, mi-toward, that-toward ; think-echo: water-lead, all+other-toward`.
 - `that` takes no quantifier and no compound. If a clause has two `that` participants, their content clauses follow in the same order.
@@ -143,17 +162,61 @@ The participant `that` / `⋯` stands for the content of a thought, a statement 
 
 ## Quantifiers
 
-Two quantifiers can begin a participant ref. They do not count toward the three-element compound limit.
+A quantifier can begin a participant ref. It does not count toward the three-element compound limit, and it scopes over the whole ref that follows (`many+animal+kind` many kinds of animal).
 
 | Sym | Word | Meaning | Example |
 |---|---|---|---|
 | ∀ | all | all, every, each, everything | `all+other` / `∀◇` everything; `all+person` / `∀⬠` everyone |
 | ∅ | none | no, none, nothing, nobody | `none+other` / `∅◇` nothing; `none+person` / `∅⬠` nobody |
+| ⦶ | one | exactly one | `one+person` / `⦶⬠` one person, someone (singular) |
+| ⦷ | two | exactly two | `two+side` / `⦷◧` two sides |
+| ∃ | some | some, part of a set or an amount | `some+food` / `∃⊜` some food |
+| ⧻ | many | many, much, a lot | `many+person` / `⧻⬠` many people |
+| ⨼ | few | few, little, not much | `few+other` / `⨼◇` few things |
 
 - "Nobody saw it" → `observe-settle: none+person-lead, other-toward`. Prefer `none` over `not` when the source negates a participant rather than the process.
-- Other quantities (numbers, "some", "many", "few") are not expressed; note the loss.
+- Mass and count are not distinguished. Numbers above two are not expressed; note the loss.
+- People in general ("people say") is bare `person` or `they`; `many+person` and `all+person` change the claim.
 
-## Lexicon (pilot-0.2)
+## Degree inside a participant
+
+`very` and `more` also attach inside a ref, each to the element right after it: a quantifier, a process root used as a modifier, or the head. They do not count toward the compound limit.
+
+- `very+many+person` very many people; `very+big+place` a very big place.
+- `more+food` more food; `one+more+other` one more thing; `many+more+person` many more people.
+- `very` must be followed by a quantifier or a process root (`very+place` is invalid). A degree prefix has no standard: for "a place bigger than this one", add a clause: `... place-toward ; more big-hold: place-lead, this+place-from`.
+
+## Determiners
+
+A determiner follows the quantifier, precedes the head, and does not count toward the compound limit.
+
+| Sym | Word | Meaning | Example |
+|---|---|---|---|
+| ⌖ | this | this, the one here | `this+place` / `⌖⌂` here; `this+time` / `⌖⧗` now; `this+other` / `⌖◇` this |
+| ≗ | same | the same | `same+person` / `≗⬠` the same person |
+| ≠ | else | other, else, another | `else+other` / `≠◇` something else; `else+person` / `≠⬠` someone else |
+
+- A determiner is not possession: `mi+place` is "my place", `this+place` is "this place".
+- "The same as Y": `same` on an `as` participant takes the standard as `from`: "I did the same as you" → `make-settle: mi-lead, same+other-as, yu-from`. Anaphoric "the same" has no standard; `from` keeps its usual meaning ("the same person came from the city" → `move-settle: same+person-lead, place-from`).
+- Tesh `that` is the content placeholder, never a demonstrative; the demonstrative is `this`.
+
+## Time participants
+
+Times are `through` participants headed by `time`:
+
+| Source | Tesh |
+|---|---|
+| at some time, once upon a time | `time-through` |
+| now | `this+time-through` |
+| at the same time | `same+time-through` |
+| in one moment | `one+time-through` |
+| a long time | `big+time-through` (very long: `very+big+time-through`) |
+| a short time | `small+time-through` |
+| for some time | `some+time-through` |
+
+Repetition ("once", "twice", "again") stays with the `echo` current and the `return` operator; `one+time` never means "once". A single event is `settle`: "I saw you once" → `observe-settle: mi-lead, yu-toward`. Clock and calendar times ("at nine", "in 2026") are not expressed; note the loss.
+
+## Lexicon (pilot-0.3)
 
 | Sym | Word | Class | Covers |
 |---|---|---|---|
@@ -167,7 +230,7 @@ Two quantifiers can begin a participant ref. They do not count toward the three-
 | ▁ | rest | process | rest, sleep, wait, stop, sit, tire |
 | ⊔ | open | process | open, allow, admit, let in, reveal |
 | ⊓ | close | process | close, refuse, seal, shut, hide |
-| ⋔ | grow | process | grow, live, increase, learn, branch |
+| ⋔ | grow | process | grow, increase, learn, branch |
 | ⫽ | break | process | break, divide, lose, fail, separate |
 | ∎ | remain | process | remain, exist, persist, be there, be |
 | ∿ | feel | process | feel, sense, emotion, mood, fear, joy, pain as felt |
@@ -182,6 +245,19 @@ Two quantifiers can begin a participant ref. They do not count toward the three-
 | ⋎ | choose | process | choose, decide, select, elect, prefer |
 | ⧓ | oppose | process | oppose, fight, argue, resist, compete, conflict |
 | ⟐ | play | process | play, game, joke, pretend, explore for joy |
+| ⌁ | happen | process | happen, occur, take place, befall |
+| ≬ | live | process | live, be alive, dwell (of a living being) |
+| ⩓ | good | process | good, well, fine, morally right |
+| ⩔ | bad | process | bad, badly, wrong (morally), not as it should be |
+| ▰ | big | process | big, large, great in size or amount |
+| ▱ | small | process | small, little in size |
+| ⊨ | true | process | true, correct, right (of what is said or thought) |
+| ⌃ | above | process | be above, over, on top of |
+| ⌄ | below | process | be below, under, beneath |
+| ⊶ | near | process | be near, close to |
+| ⊷ | far | process | be far, distant from |
+| ◙ | inside | process | be inside, within, enclosed by |
+| ⊺ | touch | process | touch, be in contact with |
 | ✶ | light | entity | light, signal, idea, meaning, sun |
 | ≋ | water | entity | water, flow, liquid, sea, rain |
 | ▤ | ground | entity | ground, earth, land, world, substrate |
@@ -197,8 +273,28 @@ Two quantifiers can begin a participant ref. They do not count toward the three-
 | ⟟ | plant | entity | plant, tree, flower, seed, forest, grass |
 | ⊗ | value | entity | value, money, worth, price, debt, wealth |
 | ⬟ | animal | entity | animal, creature, bird, beast, fish |
+| ◧ | side | entity | side, one side, edge |
+| ⟓ | part | entity | part, piece, member of a whole |
+| ⌘ | kind | entity | kind, sort, type |
 
-The pilot lexicon is deliberately small. Map each concept to its nearest root by function, not by surface word. "Love" is a sustained relation: `relate-hold`. "Forget" is a thought ending: `think-fade`.
+## Frames
+
+How some roots take their participants:
+
+- **happen:** the event is `lead`, the one it happens to is `witness`, a place is `through`. "Something bad happened to me" → `happen-settle: bad+other-lead, mi-witness`.
+- **make as "do":** the doer is `lead`, the thing done is `as`, the one it is done to or for is `toward`. "I want to do something good for you" → `want-lean: mi-lead, that-toward ; make-lean: mi-lead, good+other-as, yu-toward`. Without an `as` participant, `make` means "make".
+- **remain:** there is X → `remain-hold: X-lead`; X is in Y → `remain-hold: X-lead, Y-through`; X is Y → `remain-hold: X-lead, Y-as`. Enclosure ("inside") is the root `inside`.
+- **take as "have":** "this is mine" → `take-hold: mi-lead, this+other-toward`; "the body has two sides" → `take-hold: body-lead, two+side-toward`.
+- **end as "die":** the one who dies is `witness`: `end-settle: they-witness`.
+- **live:** the living one is `lead`: "she lived a long time" → `live-settle: they-lead, big+time-through`.
+- **want:** always `lean`, wanted or not: "I don't want anything else" → `not want-lean: mi-lead, else+other-toward`.
+- **good, bad:** of a thing as a modifier (`good+person`), of a state of affairs with `that`, of someone affected with `toward` ("bad for you" → `bad-hold: X-lead, yu-toward`).
+- **true:** of what is said or thought, with `that` as bearer.
+- **above, below, near, far, inside, touch:** figure `lead`, ground `toward`.
+- **part:** "X is part of Y" → `remain-hold: X-lead, Y+part-as`. **Words** are `speak+part`; `speak+pattern` is language.
+- **kind:** `animal+kind` a kind of animal; `this+kind` this kind. With a quantifier or determiner before `kind` and a root after it, the ref is "X of that kind": `this+kind+person` someone of this kind, `many+kind+other` things of many kinds. Bare `kind+X` is "an X of some kind".
+
+The lexicon is deliberately small. Map each concept to its nearest root by function, not by surface word. "Love" is a sustained relation: `relate-hold`. "Forget" is a thought ending: `think-fade`.
 
 ## Compounds
 
@@ -233,7 +329,7 @@ Compounds are free; coin them whenever needed. Keep them to three elements or fe
    - **Coreference:** to refer back to an earlier participant, repeat its ref exactly. "We built the language and it grows" → `... pattern-toward ; grow-bud: pattern-lead`. There are no indices.
    - **Relative clauses** ("the language we made") use coreference: the main clause first, then the relative clause repeating the shared ref.
    - **Connectives** ("when", "if", "because", "but", "so") become links. "When time passes, everything fades" → `move-go: time-lead cond remain-fade: all+other-witness`.
-9. **Adverbials.** Places are `through` participants. Times ("yesterday", "in 2026") are not expressed; note the loss. Quantities other than all and none are not expressed either.
+9. **Adverbials.** Places are `through` participants. Times and durations are `time` participants (see Time participants); clock and calendar times are not expressed. Quantities are quantifiers; numbers above two are not expressed.
 10. **Proper names.** Persons are `they` (`◑`); places and things take the closest entity root. Name the person or place in `Notes:`. Names are not spoken.
 11. **Check agency.** Every source of a process is `lead`, everything that only undergoes it is `witness` or `toward`, and nothing has been made more passive or more active than the source.
 12. **Write the word form, then transcribe it to symbol form,** and confirm both say the same thing and are valid against the grammar.
@@ -324,16 +420,15 @@ Notes:
 
 **German:** Kannst du mich hören?
 ```
-Symbol: ⌓→ : ○▸ ●⇀ ?
-Word:   listen-go: yu-lead, mi-toward ?
+Symbol: ⟠⌓→ : ○▸ ●⇀ ?
+Word:   can listen-go: yu-lead, mi-toward ?
 ```
 Notes:
 - provisional: yes/no question
-- ability ("kannst") not expressed
 
 ## Constraints
 
-- Use only symbols from the tables above. Never substitute lookalike characters (for example `≡` for `⊡`, or `⟶` for `→`).
+- Use only symbols from the tables above. Never substitute lookalike characters (for example `≡` for `⊡`, or `⟶` for `→`). Pairs that are easy to confuse: `≬` live and `⋈` between; `◙` inside and `◎` observe; `▰` big and `▱` small; `⦶` one and `⦷` two; `⊸` about and `⊶` `⊷` near, far; `⊨` true and `⊢`. Tesh symbols are stable under Unicode NFKC normalization; never replace them with digits or ASCII.
 - Spacing in symbol form is exact: ` : ` after the current, one space between participants, a link with one space on each side between clauses, ` . ` between sentences, ` ?` or ` !` at the end of a sentence. No other spaces.
 - Do not translate back into the source language unless asked.
 - If the input is already Tesh (either form), validate it, output both forms, and note any errors.

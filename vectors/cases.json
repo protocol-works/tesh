@@ -6,8 +6,8 @@
       "text": "◎⟷⊡ : ●⋈ ○⋈",
       "word": "observe+relate-hold: mi-between, yu-between",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -44,8 +44,8 @@
       "text": "✶↓",
       "word": "light-fade",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -68,8 +68,8 @@
       "text": "¬◎↘ : ●▸ ◇⇀",
       "word": "not observe-settle: mi-lead, other-toward",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -107,8 +107,8 @@
       "text": "⊛→ : ●▸ ○∥",
       "word": "think-go: mi-lead, yu-with",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -144,8 +144,8 @@
       "text": "⤳→ : ⧗▸ ⇒ ∎↓ : ∀◇◌",
       "word": "move-go: time-lead cond remain-fade: all+other-witness",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -192,8 +192,8 @@
       "text": "⌇↘ : ◑▸ ●⇀ ⋯⇀ ; ⊛↺ : ≋▸ ∀◇⇀",
       "word": "speak-settle: they-lead, mi-toward, that-toward ; think-echo: water-lead, all+other-toward",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -258,8 +258,8 @@
       "text": "↩⤳↘ : ●▸ ⊥ ∎↘ : ∅⬭▸ ▤⊂",
       "word": "return move-settle: mi-lead but remain-settle: none+body-lead, ground-through",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -314,8 +314,8 @@
       "text": "⌓→ : ○▸ ●⇀ ?",
       "word": "listen-go: yu-lead, mi-toward ?",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "ask",
@@ -351,8 +351,8 @@
       "text": "¬⊛↓ : ◇⇀ ○◌ !",
       "word": "not think-fade: other-toward, yu-witness !",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "urge",
@@ -390,8 +390,8 @@
       "text": "¬∎⊡ : ●▤▸ ○▤⧉",
       "word": "not remain-hold: mi+ground-lead, yu+ground-as",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -431,8 +431,8 @@
       "text": "⊛⊡ : ●▸ ⋯⇀ ; ¬⊛↓ : ●⇀ ○◌ ⊥ ⌇→ : ∅⬭▸ ●⇀",
       "word": "think-hold: mi-lead, that-toward ; not think-fade: mi-toward, yu-witness but speak-go: none+body-lead, mi-toward",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -515,8 +515,8 @@
       "text": "◎→ : ●⋈ ○⋈ ∴ ⤳→ : ●○▸ ●○⇀",
       "word": "observe-go: mi-between, yu-between so move-go: mi+yu-lead, mi+yu-toward",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -576,8 +576,8 @@
       "text": "△↝ : ●○▸ ⁂⇀ ∵ ⋔↗ : ⁂▸",
       "word": "make-lean: mi+yu-lead, pattern-toward cause grow-bud: pattern-lead",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -630,8 +630,8 @@
       "text": "⊔↘ : ○⌇◇▸ ●⊂ ◇⇀ . ⊓↺ : ◑▸ ⬭↼ ⫽⬭◌",
       "word": "open-settle: yu+speak+other-lead, mi-through, other-toward . close-echo: they-lead, body-from, break+body-witness",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -708,8 +708,8 @@
       "text": "⊛⬭⫽↘ : ●▤▸ ∀◎⟷◇⇀ ⊥ ⌇⁂⊡ : ◑⬭◌",
       "word": "think+body+break-settle: mi+ground-lead, all+observe+relate+other-toward but speak+pattern-hold: they+body-witness",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -769,8 +769,8 @@
       "text": "⤳→ : ●▸ . ⟷⊡ : ●⋈ ○⋈ . ⊛◎⤳↗ : ◑▸",
       "word": "move-go: mi-lead . relate-hold: mi-between, yu-between . think+observe+move-bud: they-lead",
       "ir": {
-        "tesh": "0.4",
-        "lexicon": "pilot-0.2",
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
         "sentences": [
           {
             "mood": "state",
@@ -837,6 +837,458 @@
                     "role": "lead"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "text": "⟠⌇→ : ⧻⬠▸ ⩔◇⇀ ○⊸",
+      "word": "can speak-go: many+person-lead, bad+other-toward, yu-about",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [
+                  "can"
+                ],
+                "root": [
+                  "speak"
+                ],
+                "current": "go",
+                "participants": [
+                  {
+                    "ref": [
+                      "many",
+                      "person"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "bad",
+                      "other"
+                    ],
+                    "role": "toward"
+                  },
+                  {
+                    "ref": [
+                      "yu"
+                    ],
+                    "role": "about"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "text": "⇡▰⊡ : ○▸ ●↼",
+      "word": "more big-hold: yu-lead, mi-from",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [
+                  "more"
+                ],
+                "root": [
+                  "big"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "yu"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "mi"
+                    ],
+                    "role": "from"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "text": "≀¬⊨⊡ : ⋯▸ ; ⌁↘ : ≗◇▸ ⌖⌂⊂ ⌖⧗⊂",
+      "word": "maybe not true-hold: that-lead ; happen-settle: same+other-lead, this+place-through, this+time-through",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [
+                  "maybe",
+                  "not"
+                ],
+                "root": [
+                  "true"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "that"
+                    ],
+                    "role": "lead"
+                  }
+                ]
+              },
+              {
+                "ops": [],
+                "root": [
+                  "happen"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "same",
+                      "other"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "this",
+                      "place"
+                    ],
+                    "role": "through"
+                  },
+                  {
+                    "ref": [
+                      "this",
+                      "time"
+                    ],
+                    "role": "through"
+                  }
+                ],
+                "link": "seq"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "text": "⊶⊡ : ⦷∽⬟▸ ⟟⇀ ≺ ⤳↘ : ○▸",
+      "word": "near-hold: two+air+animal-lead, plant-toward before move-settle: yu-lead",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "near"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "two",
+                      "air",
+                      "animal"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "plant"
+                    ],
+                    "role": "toward"
+                  }
+                ]
+              },
+              {
+                "ops": [],
+                "root": [
+                  "move"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "yu"
+                    ],
+                    "role": "lead"
+                  }
+                ],
+                "link": "before"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "text": "⊘↘ : ⇈⧻⬠◌ ≻ ≬↘ : ◑▸ ⇈▰⧗⊂",
+      "word": "end-settle: very+many+person-witness after live-settle: they-lead, very+big+time-through",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "end"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "very",
+                      "many",
+                      "person"
+                    ],
+                    "role": "witness"
+                  }
+                ]
+              },
+              {
+                "ops": [],
+                "root": [
+                  "live"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "they"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "very",
+                      "big",
+                      "time"
+                    ],
+                    "role": "through"
+                  }
+                ],
+                "link": "after"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "22",
+      "text": "△↘ : ○▸ ∃⊜⇀ ≠◇⧉ ⌖⌘⬠∝ !",
+      "word": "make-settle: yu-lead, some+food-toward, else+other-as, this+kind+person-like !",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "urge",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "make"
+                ],
+                "current": "settle",
+                "participants": [
+                  {
+                    "ref": [
+                      "yu"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "some",
+                      "food"
+                    ],
+                    "role": "toward"
+                  },
+                  {
+                    "ref": [
+                      "else",
+                      "other"
+                    ],
+                    "role": "as"
+                  },
+                  {
+                    "ref": [
+                      "this",
+                      "kind",
+                      "person"
+                    ],
+                    "role": "like"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "23",
+      "text": "¬⇡≬→ : ⦶⬠▸ ; ⊺→ : ⨼⟓▸ ▤⇀",
+      "word": "not more live-go: one+person-lead ; touch-go: few+part-lead, ground-toward",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [
+                  "not",
+                  "more"
+                ],
+                "root": [
+                  "live"
+                ],
+                "current": "go",
+                "participants": [
+                  {
+                    "ref": [
+                      "one",
+                      "person"
+                    ],
+                    "role": "lead"
+                  }
+                ]
+              },
+              {
+                "ops": [],
+                "root": [
+                  "touch"
+                ],
+                "current": "go",
+                "participants": [
+                  {
+                    "ref": [
+                      "few",
+                      "part"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "ground"
+                    ],
+                    "role": "toward"
+                  }
+                ],
+                "link": "seq"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "text": "◙⊡ : ◇▸ ⌂⇀ ; ⇈⩓⊡ : ⋯▸ ; ⌃⊡ : ∽▸ ⌄⌘⇀",
+      "word": "inside-hold: other-lead, place-toward ; very good-hold: that-lead ; above-hold: air-lead, below+kind-toward",
+      "ir": {
+        "tesh": "0.5",
+        "lexicon": "pilot-0.3",
+        "sentences": [
+          {
+            "mood": "state",
+            "clauses": [
+              {
+                "ops": [],
+                "root": [
+                  "inside"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "other"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "place"
+                    ],
+                    "role": "toward"
+                  }
+                ]
+              },
+              {
+                "ops": [
+                  "very"
+                ],
+                "root": [
+                  "good"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "that"
+                    ],
+                    "role": "lead"
+                  }
+                ],
+                "link": "seq"
+              },
+              {
+                "ops": [],
+                "root": [
+                  "above"
+                ],
+                "current": "hold",
+                "participants": [
+                  {
+                    "ref": [
+                      "air"
+                    ],
+                    "role": "lead"
+                  },
+                  {
+                    "ref": [
+                      "below",
+                      "kind"
+                    ],
+                    "role": "toward"
+                  }
+                ],
+                "link": "seq"
               }
             ]
           }

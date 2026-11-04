@@ -34,7 +34,9 @@ def verbs(gloss):
     out = []
     for g in gloss:
         w = g.split()
-        out.append(w[0] + ("s" if not w[0].endswith("s") else "") + (" " + " ".join(w[1:]) if len(w) > 1 else ""))
+        v = w[0]
+        v = v + "es" if v.endswith(("ch", "sh", "x")) else v if v.endswith("s") else v + "s"
+        out.append(v + (" " + " ".join(w[1:]) if len(w) > 1 else ""))
     return ", ".join(out)
 
 
@@ -44,7 +46,12 @@ def form(pattern):
 
 
 def prompt(root, pattern):
-    meaning = f"a sound that {verbs(root['gloss'])}" if root["class"] == "process" else f"the sound of {', '.join(root['gloss'])}"
+    if root.get("gloss_kind") == "state":
+        meaning = f"a sound that is {', '.join(root['gloss'])}"
+    elif root["class"] == "process":
+        meaning = f"a sound that {verbs(root['gloss'])}"
+    else:
+        meaning = f"the sound of {', '.join(root['gloss'])}"
     return f"{meaning}: {form(pattern)}, {FAMILY}"
 
 

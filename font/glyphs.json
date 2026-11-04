@@ -25,6 +25,19 @@
     "choose": "F.C.L",
     "oppose": "FS..F",
     "play": "F.C.S",
+    "happen": "F.F..",
+    "live": "FL...",
+    "good": "FR...",
+    "bad": "F..L.",
+    "big": "FS...",
+    "small": "FC...",
+    "true": "F.R..",
+    "above": "FF...",
+    "below": "F..F.",
+    "near": "F.L..",
+    "far": "F.S..",
+    "inside": "F.C..",
+    "touch": "F..R.",
     "light": "C.C.F",
     "water": "L.R.F",
     "ground": "S...F",
@@ -39,7 +52,10 @@
     "place": "S.C.F",
     "plant": "C..CF",
     "value": "S.L.F",
-    "animal": "R..LF"
+    "animal": "R..LF",
+    "side": "S..FF",
+    "part": "LF..F",
+    "kind": "L.F.F"
   },
   "currents": {
     "bud": [
@@ -76,7 +92,9 @@
     "toward": "RF",
     "from": "LF",
     "between": "LR",
+    "about": "L.",
     "as": "RL",
+    "like": "RR",
     "witness": "F."
   }
 }

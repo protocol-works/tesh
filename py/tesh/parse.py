@@ -6,8 +6,8 @@ import re
 from typing import Callable, List, Optional
 
 from .grammar import (
-    CONTENT, MAX_COMPOUND, ROLE_ORDER, TeshError, currents, default_lexicon,
-    grammar, link_words, links, ops, pronouns, quantifiers, roles, root_maps,
+    CONTENT, DEGREES, MAX_COMPOUND, ROLE_ORDER, TeshError, currents, default_lexicon,
+    determiners, grammar, link_words, links, ops, pronouns, quantifiers, roles, root_maps,
 )
 
 
@@ -26,6 +26,7 @@ class _Parser:
         self.form = form
         self.roots_by_sym, by_id = root_maps(lex)
         self.root_ids = set(by_id.keys())
+        self.process_ids = {r["id"] for r in lex["roots"] if r["class"] == "process"}
 
     def fail(self, msg: str, at: Optional[int] = None):
         raise TeshError(msg, self.i if at is None else at, self.text)
@@ -91,7 +92,7 @@ class _Parser:
             k = ROLE_ORDER.index(pt["role"])
             if k < last:
                 self.fail(
-                    f'role "{pt["role"]}" is out of order (lead, with, through, toward, from, between, as, witness)',
+                    f'role "{pt["role"]}" is out of order ({", ".join(ROLE_ORDER)})',
                     start,
                 )
             last = k
@@ -200,7 +201,8 @@ class _Parser:
             if s == CONTENT["sym"]:
                 rid = CONTENT["id"]
             else:
-                rid = quantifiers.by_sym.get(s) or pronouns.by_sym.get(s) or self.roots_by_sym.get(s)
+                rid = (quantifiers.by_sym.get(s) or determiners.by_sym.get(s) or _degree_by_sym(s)
+                       or pronouns.by_sym.get(s) or self.roots_by_sym.get(s))
             if not rid:
                 self.fail(f'"{s}" cannot appear in a participant')
             ref.append(rid)
@@ -223,6 +225,7 @@ class _Parser:
         if n > MAX_COMPOUND:
             self.fail(f"compound has {n} elements, the limit is {MAX_COMPOUND}", at)
 
+    # REF := "that" | [[DEG] QUANT] [DET] [DEG] head ; head := (pronoun | root)+
     def check_ref(self, ref: List[str], at: int):
         if not ref:
             self.fail("empty participant", at)
@@ -230,15 +233,52 @@ class _Parser:
             if len(ref) != 1:
                 self.fail(f'"{CONTENT["id"]}" takes no quantifier or compound', at)
             return
-        elems = ref[1:] if ref[0] in quantifiers.by_id else ref
-        if not elems:
-            self.fail("quantifier without a participant", at)
-        for e in elems:
+        s = ref_structure(ref)
+        if s is None:
+            self.fail("expected [degree] [quantifier] [determiner] [degree] before the participant's roots", at)
+        if not s["head"]:
+            self.fail("prefix without a participant", at)
+        for e in s["head"]:
             if e in quantifiers.by_id:
                 self.fail("a quantifier must begin the participant", at)
+            if e in determiners.by_id:
+                self.fail("a determiner must precede the participant's roots", at)
+            if e in DEGREES:
+                self.fail(f'"{e}" must precede a quantifier or the participant\'s roots', at)
             if e not in pronouns.by_id and e not in self.root_ids:
                 self.fail(f'"{e}" is not a root or pronoun', at)
-        self.check_compound(len(elems), at)
+        if s["head_deg"] == "very" and s["head"][0] not in self.process_ids:
+            self.fail('"very" must precede a quantifier or a process root', at)
+        self.check_compound(len(s["head"]), at)
+
+
+def _degree_by_sym(s: str) -> Optional[str]:
+    i = ops.by_sym.get(s)
+    return i if i in DEGREES else None
+
+
+def ref_structure(ref: List[str]) -> Optional[dict]:
+    """Splits a participant ref into its prefixes and head. Mirrors refStructure
+    in js/src/parse.ts. None if the prefixes are out of order."""
+    out = {"quant_deg": None, "quant": None, "det": None, "head_deg": None, "head": []}
+    i = 0
+    n = len(ref)
+    if i + 1 < n and ref[i] in DEGREES and ref[i + 1] in quantifiers.by_id:
+        out["quant_deg"] = ref[i]
+        i += 1
+    if i < n and ref[i] in quantifiers.by_id:
+        out["quant"] = ref[i]
+        i += 1
+    elif out["quant_deg"]:
+        return None
+    if i < n and ref[i] in determiners.by_id:
+        out["det"] = ref[i]
+        i += 1
+    if i < n and ref[i] in DEGREES:
+        out["head_deg"] = ref[i]
+        i += 1
+    out["head"] = ref[i:]
+    return out
 
 
 def content_roles(clauses: List[dict]) -> List[Optional[str]]:

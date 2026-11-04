@@ -1,5 +1,5 @@
 {
-  "tesh": "0.4",
+  "tesh": "0.5",
   "currents": [
     { "id": "bud", "sym": "↗" },
     { "id": "go", "sym": "→" },
@@ -16,12 +16,18 @@
     { "id": "toward", "sym": "⇀" },
     { "id": "from", "sym": "↼" },
     { "id": "between", "sym": "⋈" },
+    { "id": "about", "sym": "⊸" },
     { "id": "as", "sym": "⧉" },
+    { "id": "like", "sym": "∝" },
     { "id": "witness", "sym": "◌" }
   ],
   "ops": [
     { "id": "not", "sym": "¬" },
-    { "id": "return", "sym": "↩" }
+    { "id": "return", "sym": "↩" },
+    { "id": "very", "sym": "⇈" },
+    { "id": "more", "sym": "⇡" },
+    { "id": "can", "sym": "⟠" },
+    { "id": "maybe", "sym": "≀" }
   ],
   "pronouns": [
     { "id": "mi", "sym": "●", "hz": 220.0 },
@@ -33,15 +39,28 @@
     { "id": "cond", "sym": "⇒", "word": "cond" },
     { "id": "cause", "sym": "∵", "word": "cause" },
     { "id": "so", "sym": "∴", "word": "so" },
-    { "id": "but", "sym": "⊥", "word": "but" }
+    { "id": "but", "sym": "⊥", "word": "but" },
+    { "id": "before", "sym": "≺", "word": "before" },
+    { "id": "after", "sym": "≻", "word": "after" }
   ],
   "quantifiers": [
     { "id": "all", "sym": "∀" },
-    { "id": "none", "sym": "∅" }
+    { "id": "none", "sym": "∅" },
+    { "id": "one", "sym": "⦶" },
+    { "id": "two", "sym": "⦷" },
+    { "id": "some", "sym": "∃" },
+    { "id": "many", "sym": "⧻" },
+    { "id": "few", "sym": "⨼" }
   ],
   "content": { "id": "that", "sym": "⋯" },
   "moods": [
     { "id": "ask", "mark": "?" },
     { "id": "urge", "mark": "!" }
+  ],
+  "degrees": ["very", "more"],
+  "determiners": [
+    { "id": "this", "sym": "⌖", "hz": 659.2551138257398 },
+    { "id": "same", "sym": "≗" },
+    { "id": "else", "sym": "≠" }
   ]
 }

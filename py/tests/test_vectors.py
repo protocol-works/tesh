@@ -49,7 +49,10 @@ class Vectors(unittest.TestCase):
                         self.assertLessEqual(residual_db(a, b), limit)
 
     def test_invalid(self):
-        for bad in ["◎→ : ○⇀ ●▸", "fly-go", "⊛→ : ●▸ ⋯⇀", "relate+make+open+close-go", ""]:
+        for bad in ["◎→ : ○⇀ ●▸", "fly-go", "⊛→ : ●▸ ⋯⇀", "relate+make+open+close-go", "",
+                    "observe-go: very+place-toward", "observe-go: many+very+person-toward",
+                    "observe-go: this+many+person-toward", "observe-go: person+this-toward",
+                    "observe-go: very-toward", "speak-go: mi-lead, yu-like, other-about"]:
             with self.subTest(bad):
                 with self.assertRaises(TeshError):
                     parse(bad)

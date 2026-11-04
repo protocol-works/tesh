@@ -13,6 +13,9 @@ const pairs: [string, string][] = [
   ["¬⊛↓ : ◇⇀ ○◌ !", "not think-fade: other-toward, yu-witness !"],
   ["¬∎⊡ : ●▤▸ ○▤⧉", "not remain-hold: mi+ground-lead, yu+ground-as"],
   ["⊛→ : ●▸ ○∥ . ✶↓", "think-go: mi-lead, yu-with . light-fade"],
+  ["⟠⌇→ : ⧻⬠▸ ⩔◇⇀ ○⊸", "can speak-go: many+person-lead, bad+other-toward, yu-about"],
+  ["⊘↘ : ⇈⧻⬠◌ ≻ ≬↘ : ◑▸ ⇈▰⧗⊂", "end-settle: very+many+person-witness after live-settle: they-lead, very+big+time-through"],
+  ["△↘ : ○▸ ⦶⇡◇⇀ ⌖⌘⬠∝", "make-settle: yu-lead, one+more+other-toward, this+kind+person-like"],
 ];
 
 describe("parse and format", () => {
@@ -39,6 +42,12 @@ describe("invalid text is rejected", () => {
     ["observe-go: other+all-toward", /must begin/],
     ["observe-go: all+that-toward", /takes no quantifier/],
     ["◎ : ●▸", /not a root symbol/],
+    ["observe-go: very+place-toward", /"very" must precede/],
+    ["observe-go: many+very+person-toward", /"very" must precede/],
+    ["observe-go: this+many+person-toward", /quantifier must begin/],
+    ["observe-go: person+this-toward", /determiner must precede/],
+    ["observe-go: very-toward", /prefix without/],
+    ["speak-go: mi-lead, yu-like, other-about", /out of order/],
     ["", /empty/],
   ];
   for (const [text, re] of bad) {

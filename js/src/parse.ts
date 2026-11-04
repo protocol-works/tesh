@@ -1,8 +1,8 @@
 import {
   type Clause, type Current, type Ir, type Lexicon, type Link, type Mood, type Op,
   type Participant, type Role, type Sentence,
-  CONTENT, MAX_COMPOUND, ROLE_ORDER, TeshError, currents, defaultLexicon, grammar,
-  linkWords, links, ops, pronouns, quantifiers, roles, rootMaps,
+  CONTENT, DEGREES, MAX_COMPOUND, ROLE_ORDER, TeshError, currents, defaultLexicon, determiners,
+  grammar, linkWords, links, ops, pronouns, quantifiers, roles, rootMaps,
 } from "./grammar";
 
 // Parses Tesh text in word form or symbol form into IR. Validates against the
@@ -18,6 +18,7 @@ class Parser {
   private i = 0;
   private rootsBySym: Map<string, string>;
   private rootIds: Set<string>;
+  private processIds: Set<string>;
 
   constructor(
     private text: string,
@@ -28,6 +29,7 @@ class Parser {
     const m = rootMaps(lex);
     this.rootsBySym = m.bySym;
     this.rootIds = new Set(m.byId.keys());
+    this.processIds = new Set(lex.roots.filter((r) => r.class === "process").map((r) => r.id));
   }
 
   private fail(msg: string, at = this.i): never {
@@ -94,7 +96,7 @@ class Parser {
     let last = -1;
     for (const pt of cl.participants) {
       const k = ROLE_ORDER.indexOf(pt.role);
-      if (k < last) this.fail(`role "${pt.role}" is out of order (lead, with, through, toward, from, between, as, witness)`, start);
+      if (k < last) this.fail(`role "${pt.role}" is out of order (${ROLE_ORDER.join(", ")})`, start);
       last = k;
     }
     return cl;
@@ -199,7 +201,8 @@ class Parser {
       const s = this.c[this.i];
       const id =
         s === CONTENT.sym ? CONTENT.id
-        : quantifiers.bySym.get(s) ?? pronouns.bySym.get(s) ?? this.rootsBySym.get(s);
+        : quantifiers.bySym.get(s) ?? determiners.bySym.get(s) ?? degreeBySym(s)
+          ?? pronouns.bySym.get(s) ?? this.rootsBySym.get(s);
       if (!id) this.fail(`"${s}" cannot appear in a participant`);
       ref.push(id);
       this.i++;
@@ -223,21 +226,49 @@ class Parser {
     if (n > MAX_COMPOUND) this.fail(`compound has ${n} elements, the limit is ${MAX_COMPOUND}`, at);
   }
 
+  // REF := "that" | [[DEG] QUANT] [DET] [DEG] head ; head := (pronoun | root)+
   private checkRef(ref: string[], at: number) {
     if (ref.length === 0) this.fail("empty participant", at);
     if (ref.includes(CONTENT.id)) {
       if (ref.length !== 1) this.fail(`"${CONTENT.id}" takes no quantifier or compound`, at);
       return;
     }
-    let elems = ref;
-    if (quantifiers.byId.has(ref[0])) elems = ref.slice(1);
-    if (elems.length === 0) this.fail("quantifier without a participant", at);
-    for (const e of elems) {
+    const s = refStructure(ref);
+    if (!s) this.fail("expected [degree] [quantifier] [determiner] [degree] before the participant's roots", at);
+    if (s.head.length === 0) this.fail("prefix without a participant", at);
+    for (const e of s.head) {
       if (quantifiers.byId.has(e)) this.fail("a quantifier must begin the participant", at);
+      if (determiners.byId.has(e)) this.fail("a determiner must precede the participant's roots", at);
+      if (DEGREES.has(e)) this.fail(`"${e}" must precede a quantifier or the participant's roots`, at);
       if (!pronouns.byId.has(e) && !this.rootIds.has(e)) this.fail(`"${e}" is not a root or pronoun`, at);
     }
-    this.checkCompound(elems.length, at);
+    if (s.headDeg === "very" && !this.processIds.has(s.head[0]))
+      this.fail(`"very" must precede a quantifier or a process root`, at);
+    this.checkCompound(s.head.length, at);
   }
+}
+
+const degreeBySym = (s: string) => {
+  const id = ops.bySym.get(s);
+  return id && DEGREES.has(id) ? id : undefined;
+};
+
+export type RefStructure = {
+  quantDeg?: string; quant?: string; det?: string; headDeg?: string; head: string[];
+};
+
+// Splits a participant ref into its prefixes and head. Returns undefined if the
+// prefixes are out of order (the head check then names the misplaced element).
+export function refStructure(ref: string[]): RefStructure | undefined {
+  const out: RefStructure = { head: [] };
+  let i = 0;
+  if (DEGREES.has(ref[i]) && quantifiers.byId.has(ref[i + 1])) out.quantDeg = ref[i++];
+  if (quantifiers.byId.has(ref[i])) out.quant = ref[i++];
+  else if (out.quantDeg) return undefined;
+  if (determiners.byId.has(ref[i])) out.det = ref[i++];
+  if (DEGREES.has(ref[i])) out.headDeg = ref[i++];
+  out.head = ref.slice(i);
+  return out;
 }
 
 // Assigns each `that` participant to a content clause: the next clause after

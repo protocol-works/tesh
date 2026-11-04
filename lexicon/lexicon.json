@@ -1,5 +1,5 @@
 {
-  "lexicon": "pilot-0.2",
+  "lexicon": "pilot-0.3",
   "sample_rate": 48000,
   "prompt_suffix": "isolated, one shot, dry, mono, no reverb, no music, no voice",
   "roots": [
@@ -136,23 +136,23 @@
         }
       ],
       "style": [
-        0.3153,
-        0.0273,
-        0.1267,
-        0.0466
+        0.2971,
+        0.3754,
+        0.0822,
+        0.0279
       ],
       "chorus": [
         [
-          "oppose",
-          0.4808
-        ],
-        [
           "speak",
-          0.3033
+          0.4377
         ],
         [
-          "break",
-          0.216
+          "oppose",
+          0.3393
+        ],
+        [
+          "hurt",
+          0.223
         ]
       ],
       "inscription": {
@@ -235,7 +235,7 @@
       "prompt": "a sound that observes, attends: a high tone held throughout; a middle tone brief, in the middle; a low tone held throughout, organic, alien, breathing",
       "seed": 28301,
       "file": "roots/observe.wav",
-      "sha256": "38d76b39e5e1fdf663cfc3dcd31bee60255b4fb900c418db039e5f19d5911c00",
+      "sha256": "50a352865f8e2ef50c803476902ae48460a995a26aa616f8416918c0b911c309",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -354,23 +354,23 @@
         }
       ],
       "style": [
-        0.5698,
-        -0.0853,
-        0.4536,
-        -0.3478
+        0.2154,
+        0.65,
+        0.0416,
+        -0.0095
       ],
       "chorus": [
         [
-          "choose",
-          0.507
+          "open",
+          0.3904
         ],
         [
-          "speak",
-          0.2497
+          "break",
+          0.3265
         ],
         [
-          "remain",
-          0.2433
+          "take",
+          0.2831
         ]
       ],
       "inscription": {
@@ -626,23 +626,23 @@
         }
       ],
       "style": [
-        0.4057,
-        -0.7118,
-        -0.1845,
-        -0.5842
+        0.0821,
+        0.3885,
+        0.2594,
+        0.4256
       ],
       "chorus": [
         [
-          "know",
-          0.5586
+          "play",
+          0.5461
         ],
         [
-          "play",
-          0.2598
+          "move",
+          0.2534
         ],
         [
           "want",
-          0.1816
+          0.2004
         ]
       ],
       "inscription": {
@@ -846,23 +846,23 @@
         }
       ],
       "style": [
-        0.3459,
-        0.1724,
-        0.3898,
-        -0.0296
+        0.3182,
+        0.3978,
+        0.0161,
+        0.0709
       ],
       "chorus": [
         [
-          "oppose",
-          0.432
-        ],
-        [
           "relate",
-          0.2912
+          0.4068
         ],
         [
-          "make",
-          0.2768
+          "oppose",
+          0.398
+        ],
+        [
+          "move",
+          0.1951
         ]
       ],
       "inscription": {
@@ -945,7 +945,7 @@
       "prompt": "a sound that receives, hears: a high tone held throughout; a middle tone early; a low tone late, organic, alien, breathing",
       "seed": 78517,
       "file": "roots/listen.wav",
-      "sha256": "613b883276de80081d049155cc0cef2ad8a0ef83703cd39bf21038a725374c58",
+      "sha256": "df8fdafa7d45052a4463a73a152f481362a08ce45103394d542f215c3a72105e",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1066,23 +1066,23 @@
         }
       ],
       "style": [
-        0.6482,
-        0.2567,
-        -0.2156,
-        -0.1289
+        0.1336,
+        0.7388,
+        -0.2176,
+        0.1467
       ],
       "chorus": [
         [
+          "choose",
+          0.5053
+        ],
+        [
           "break",
-          0.4945
+          0.2923
         ],
         [
-          "care",
-          0.3133
-        ],
-        [
-          "take",
-          0.1922
+          "open",
+          0.2023
         ]
       ],
       "inscription": {
@@ -1165,7 +1165,7 @@
       "prompt": "a sound that makes, forms: a high tone held throughout; an upper tone brief, in the middle; a lower tone brief, in the middle; a low tone held throughout, organic, alien, breathing",
       "seed": 8672,
       "file": "roots/make.wav",
-      "sha256": "9bf3b8de61ad6c76613695b7b50d5d26386e639188d58ffba61c831a4146c02e",
+      "sha256": "f8cd38775b1289ef15e13f7aad2b17a38806a8a70a63ad82ac437ed89ee0a892",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1336,23 +1336,23 @@
         }
       ],
       "style": [
-        0.3173,
-        0.1603,
-        0.7822,
-        0.0394
+        0.3022,
+        0.4134,
+        0.0851,
+        -0.4063
       ],
       "chorus": [
         [
-          "speak",
-          0.3894
+          "remain",
+          0.4177
         ],
         [
-          "open",
-          0.3583
+          "happen",
+          0.3694
         ],
         [
-          "choose",
-          0.2523
+          "end",
+          0.2129
         ]
       ],
       "inscription": {
@@ -1436,7 +1436,7 @@
       "prompt": "a sound that moves, travels, changes: a high tone held throughout; an upper tone early; a lower tone late; a low tone held throughout, organic, alien, breathing",
       "seed": 96236,
       "file": "roots/move.wav",
-      "sha256": "c3f56d0cba1a0290d41b0cc8751e8e184131f81f87a316e06c7009da29fb07f3",
+      "sha256": "56771e674e9a098b01fa9f58a37931abce2f8f830b5f0ef41c87db41bb2a6ab0",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1557,23 +1557,23 @@
         }
       ],
       "style": [
-        0.33,
-        -0.0581,
-        -0.6649,
-        -0.0619
+        0.1762,
+        0.3644,
+        0.0463,
+        0.2043
       ],
       "chorus": [
         [
-          "play",
-          0.4189
+          "oppose",
+          0.3775
         ],
         [
-          "rest",
-          0.36
+          "speak",
+          0.3433
         ],
         [
-          "eat",
-          0.221
+          "relate",
+          0.2792
         ]
       ],
       "inscription": {
@@ -1775,23 +1775,23 @@
         }
       ],
       "style": [
-        0.3282,
-        0.2805,
-        -0.8117,
-        0.1653
+        0.2007,
+        0.3784,
+        -0.2325,
+        0.296
       ],
       "chorus": [
         [
           "eat",
-          0.5095
-        ],
-        [
-          "move",
-          0.3774
+          0.537
         ],
         [
           "care",
-          0.1131
+          0.3082
+        ],
+        [
+          "move",
+          0.1548
         ]
       ],
       "inscription": {
@@ -2046,23 +2046,23 @@
         }
       ],
       "style": [
-        0.6767,
-        0.1178,
-        0.5453,
-        0.1496
+        0.1053,
+        0.7325,
+        -0.0554,
+        -0.081
       ],
       "chorus": [
         [
-          "speak",
-          0.3108
+          "observe",
+          0.4241
         ],
         [
-          "remain",
-          0.3275
+          "choose",
+          0.282
         ],
         [
-          "make",
-          0.3617
+          "break",
+          0.2939
         ]
       ],
       "inscription": {
@@ -2266,23 +2266,23 @@
         }
       ],
       "style": [
-        0.4018,
-        0.4589,
-        0.2947,
-        0.4145
+        0.1857,
+        0.465,
+        -0.2522,
+        -0.1427
       ],
       "chorus": [
         [
+          "happen",
+          0.5703
+        ],
+        [
           "take",
-          0.3593
+          0.2428
         ],
         [
-          "give",
-          0.3406
-        ],
-        [
-          "hurt",
-          0.3001
+          "choose",
+          0.1869
         ]
       ],
       "inscription": {
@@ -2365,7 +2365,7 @@
       "prompt": "a sound that grows, increases: a high tone held throughout; an upper tone late; a lower tone early; a low tone held throughout, organic, alien, breathing",
       "seed": 21364,
       "file": "roots/grow.wav",
-      "sha256": "fc35c4991402d43096ad4a2c84b326825532fa8429be59ccce9fa509a66eea2e",
+      "sha256": "1d0166440a244e5e3a55e3bae1a19089514de2ef7795d81663ef8239f8d5c648",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -2485,23 +2485,23 @@
         }
       ],
       "style": [
-        0.319,
-        0.0786,
-        -1,
-        -0.6361
+        -0.0559,
+        0.161,
+        -0.369,
+        0.7704
       ],
       "chorus": [
         [
           "play",
-          0.5088
-        ],
-        [
-          "move",
-          0.2688
+          0.6513
         ],
         [
           "rest",
-          0.2225
+          0.2484
+        ],
+        [
+          "eat",
+          0.1003
         ]
       ],
       "inscription": {
@@ -2704,23 +2704,23 @@
         }
       ],
       "style": [
-        0.5463,
-        0.121,
-        -0.1315,
-        0.1259
+        0.1039,
+        0.5814,
+        -0.0613,
+        0.1032
       ],
       "chorus": [
         [
-          "end",
-          0.3745
+          "choose",
+          0.3896
+        ],
+        [
+          "observe",
+          0.2982
         ],
         [
           "listen",
-          0.3889
-        ],
-        [
-          "relate",
-          0.2366
+          0.3122
         ]
       ],
       "inscription": {
@@ -2974,23 +2974,23 @@
         }
       ],
       "style": [
-        0.5151,
-        -0.2437,
-        0.3673,
-        0.1355
+        0.0346,
+        0.6087,
+        0.0518,
+        -0.464
       ],
       "chorus": [
         [
-          "relate",
-          0.3398
+          "happen",
+          0.3952
         ],
         [
-          "open",
-          0.3896
+          "make",
+          0.3767
         ],
         [
-          "oppose",
-          0.2707
+          "end",
+          0.2281
         ]
       ],
       "inscription": {
@@ -3178,27 +3178,27 @@
         }
       },
       "style": [
-        -0.2645,
-        -0.8141,
-        -0.5383,
-        0.2914
+        0.2073,
+        -0.2964,
+        0.4077,
+        0.3194
       ],
       "chorus": [
         [
           "value",
-          0.4357
+          0.5347
         ],
         [
-          "time",
-          0.3215
+          "heat",
+          0.3575
         ],
         [
-          "want",
-          0.2428
+          "food",
+          0.1078
         ]
       ],
       "duration_ms": 700,
-      "sha256": "c584e85dcd1d83d98b6aaea28dd351bd8fc8711cad2cb8d28728e2986494b588"
+      "sha256": "b1edbd9fcfee756d2208e3619ff26098ba4915fa1df7b38110c3479d374155f9"
     },
     {
       "id": "want",
@@ -3319,23 +3319,23 @@
         }
       },
       "style": [
-        0.1788,
-        -0.5805,
-        0.1201,
-        0.2373
+        0.2665,
+        0.2173,
+        0.2789,
+        0.1005
       ],
       "chorus": [
         [
-          "remain",
-          0.4212
-        ],
-        [
-          "end",
-          0.3907
+          "hurt",
+          0.491
         ],
         [
           "relate",
-          0.1881
+          0.3062
+        ],
+        [
+          "oppose",
+          0.2028
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -3459,27 +3459,27 @@
         }
       },
       "style": [
-        0.6177,
-        -1,
-        0.1604,
-        -0.525
+        -0.3392,
+        0.576,
+        0.3283,
+        0.2091
       ],
       "chorus": [
         [
           "think",
-          0.6675
+          0.5619
         ],
         [
-          "want",
-          0.1984
+          "end",
+          0.3198
         ],
         [
-          "observe",
-          0.1341
+          "break",
+          0.1183
         ]
       ],
       "duration_ms": 700,
-      "sha256": "0f737f9ecd71e58cfadb5732e8596904dd657acdb160be425625a87e55180c13"
+      "sha256": "8a9dd17680af2979d4403283a11f5b2c6cd294cdba6c5f6b6c39cc7a1d23b60e"
     },
     {
       "id": "give",
@@ -3600,28 +3600,28 @@
         }
       },
       "style": [
-        0.5499,
-        0.5809,
-        0.1172,
-        0.1817
+        0.3695,
+        0.6177,
+        -0.1209,
+        0.2077
       ],
       "chorus": [
         [
           "take",
-          0.4977
-        ],
-        [
-          "close",
-          0.2719
+          0.4616
         ],
         [
           "care",
-          0.2304
+          0.3037
+        ],
+        [
+          "choose",
+          0.2347
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
       "duration_ms": 700,
-      "sha256": "85a70b374b57b6be1aae992d0476d5a897bfb1b0baeaefbd553bf9fb87779f07"
+      "sha256": "11b085d5cfa154928fa191ded0e0029602c968357177467b17c710dac2663766"
     },
     {
       "id": "take",
@@ -3742,23 +3742,23 @@
         }
       },
       "style": [
-        0.5225,
-        0.4949,
-        0.1913,
-        0.1138
+        0.3385,
+        0.6041,
+        -0.1105,
+        0.0394
       ],
       "chorus": [
         [
           "give",
-          0.5009
+          0.4132
         ],
         [
-          "close",
-          0.2887
+          "choose",
+          0.3089
         ],
         [
-          "oppose",
-          0.2104
+          "observe",
+          0.278
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -3883,23 +3883,23 @@
         }
       },
       "style": [
-        0.131,
-        0.1193,
-        0.2151,
-        0.5228
+        0.3346,
+        0.1867,
+        0.0784,
+        0.035
       ],
       "chorus": [
         [
-          "close",
-          0.4561
-        ],
-        [
-          "oppose",
-          0.2855
-        ],
-        [
           "relate",
-          0.2584
+          0.3472
+        ],
+        [
+          "speak",
+          0.2685
+        ],
+        [
+          "want",
+          0.3843
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -4023,23 +4023,23 @@
         }
       },
       "style": [
-        0.4779,
-        -0.1309,
-        -0.0912,
-        0.2986
+        0.0236,
+        0.516,
+        0.1078,
+        -0.1138
       ],
       "chorus": [
         [
+          "observe",
+          0.3493
+        ],
+        [
+          "open",
+          0.3464
+        ],
+        [
           "break",
-          0.4335
-        ],
-        [
-          "relate",
-          0.3081
-        ],
-        [
-          "remain",
-          0.2583
+          0.3043
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -4164,23 +4164,23 @@
         }
       },
       "style": [
-        0.3296,
-        0.4627,
-        -0.1423,
-        0.1208
+        0.3612,
+        0.3938,
+        -0.1209,
+        0.2389
       ],
       "chorus": [
         [
-          "give",
-          0.3645
+          "eat",
+          0.4522
         ],
         [
-          "take",
-          0.3367
+          "rest",
+          0.3421
         ],
         [
-          "break",
-          0.2988
+          "oppose",
+          0.2057
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -4306,23 +4306,23 @@
         }
       },
       "style": [
-        0.3323,
-        0.4525,
-        -0.6179,
-        0.0622
+        0.2475,
+        0.4074,
+        -0.2108,
+        0.2235
       ],
       "chorus": [
         [
           "rest",
-          0.5329
+          0.4688
         ],
         [
           "care",
-          0.2247
+          0.3556
         ],
         [
-          "move",
-          0.2424
+          "give",
+          0.1756
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -4447,23 +4447,23 @@
         }
       },
       "style": [
-        0.6067,
-        0.2145,
-        0.4657,
-        -0.3199
+        0.1804,
+        0.6714,
+        -0.1638,
+        0.0827
       ],
       "chorus": [
         [
-          "observe",
-          0.473
+          "listen",
+          0.4436
         ],
         [
-          "speak",
-          0.3008
+          "break",
+          0.3203
         ],
         [
-          "open",
-          0.2262
+          "take",
+          0.2361
         ]
       ],
       "duration_ms": 700,
@@ -4587,23 +4587,23 @@
         }
       },
       "style": [
-        0.3507,
-        0.165,
-        0.2116,
-        0.0608
+        0.3383,
+        0.4018,
+        0.0641,
+        0.1397
       ],
       "chorus": [
         [
-          "relate",
-          0.4193
-        ],
-        [
           "speak",
-          0.3924
+          0.4289
         ],
         [
-          "take",
-          0.1883
+          "relate",
+          0.3399
+        ],
+        [
+          "move",
+          0.2312
         ]
       ],
       "duration_ms": 700,
@@ -4728,27 +4728,1865 @@
         }
       },
       "style": [
-        0.2726,
-        -0.2597,
-        -0.8256,
-        -0.3256
+        0.0023,
+        0.2395,
+        0.0827,
+        0.5574
       ],
       "chorus": [
         [
-          "move",
-          0.405
+          "think",
+          0.6344
         ],
         [
-          "grow",
-          0.3924
+          "move",
+          0.1782
         ],
         [
           "rest",
-          0.2026
+          0.1874
         ]
       ],
       "duration_ms": 700,
       "sha256": "744441532b14b2af562c4d195df1e638a5595d63859e61c2a4e22d0174183ab3"
+    },
+    {
+      "id": "happen",
+      "sym": "⌁",
+      "class": "process",
+      "gloss": [
+        "happen",
+        "occur"
+      ],
+      "note": "G3",
+      "file": "roots/happen.wav",
+      "status": "generated",
+      "space": {
+        "type": "at",
+        "pan": 0.4
+      },
+      "prompt": "a sound that happens, occurs: a high tone held throughout; a middle tone held throughout, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 87284,
+          "duration_ms": 700,
+          "f0_raw_hz": 985.043,
+          "clarity": 0.946,
+          "f0_folded_hz": 246.261
+        },
+        {
+          "seed": 95203,
+          "duration_ms": 700,
+          "f0_raw_hz": 976.489,
+          "clarity": 0.967,
+          "f0_folded_hz": 244.122
+        },
+        {
+          "seed": 3123,
+          "duration_ms": 700,
+          "f0_raw_hz": 987.961,
+          "clarity": 0.935,
+          "f0_folded_hz": 246.99
+        },
+        {
+          "seed": 11042,
+          "duration_ms": 700,
+          "f0_raw_hz": 638.597,
+          "clarity": 0.71,
+          "f0_folded_hz": 159.649
+        }
+      ],
+      "prompt_full": "a sound that happens, occurs: a high tone held throughout; a middle tone held throughout, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 11042,
+      "pick": 3,
+      "f0_hz": 161.518,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "c3c02078ec16daec911acf4fc2c0ab6ed7d5351c3373b6573ca77e7f91c8be08",
+        "legibility": {
+          "floor": -0.086,
+          "ceiling": 0.707,
+          "result": 0.562,
+          "retained": 0.817
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.582,
+            "retained": 0.842
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.562,
+            "retained": 0.817
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            6737,
+            7312
+          ],
+          [
+            5460,
+            6035
+          ],
+          [
+            4183,
+            4758
+          ],
+          [
+            2906,
+            3480
+          ],
+          [
+            1628,
+            2203
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "c3c02078ec16daec911acf4fc2c0ab6ed7d5351c3373b6573ca77e7f91c8be08",
+        "legibility": {
+          "engraved": 0.57,
+          "painted": 0.703
+        }
+      },
+      "style": [
+        0.0911,
+        0.473,
+        -0.2028,
+        -0.384
+      ],
+      "chorus": [
+        [
+          "close",
+          0.3735
+        ],
+        [
+          "remain",
+          0.3399
+        ],
+        [
+          "make",
+          0.2866
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "2ec27028e610c8d866ea24bb031ca820bbdc1d2950e2df2faee32da788817124"
+    },
+    {
+      "id": "live",
+      "sym": "≬",
+      "class": "process",
+      "gloss": [
+        "live",
+        "dwell"
+      ],
+      "note": "A3",
+      "file": "roots/live.wav",
+      "status": "generated",
+      "space": {
+        "type": "orbit",
+        "hz": 0.3,
+        "depth": 0.4
+      },
+      "prompt": "a sound that lives, dwells: a high tone held throughout; an upper tone early, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 76546,
+          "duration_ms": 700,
+          "f0_raw_hz": 250.135,
+          "clarity": 0.778,
+          "f0_folded_hz": 250.135
+        },
+        {
+          "seed": 84465,
+          "duration_ms": 700,
+          "f0_raw_hz": 1080.477,
+          "clarity": 0.757,
+          "f0_folded_hz": 270.119
+        },
+        {
+          "seed": 92384,
+          "duration_ms": 700,
+          "f0_raw_hz": 657.512,
+          "clarity": 0.978,
+          "f0_folded_hz": 164.378
+        },
+        {
+          "seed": 304,
+          "duration_ms": 700,
+          "f0_raw_hz": 625.933,
+          "clarity": 0.946,
+          "f0_folded_hz": 156.483
+        }
+      ],
+      "prompt_full": "a sound that lives, dwells: a high tone held throughout; an upper tone early, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 92384,
+      "pick": 2,
+      "f0_hz": 164.378,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "9f5f33afe1180b5eebb42418d4b3402119aa854132592d0a1fab69dc879c8f3b",
+        "legibility": {
+          "floor": -0.223,
+          "ceiling": 0.563,
+          "result": 0.413,
+          "retained": 0.808
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.427,
+            "retained": 0.826
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.413,
+            "retained": 0.808
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            6937,
+            7529
+          ],
+          [
+            5622,
+            6213
+          ],
+          [
+            4307,
+            4898
+          ],
+          [
+            2992,
+            3583
+          ],
+          [
+            1677,
+            2268
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "9f5f33afe1180b5eebb42418d4b3402119aa854132592d0a1fab69dc879c8f3b",
+        "legibility": {
+          "engraved": 0.711,
+          "painted": 0.606
+        }
+      },
+      "style": [
+        -0.0294,
+        -0.0521,
+        0.401,
+        -0.5836
+      ],
+      "chorus": [
+        [
+          "other",
+          0.4205
+        ],
+        [
+          "true",
+          0.3531
+        ],
+        [
+          "heat",
+          0.2264
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "abb2e87d9e91eafab638c6dc7ba52ce5764170cedea72bb70d44dadf3843dfc6"
+    },
+    {
+      "id": "good",
+      "sym": "⩓",
+      "class": "process",
+      "gloss": [
+        "good",
+        "fine"
+      ],
+      "note": "G4",
+      "gloss_kind": "state",
+      "file": "roots/good.wav",
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "prompt": "a sound that is good, fine: a high tone held throughout; an upper tone late, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 50222,
+          "duration_ms": 700,
+          "f0_raw_hz": 209.428,
+          "clarity": 0.844,
+          "f0_folded_hz": 418.855
+        },
+        {
+          "seed": 58141,
+          "duration_ms": 700,
+          "f0_raw_hz": 939.35,
+          "clarity": 0.485,
+          "f0_folded_hz": 469.675
+        },
+        {
+          "seed": 66060,
+          "duration_ms": 700,
+          "f0_raw_hz": 1215.19,
+          "clarity": 0.917,
+          "f0_folded_hz": 303.797
+        },
+        {
+          "seed": 73979,
+          "duration_ms": 700,
+          "f0_raw_hz": 1215.19,
+          "clarity": 0.944,
+          "f0_folded_hz": 303.797
+        }
+      ],
+      "prompt_full": "a sound that is good, fine: a high tone held throughout; an upper tone late, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 66060,
+      "pick": 2,
+      "f0_hz": 303.797,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "7087c48cdd3c1bd96bbbad9c50a5dc6a6990a60bb720101958beaf7c1fe816c8",
+        "legibility": {
+          "floor": -0.131,
+          "ceiling": 0.519,
+          "result": 0.401,
+          "retained": 0.818
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.429,
+            "retained": 0.862
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.401,
+            "retained": 0.818
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            12820,
+            13914
+          ],
+          [
+            10390,
+            11484
+          ],
+          [
+            7959,
+            9053
+          ],
+          [
+            5529,
+            6623
+          ],
+          [
+            3099,
+            4192
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "7087c48cdd3c1bd96bbbad9c50a5dc6a6990a60bb720101958beaf7c1fe816c8",
+        "legibility": {
+          "engraved": -0.028,
+          "painted": 0.577
+        }
+      },
+      "style": [
+        -0.5278,
+        -0.233,
+        0.67,
+        0.271
+      ],
+      "chorus": [
+        [
+          "bad",
+          0.4129
+        ],
+        [
+          "true",
+          0.2937
+        ],
+        [
+          "part",
+          0.2934
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "357c7ef65461dd7da4752d181824df97a5b631862b583c25801acf32e62826f7"
+    },
+    {
+      "id": "bad",
+      "sym": "⩔",
+      "class": "process",
+      "gloss": [
+        "bad",
+        "wrong"
+      ],
+      "note": "E3",
+      "gloss_kind": "state",
+      "file": "roots/bad.wav",
+      "status": "generated",
+      "space": {
+        "type": "split",
+        "hz": 1000
+      },
+      "prompt": "a sound that is bad, wrong: a high tone held throughout; a lower tone early, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 45210,
+          "duration_ms": 700,
+          "f0_raw_hz": 969.935,
+          "clarity": 0.934,
+          "f0_folded_hz": 121.242
+        },
+        {
+          "seed": 53129,
+          "duration_ms": 700,
+          "f0_raw_hz": 1109.778,
+          "clarity": 0.925,
+          "f0_folded_hz": 138.722
+        },
+        {
+          "seed": 61048,
+          "duration_ms": 700,
+          "f0_raw_hz": 629.56,
+          "clarity": 0.932,
+          "f0_folded_hz": 157.39
+        },
+        {
+          "seed": 68967,
+          "duration_ms": 700,
+          "f0_raw_hz": 335.452,
+          "clarity": 0.862,
+          "f0_folded_hz": 167.726
+        }
+      ],
+      "prompt_full": "a sound that is bad, wrong: a high tone held throughout; a lower tone early, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 68967,
+      "pick": 3,
+      "f0_hz": 167.726,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "795ecfceb2f0d206cb4be439ce8cf4edeb47d94f57cfaaf7f28f153a85db3d1b",
+        "legibility": {
+          "floor": -0.041,
+          "ceiling": 0.625,
+          "result": 0.532,
+          "retained": 0.861
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.55,
+            "retained": 0.887
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.532,
+            "retained": 0.861
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            3539,
+            3841
+          ],
+          [
+            2868,
+            3170
+          ],
+          [
+            2197,
+            2499
+          ],
+          [
+            1526,
+            1828
+          ],
+          [
+            855,
+            1157
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "795ecfceb2f0d206cb4be439ce8cf4edeb47d94f57cfaaf7f28f153a85db3d1b",
+        "legibility": {
+          "engraved": 0.704,
+          "painted": 0.673
+        }
+      },
+      "style": [
+        -0.267,
+        -0.0939,
+        1,
+        -0.0757
+      ],
+      "chorus": [
+        [
+          "true",
+          0.5231
+        ],
+        [
+          "good",
+          0.3084
+        ],
+        [
+          "other",
+          0.1685
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "3ebbbcb7a8a22da40b9698abcd642a743e33f60e404a29c82db6305663ad3121"
+    },
+    {
+      "id": "big",
+      "sym": "▰",
+      "class": "process",
+      "gloss": [
+        "big",
+        "large"
+      ],
+      "note": "D3",
+      "gloss_kind": "state",
+      "file": "roots/big.wav",
+      "status": "generated",
+      "space": {
+        "type": "wide",
+        "ms": 20
+      },
+      "prompt": "a sound that is big, large: a high tone held throughout; an upper tone at the start and again at the end, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 13923,
+          "duration_ms": 700,
+          "f0_raw_hz": 976.707,
+          "clarity": 0.973,
+          "f0_folded_hz": 122.088
+        },
+        {
+          "seed": 21842,
+          "duration_ms": 700,
+          "f0_raw_hz": 1167.604,
+          "clarity": 0.951,
+          "f0_folded_hz": 145.95
+        },
+        {
+          "seed": 29761,
+          "duration_ms": 700,
+          "f0_raw_hz": 1106.656,
+          "clarity": 0.93,
+          "f0_folded_hz": 138.332
+        },
+        {
+          "seed": 37680,
+          "duration_ms": 700,
+          "f0_raw_hz": 1071.158,
+          "clarity": 0.906,
+          "f0_folded_hz": 133.895
+        }
+      ],
+      "prompt_full": "a sound that is big, large: a high tone held throughout; an upper tone at the start and again at the end, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 29761,
+      "pick": 2,
+      "f0_hz": 127.407,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "3aa96fc1c3f4639dd892bba7660a5524b9b0bc7f5668c499b6f4a7e9527754fe",
+        "legibility": {
+          "floor": -0.194,
+          "ceiling": 0.528,
+          "result": 0.319,
+          "retained": 0.71
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.352,
+            "retained": 0.756
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.319,
+            "retained": 0.71
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            11675,
+            12671
+          ],
+          [
+            9462,
+            10458
+          ],
+          [
+            7249,
+            8245
+          ],
+          [
+            5035,
+            6031
+          ],
+          [
+            2822,
+            3818
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "3aa96fc1c3f4639dd892bba7660a5524b9b0bc7f5668c499b6f4a7e9527754fe",
+        "legibility": {
+          "engraved": -0.157,
+          "painted": 0.496
+        }
+      },
+      "style": [
+        -0.6213,
+        -0.4368,
+        0.169,
+        0.748
+      ],
+      "chorus": [
+        [
+          "small",
+          0.4326
+        ],
+        [
+          "part",
+          0.3616
+        ],
+        [
+          "good",
+          0.2058
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "61d746d67f41cd6fa7328a556fa6130960757bcafb54c5adbbe7fc01fec1a6ce"
+    },
+    {
+      "id": "small",
+      "sym": "▱",
+      "class": "process",
+      "gloss": [
+        "small",
+        "little"
+      ],
+      "note": "E4",
+      "gloss_kind": "state",
+      "file": "roots/small.wav",
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "prompt": "a sound that is small, little: a high tone held throughout; an upper tone brief, in the middle, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 43960,
+          "duration_ms": 511,
+          "f0_raw_hz": 949.706,
+          "clarity": 0.508,
+          "f0_folded_hz": 237.427
+        },
+        {
+          "seed": 51879,
+          "duration_ms": 699,
+          "f0_raw_hz": 1131.864,
+          "clarity": 0.869,
+          "f0_folded_hz": 282.966
+        },
+        {
+          "seed": 59798,
+          "duration_ms": 700,
+          "f0_raw_hz": 976.541,
+          "clarity": 0.883,
+          "f0_folded_hz": 244.135
+        },
+        {
+          "seed": 67717,
+          "duration_ms": 526,
+          "f0_raw_hz": 944.892,
+          "clarity": 0.839,
+          "f0_folded_hz": 236.223
+        }
+      ],
+      "prompt_full": "a sound that is small, little: a high tone held throughout; an upper tone brief, in the middle, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 51879,
+      "pick": 1,
+      "f0_hz": 264.259,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "e8287b836cf864f51cce7057d84da60f812a799d34ad3495be0f14a782c8e00f",
+        "legibility": {
+          "floor": -0.09,
+          "ceiling": 0.447,
+          "result": 0.361,
+          "retained": 0.839
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.372,
+            "retained": 0.861
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.361,
+            "retained": 0.839
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            11941,
+            12960
+          ],
+          [
+            9677,
+            10696
+          ],
+          [
+            7414,
+            8432
+          ],
+          [
+            5150,
+            6169
+          ],
+          [
+            2886,
+            3905
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "e8287b836cf864f51cce7057d84da60f812a799d34ad3495be0f14a782c8e00f",
+        "legibility": {
+          "engraved": 0.061,
+          "painted": 0.539
+        }
+      },
+      "style": [
+        -0.8352,
+        -0.5703,
+        -0.1631,
+        0.9138
+      ],
+      "chorus": [
+        [
+          "big",
+          0.4989
+        ],
+        [
+          "part",
+          0.3084
+        ],
+        [
+          "kind",
+          0.1928
+        ]
+      ],
+      "duration_ms": 699,
+      "sha256": "f8c2f5bcc59d1d55a5c2562b27855b108844c561d21fd29685bddadae767796e"
+    },
+    {
+      "id": "true",
+      "sym": "⊨",
+      "class": "process",
+      "gloss": [
+        "true",
+        "correct"
+      ],
+      "note": "A4",
+      "gloss_kind": "state",
+      "file": "roots/true.wav",
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "prompt": "a sound that is true, correct: a high tone held throughout; a middle tone late, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 28656,
+          "duration_ms": 700,
+          "f0_raw_hz": 1023.144,
+          "clarity": 0.857,
+          "f0_folded_hz": 511.572
+        },
+        {
+          "seed": 36575,
+          "duration_ms": 700,
+          "f0_raw_hz": 1062.281,
+          "clarity": 0.914,
+          "f0_folded_hz": 531.141
+        },
+        {
+          "seed": 44494,
+          "duration_ms": 700,
+          "f0_raw_hz": 683.773,
+          "clarity": 0.762,
+          "f0_folded_hz": 341.887
+        },
+        {
+          "seed": 52413,
+          "duration_ms": 700,
+          "f0_raw_hz": 1070.213,
+          "clarity": 0.91,
+          "f0_folded_hz": 535.106
+        }
+      ],
+      "prompt_full": "a sound that is true, correct: a high tone held throughout; a middle tone late, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 28656,
+      "pick": 0,
+      "f0_hz": 526.721,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "c1ad78feb321e436efb8ee728dbd3ad4642d79aac5b56559a9949a7c93fa8913",
+        "legibility": {
+          "floor": 0.128,
+          "ceiling": 0.52,
+          "result": 0.382,
+          "retained": 0.65
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.408,
+            "retained": 0.714
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.382,
+            "retained": 0.65
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            10794,
+            11715
+          ],
+          [
+            8748,
+            9669
+          ],
+          [
+            6702,
+            7622
+          ],
+          [
+            4655,
+            5576
+          ],
+          [
+            2609,
+            3530
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "c1ad78feb321e436efb8ee728dbd3ad4642d79aac5b56559a9949a7c93fa8913",
+        "legibility": {
+          "engraved": 0.469,
+          "painted": 0.596
+        }
+      },
+      "style": [
+        -0.0975,
+        -0.1821,
+        0.8991,
+        -0.1824
+      ],
+      "chorus": [
+        [
+          "bad",
+          0.5303
+        ],
+        [
+          "other",
+          0.3174
+        ],
+        [
+          "heat",
+          0.1523
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "81d5712408ab12ee1154f2e12c428c99600a85e02f185e5947fa95792bb6be4a"
+    },
+    {
+      "id": "above",
+      "sym": "⌃",
+      "class": "process",
+      "gloss": [
+        "above",
+        "over"
+      ],
+      "note": "A4",
+      "gloss_kind": "state",
+      "file": "roots/above.wav",
+      "status": "generated",
+      "space": {
+        "type": "wide",
+        "ms": 16
+      },
+      "prompt": "a sound that is above, over: a high tone held throughout; an upper tone held throughout, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 69018,
+          "duration_ms": 700,
+          "f0_raw_hz": 1067.296,
+          "clarity": 0.849,
+          "f0_folded_hz": 533.648
+        },
+        {
+          "seed": 76937,
+          "duration_ms": 700,
+          "f0_raw_hz": 1048.604,
+          "clarity": 0.923,
+          "f0_folded_hz": 524.302
+        },
+        {
+          "seed": 84856,
+          "duration_ms": 700,
+          "f0_raw_hz": 1021.045,
+          "clarity": 0.829,
+          "f0_folded_hz": 510.523
+        },
+        {
+          "seed": 92775,
+          "duration_ms": 700,
+          "f0_raw_hz": 1020.932,
+          "clarity": 0.934,
+          "f0_folded_hz": 510.466
+        }
+      ],
+      "prompt_full": "a sound that is above, over: a high tone held throughout; an upper tone held throughout, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 69018,
+      "pick": 0,
+      "f0_hz": 525.593,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "2e68ad003870f3d67266322e7602260214670523387b1178cf8420efe3942eb6",
+        "legibility": {
+          "floor": -0.178,
+          "ceiling": 0.588,
+          "result": 0.303,
+          "retained": 0.628
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.34,
+            "retained": 0.677
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.303,
+            "retained": 0.628
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            11260,
+            12221
+          ],
+          [
+            9125,
+            10086
+          ],
+          [
+            6991,
+            7951
+          ],
+          [
+            4856,
+            5817
+          ],
+          [
+            2722,
+            3682
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "2e68ad003870f3d67266322e7602260214670523387b1178cf8420efe3942eb6",
+        "legibility": {
+          "engraved": 0.095,
+          "painted": 0.501
+        }
+      },
+      "style": [
+        -0.4328,
+        0.2236,
+        -0.1235,
+        -0.7854
+      ],
+      "chorus": [
+        [
+          "inside",
+          0.4273
+        ],
+        [
+          "below",
+          0.4145
+        ],
+        [
+          "far",
+          0.1582
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "20138a80aee62d720c041b18972aa304b90f07f5dfe8dcf0f50fd8d5082a1780"
+    },
+    {
+      "id": "below",
+      "sym": "⌄",
+      "class": "process",
+      "gloss": [
+        "below",
+        "under"
+      ],
+      "note": "C3",
+      "gloss_kind": "state",
+      "file": "roots/below.wav",
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "prompt": "a sound that is below, under: a high tone held throughout; a lower tone held throughout, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 86967,
+          "duration_ms": 700,
+          "f0_raw_hz": 236.33,
+          "clarity": 0.889,
+          "f0_folded_hz": 118.165
+        },
+        {
+          "seed": 94886,
+          "duration_ms": 700,
+          "f0_raw_hz": 252.967,
+          "clarity": 0.362,
+          "f0_folded_hz": 126.483
+        },
+        {
+          "seed": 2806,
+          "duration_ms": 700,
+          "f0_raw_hz": 236.523,
+          "clarity": 0.4,
+          "f0_folded_hz": 118.261
+        },
+        {
+          "seed": 10725,
+          "duration_ms": 700,
+          "f0_raw_hz": 245.004,
+          "clarity": 0.778,
+          "f0_folded_hz": 122.502
+        }
+      ],
+      "prompt_full": "a sound that is below, under: a high tone held throughout; a lower tone held throughout, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 10725,
+      "pick": 3,
+      "f0_hz": 122.502,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "9d7510a055c9d1719facbdbeb2c08acc767d52210187fd33e2d6356627eb5873",
+        "legibility": {
+          "floor": -0.093,
+          "ceiling": 0.879,
+          "result": 0.612,
+          "retained": 0.726
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.627,
+            "retained": 0.741
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.612,
+            "retained": 0.726
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            2585,
+            2805
+          ],
+          [
+            2095,
+            2315
+          ],
+          [
+            1605,
+            1825
+          ],
+          [
+            1115,
+            1335
+          ],
+          [
+            625,
+            845
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "9d7510a055c9d1719facbdbeb2c08acc767d52210187fd33e2d6356627eb5873",
+        "legibility": {
+          "engraved": 0.787,
+          "painted": 0.68
+        }
+      },
+      "style": [
+        -0.4199,
+        0.3098,
+        -0.2492,
+        -1
+      ],
+      "chorus": [
+        [
+          "above",
+          0.4941
+        ],
+        [
+          "inside",
+          0.4475
+        ],
+        [
+          "happen",
+          0.0584
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "cd819fd139d66ceb565d456043284394c717eddc35b359896d66bfc146402804"
+    },
+    {
+      "id": "near",
+      "sym": "⊶",
+      "class": "process",
+      "gloss": [
+        "near",
+        "close"
+      ],
+      "note": "G4",
+      "gloss_kind": "state",
+      "file": "roots/near.wav",
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "prompt": "a sound that is near, close: a high tone held throughout; a middle tone early, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 47931,
+          "duration_ms": 700,
+          "f0_raw_hz": 629.908,
+          "clarity": 0.956,
+          "f0_folded_hz": 314.954
+        },
+        {
+          "seed": 55850,
+          "duration_ms": 700,
+          "f0_raw_hz": 1021.182,
+          "clarity": 0.919,
+          "f0_folded_hz": 510.591
+        },
+        {
+          "seed": 63769,
+          "duration_ms": 700,
+          "f0_raw_hz": 1016.846,
+          "clarity": 0.914,
+          "f0_folded_hz": 508.423
+        },
+        {
+          "seed": 71688,
+          "duration_ms": 700,
+          "f0_raw_hz": 992.419,
+          "clarity": 0.863,
+          "f0_folded_hz": 496.209
+        }
+      ],
+      "prompt_full": "a sound that is near, close: a high tone held throughout; a middle tone early, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 55850,
+      "pick": 1,
+      "f0_hz": 511.233,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "0049abce381abf878ad45d3e34442c4df707db1ecb14c8bc24ab547126187bce",
+        "legibility": {
+          "floor": -0.057,
+          "ceiling": 0.514,
+          "result": 0.366,
+          "retained": 0.74
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.397,
+            "retained": 0.796
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.366,
+            "retained": 0.74
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            10773,
+            11693
+          ],
+          [
+            8731,
+            9650
+          ],
+          [
+            6689,
+            7608
+          ],
+          [
+            4646,
+            5565
+          ],
+          [
+            2604,
+            3523
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "0049abce381abf878ad45d3e34442c4df707db1ecb14c8bc24ab547126187bce",
+        "legibility": {
+          "engraved": 0.356,
+          "painted": 0.552
+        }
+      },
+      "style": [
+        -1,
+        0.2692,
+        -0.3464,
+        0.1098
+      ],
+      "chorus": [
+        [
+          "touch",
+          0.4546
+        ],
+        [
+          "far",
+          0.3789
+        ],
+        [
+          "kind",
+          0.1665
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "9099b223c237f0f9caa3b59b8a57b23032e27cba58a8a3ea9d1c6c596dae06fe"
+    },
+    {
+      "id": "far",
+      "sym": "⊷",
+      "class": "process",
+      "gloss": [
+        "far",
+        "distant"
+      ],
+      "note": "E3",
+      "gloss_kind": "state",
+      "file": "roots/far.wav",
+      "status": "generated",
+      "space": {
+        "type": "at",
+        "pan": 0.9
+      },
+      "prompt": "a sound that is far, distant: a high tone held throughout; a middle tone at the start and again at the end, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 7878,
+          "duration_ms": 700,
+          "f0_raw_hz": 1001.607,
+          "clarity": 0.979,
+          "f0_folded_hz": 125.201
+        },
+        {
+          "seed": 15797,
+          "duration_ms": 700,
+          "f0_raw_hz": 627.107,
+          "clarity": 0.985,
+          "f0_folded_hz": 156.777
+        },
+        {
+          "seed": 23716,
+          "duration_ms": 700,
+          "f0_raw_hz": 630.734,
+          "clarity": 0.976,
+          "f0_folded_hz": 157.683
+        },
+        {
+          "seed": 31635,
+          "duration_ms": 700,
+          "f0_raw_hz": 627.799,
+          "clarity": 0.966,
+          "f0_folded_hz": 156.95
+        }
+      ],
+      "prompt_full": "a sound that is far, distant: a high tone held throughout; a middle tone at the start and again at the end, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 23716,
+      "pick": 2,
+      "f0_hz": 157.683,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "c5a816b0269097a411749c79c1ab23139a7db1c26a9f79b7623e09aafa092234",
+        "legibility": {
+          "floor": -0.294,
+          "ceiling": 0.59,
+          "result": 0.294,
+          "retained": 0.665
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.346,
+            "retained": 0.723
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.294,
+            "retained": 0.665
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            6654,
+            7222
+          ],
+          [
+            5393,
+            5960
+          ],
+          [
+            4131,
+            4699
+          ],
+          [
+            2870,
+            3437
+          ],
+          [
+            1608,
+            2176
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "c5a816b0269097a411749c79c1ab23139a7db1c26a9f79b7623e09aafa092234",
+        "legibility": {
+          "engraved": 0.665,
+          "painted": 0.537
+        }
+      },
+      "style": [
+        -0.9103,
+        0.2881,
+        -0.0894,
+        -0.2719
+      ],
+      "chorus": [
+        [
+          "touch",
+          0.4255
+        ],
+        [
+          "near",
+          0.3722
+        ],
+        [
+          "inside",
+          0.2022
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "c37a594ec9f9b694a00e53ad194f40737f49aeb3d2d314a30904b88092b36326"
+    },
+    {
+      "id": "inside",
+      "sym": "◙",
+      "class": "process",
+      "gloss": [
+        "inside",
+        "within"
+      ],
+      "note": "C4",
+      "gloss_kind": "state",
+      "file": "roots/inside.wav",
+      "status": "generated",
+      "space": {
+        "type": "center"
+      },
+      "prompt": "a sound that is inside, within: a high tone held throughout; a middle tone brief, in the middle, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 54141,
+          "duration_ms": 700,
+          "f0_raw_hz": 1215.19,
+          "clarity": 0.778,
+          "f0_folded_hz": 303.797
+        },
+        {
+          "seed": 62060,
+          "duration_ms": 700,
+          "f0_raw_hz": 630.707,
+          "clarity": 0.957,
+          "f0_folded_hz": 315.354
+        },
+        {
+          "seed": 69979,
+          "duration_ms": 700,
+          "f0_raw_hz": 634.59,
+          "clarity": 0.957,
+          "f0_folded_hz": 317.295
+        },
+        {
+          "seed": 77898,
+          "duration_ms": 700,
+          "f0_raw_hz": 629.202,
+          "clarity": 0.961,
+          "f0_folded_hz": 314.601
+        }
+      ],
+      "prompt_full": "a sound that is inside, within: a high tone held throughout; a middle tone brief, in the middle, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 69979,
+      "pick": 2,
+      "f0_hz": 317.295,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "10ccd514aec9d3ba550bd600aacd9585c5ea0705cc6edca94ead344cb794ca42",
+        "legibility": {
+          "floor": -0.257,
+          "ceiling": 0.627,
+          "result": 0.399,
+          "retained": 0.741
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.436,
+            "retained": 0.784
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.399,
+            "retained": 0.741
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            6695,
+            7266
+          ],
+          [
+            5426,
+            5997
+          ],
+          [
+            4157,
+            4728
+          ],
+          [
+            2887,
+            3459
+          ],
+          [
+            1618,
+            2189
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "10ccd514aec9d3ba550bd600aacd9585c5ea0705cc6edca94ead344cb794ca42",
+        "legibility": {
+          "engraved": 0.604,
+          "painted": 0.593
+        }
+      },
+      "style": [
+        -0.5396,
+        0.1095,
+        -0.2485,
+        -0.7503
+      ],
+      "chorus": [
+        [
+          "above",
+          0.4384
+        ],
+        [
+          "below",
+          0.3852
+        ],
+        [
+          "far",
+          0.1765
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "721464ae881b0b108eaea5e3a5f85b5f49eb88c513666a6ad4fb08808b531c5c"
+    },
+    {
+      "id": "touch",
+      "sym": "⊺",
+      "class": "process",
+      "gloss": [
+        "touch",
+        "contact"
+      ],
+      "note": "D4",
+      "file": "roots/touch.wav",
+      "status": "generated",
+      "space": {
+        "type": "at",
+        "pan": -0.3
+      },
+      "prompt": "a sound that touches, contacts: a high tone held throughout; a lower tone late, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 39106,
+          "duration_ms": 700,
+          "f0_raw_hz": 1016.175,
+          "clarity": 0.956,
+          "f0_folded_hz": 254.044
+        },
+        {
+          "seed": 47025,
+          "duration_ms": 700,
+          "f0_raw_hz": 1174.699,
+          "clarity": 0.634,
+          "f0_folded_hz": 293.675
+        },
+        {
+          "seed": 54944,
+          "duration_ms": 700,
+          "f0_raw_hz": 1185.185,
+          "clarity": 0.638,
+          "f0_folded_hz": 296.296
+        },
+        {
+          "seed": 62863,
+          "duration_ms": 700,
+          "f0_raw_hz": 679.321,
+          "clarity": 0.928,
+          "f0_folded_hz": 339.661
+        }
+      ],
+      "prompt_full": "a sound that touches, contacts: a high tone held throughout; a lower tone late, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 62863,
+      "pick": 3,
+      "f0_hz": 214.635,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "d7806f273477e63e4159f832a38a80e7c01adb2a1aac623d46bb2e09e724f23a",
+        "legibility": {
+          "floor": -0.005,
+          "ceiling": 0.676,
+          "result": 0.509,
+          "retained": 0.755
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.541,
+            "retained": 0.802
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.509,
+            "retained": 0.755
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "harmonics 11,9,7,5,3",
+        "bands_hz": [
+          [
+            7167,
+            7778
+          ],
+          [
+            5808,
+            6420
+          ],
+          [
+            4450,
+            5061
+          ],
+          [
+            3091,
+            3702
+          ],
+          [
+            1732,
+            2344
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "d7806f273477e63e4159f832a38a80e7c01adb2a1aac623d46bb2e09e724f23a",
+        "legibility": {
+          "engraved": 0.54,
+          "painted": 0.662
+        }
+      },
+      "style": [
+        -0.6985,
+        0.2723,
+        -0.1856,
+        -0.0123
+      ],
+      "chorus": [
+        [
+          "far",
+          0.4113
+        ],
+        [
+          "near",
+          0.4317
+        ],
+        [
+          "know",
+          0.1569
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "f5b102d80a804dc1fa6d7e86c99bece1a6110bcb3dcdaa019a1dbd09c976de47"
     },
     {
       "id": "light",
@@ -4857,23 +6695,23 @@
         }
       ],
       "style": [
-        -0.5699,
-        -0.3014,
-        0.3966,
-        0.1005
+        0.236,
+        -0.594,
+        0.0571,
+        -0.044
       ],
       "chorus": [
         [
-          "person",
-          0.4545
+          "pattern",
+          0.5128
         ],
         [
-          "pattern",
-          0.327
+          "time",
+          0.3591
         ],
         [
           "place",
-          0.2185
+          0.1281
         ]
       ],
       "inscription": {
@@ -5091,23 +6929,23 @@
         }
       ],
       "style": [
-        -0.7784,
-        0.2648,
-        -0.2609,
-        0.132
+        0.2632,
+        -0.761,
+        -0.2341,
+        -0.1466
       ],
       "chorus": [
         [
-          "air",
-          0.4058
-        ],
-        [
-          "plant",
-          0.3116
+          "place",
+          0.4383
         ],
         [
           "animal",
-          0.2826
+          0.2474
+        ],
+        [
+          "air",
+          0.3143
         ]
       ],
       "inscription": {
@@ -5283,23 +7121,23 @@
         }
       ],
       "style": [
+        0.1477,
         -1,
-        0.3358,
-        -0.1371,
-        -0.3235
+        -0.4034,
+        -0.3484
       ],
       "chorus": [
         [
-          "plant",
-          0.4277
+          "body",
+          0.633
+        ],
+        [
+          "water",
+          0.2178
         ],
         [
           "animal",
-          0.2965
-        ],
-        [
-          "place",
-          0.2758
+          0.1491
         ]
       ],
       "inscription": {
@@ -5477,23 +7315,23 @@
         }
       ],
       "style": [
-        -0.5938,
-        -0.0479,
-        0.3315,
-        -0.5163
+        0.2952,
+        -0.6352,
+        -0.0986,
+        0.0756
       ],
       "chorus": [
         [
-          "place",
-          0.4353
+          "light",
+          0.4045
         ],
         [
-          "person",
-          0.3453
+          "food",
+          0.2697
         ],
         [
-          "body",
-          0.2193
+          "time",
+          0.3258
         ]
       ],
       "inscription": {
@@ -5575,7 +7413,7 @@
       "prompt": "the sound of body, vessel, device: a high tone brief, in the middle; a low tone held throughout, organic, alien, breathing",
       "seed": 19371,
       "file": "roots/body.wav",
-      "sha256": "9e43c3b54cba6e6f05db392dd731bb37a38a9e3c21b4c8494564220bebdd8842",
+      "sha256": "3d5f8d4777ee6ec81daf8f6a58ad87935fc40525e1273f6c7409d22c4187c95b",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -5670,23 +7508,23 @@
         }
       ],
       "style": [
-        -0.8308,
-        0.332,
-        0.6192,
-        -0.2764
+        0.2408,
+        -0.8473,
+        -0.1188,
+        -0.2606
       ],
       "chorus": [
         [
+          "water",
+          0.4974
+        ],
+        [
           "place",
-          0.4292
+          0.2616
         ],
         [
           "animal",
-          0.2791
-        ],
-        [
-          "pattern",
-          0.2917
+          0.2411
         ]
       ],
       "inscription": {
@@ -5767,7 +7605,7 @@
       "prompt": "the sound of time, duration: a high tone early; a lower tone late; a low tone held throughout, organic, alien, breathing",
       "seed": 68798,
       "file": "roots/time.wav",
-      "sha256": "ce0ea8882a3bb4bd4db898bf04b0e1e904ba7584405d9302884064436cbe7a9d",
+      "sha256": "f0e5af1702c13d48f4d15eac8d872ab32e20b035b662d674a5ccc9db12908f37",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -5864,23 +7702,23 @@
         }
       ],
       "style": [
-        -0.4371,
-        -0.391,
-        -0.2931,
-        -0.3051
+        0.1403,
+        -0.4691,
+        -0.1292,
+        0.1331
       ],
       "chorus": [
         [
-          "value",
-          0.4586
-        ],
-        [
-          "air",
-          0.2875
+          "food",
+          0.4168
         ],
         [
           "pattern",
-          0.254
+          0.3119
+        ],
+        [
+          "light",
+          0.2713
         ]
       ],
       "inscription": {
@@ -6057,23 +7895,23 @@
         }
       ],
       "style": [
-        -0.4276,
-        -0.8079,
-        0.9572,
-        0.4712
+        0.0328,
+        -0.479,
+        0.7292,
+        -0.4891
       ],
       "chorus": [
         [
-          "light",
-          0.5336
+          "true",
+          0.4002
         ],
         [
-          "person",
-          0.2173
+          "heat",
+          0.2638
         ],
         [
-          "want",
-          0.2491
+          "live",
+          0.336
         ]
       ],
       "inscription": {
@@ -6250,23 +8088,23 @@
         }
       },
       "style": [
-        -0.6389,
-        -0.2139,
-        0.695,
-        -0.3551
+        0.11,
+        -0.667,
+        0.1579,
+        -0.3213
       ],
       "chorus": [
         [
-          "pattern",
-          0.4027
-        ],
-        [
           "light",
-          0.3438
+          0.3646
         ],
         [
           "body",
-          0.2535
+          0.2358
+        ],
+        [
+          "heat",
+          0.3996
         ]
       ],
       "duration_ms": 700,
@@ -6381,23 +8219,23 @@
         }
       },
       "style": [
-        -0.6686,
-        -0.0022,
-        -0.4971,
-        0.0708
+        0.2077,
+        -0.6386,
+        -0.3032,
+        -0.1192
       ],
       "chorus": [
         [
-          "food",
-          0.4075
+          "place",
+          0.4971
         ],
         [
           "water",
-          0.3206
+          0.3623
         ],
         [
-          "value",
-          0.2718
+          "animal",
+          0.1405
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -6512,27 +8350,27 @@
         }
       },
       "style": [
-        -0.4812,
-        -0.4714,
-        -0.3767,
-        1
+        0.1597,
+        -0.4861,
+        0.3979,
+        -0.1057
       ],
       "chorus": [
         [
-          "value",
-          0.3255
+          "light",
+          0.3235
+        ],
+        [
+          "person",
+          0.3583
         ],
         [
           "feel",
-          0.4598
-        ],
-        [
-          "food",
-          0.2147
+          0.3182
         ]
       ],
       "duration_ms": 700,
-      "sha256": "c500ae343b7f8183a63909b0b7fc87c67f3abedf528bc37c9bdb4261ffef5bf5"
+      "sha256": "fdba82c3464dec6a725bc82618f2dc6f3a1c8d5bc238fdbe824acaa75a7f0248"
     },
     {
       "id": "food",
@@ -6641,28 +8479,28 @@
         }
       },
       "style": [
-        -0.5157,
-        0.0313,
-        -0.632,
-        0.2942
+        0.2108,
+        -0.5412,
+        -0.0373,
+        0.2648
       ],
       "chorus": [
         [
-          "air",
-          0.4453
+          "time",
+          0.3977
+        ],
+        [
+          "pattern",
+          0.2463
         ],
         [
           "value",
-          0.3199
-        ],
-        [
-          "water",
-          0.2348
+          0.356
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
       "duration_ms": 700,
-      "sha256": "788fd8f6a290ad4289dcbdf5ffe14b465c3293ec1a2c5df9514eb67496ab71e9"
+      "sha256": "7e9733c8be19bdcb1cec06570fc13562f64fb85f895a8c0a10f3fa8191ac1c6b"
     },
     {
       "id": "place",
@@ -6772,23 +8610,23 @@
         }
       },
       "style": [
-        -0.6907,
-        0.2116,
-        0.2518,
-        -0.4061
+        0.281,
+        -0.6933,
+        -0.2444,
+        -0.1047
       ],
       "chorus": [
         [
-          "pattern",
-          0.4454
+          "water",
+          0.406
         ],
         [
-          "body",
-          0.3302
+          "air",
+          0.3996
         ],
         [
-          "ground",
-          0.2244
+          "animal",
+          0.1944
         ]
       ],
       "duration_ms": 700,
@@ -6902,23 +8740,23 @@
         }
       },
       "style": [
-        -0.876,
-        0.599,
-        -0.0664,
-        -0.109
+        0.4275,
+        -0.8739,
+        -0.3338,
+        -0.0371
       ],
       "chorus": [
         [
           "animal",
-          0.4332
-        ],
-        [
-          "ground",
-          0.3313
+          0.6049
         ],
         [
           "water",
-          0.2355
+          0.1966
+        ],
+        [
+          "place",
+          0.1985
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -7033,23 +8871,23 @@
         }
       },
       "style": [
-        -0.4792,
-        -0.3363,
-        -0.3679,
-        0.2248
+        0.2534,
+        -0.5291,
+        0.1883,
+        0.3386
       ],
       "chorus": [
         [
-          "air",
-          0.315
+          "food",
+          0.3873
         ],
         [
-          "food",
-          0.3392
+          "feel",
+          0.4242
         ],
         [
           "time",
-          0.3457
+          0.1885
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
@@ -7165,28 +9003,422 @@
         }
       },
       "style": [
-        -0.8369,
-        0.5181,
-        0.1625,
-        -0.0089
+        0.3363,
+        -0.84,
+        -0.2388,
+        -0.0475
       ],
       "chorus": [
         [
           "plant",
-          0.4943
-        ],
-        [
-          "ground",
-          0.262
+          0.4476
         ],
         [
           "water",
-          0.2437
+          0.2988
+        ],
+        [
+          "place",
+          0.2535
         ]
       ],
       "pick_method": "pick_one: farthest from the other roots' base sounds",
       "duration_ms": 700,
-      "sha256": "874cd368d179b75157a44c75b7a3a276b5206936facf786c862e70968e2e97ef"
+      "sha256": "07d7ed9436fdb64c13ae694e83fe80d295f86d35b7a42a95a072672d27f83208"
+    },
+    {
+      "id": "side",
+      "sym": "◧",
+      "class": "entity",
+      "gloss": [
+        "side",
+        "edge"
+      ],
+      "file": "roots/side.wav",
+      "status": "generated",
+      "space": {
+        "type": "at",
+        "pan": -0.8
+      },
+      "prompt": "the sound of side, edge: a high tone at the start and again at the end; a lower tone held throughout; a low tone held throughout, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 93802,
+          "duration_ms": 700,
+          "early_energy": 35.722
+        },
+        {
+          "seed": 1722,
+          "duration_ms": 700,
+          "early_energy": 50.205
+        },
+        {
+          "seed": 9641,
+          "duration_ms": 700,
+          "early_energy": 236.607
+        },
+        {
+          "seed": 17560,
+          "duration_ms": 700,
+          "early_energy": 200.114
+        }
+      ],
+      "prompt_full": "the sound of side, edge: a high tone at the start and again at the end; a lower tone held throughout; a low tone held throughout, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 93802,
+      "pick": 0,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "dd1be549e122d5cc074be7d20b155df9238582cb25946d4b5b773e5eb79413d7",
+        "legibility": {
+          "floor": -0.043,
+          "ceiling": 0.669,
+          "result": 0.276,
+          "retained": 0.447
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.412,
+            "retained": 0.639
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.276,
+            "retained": 0.447
+          }
+        ]
+      },
+      "glyph_method": "painted",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "centroid bands, spacing 1.0 oct, half width 0.4 oct",
+        "bands_hz": [
+          [
+            8824,
+            15363
+          ],
+          [
+            4412,
+            7682
+          ],
+          [
+            2206,
+            3841
+          ],
+          [
+            1103,
+            1920
+          ],
+          [
+            551,
+            960
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "dd1be549e122d5cc074be7d20b155df9238582cb25946d4b5b773e5eb79413d7",
+        "legibility": {
+          "engraved": 0.177,
+          "painted": 0.467
+        }
+      },
+      "style": [
+        -0.4712,
+        -0.4451,
+        -0.4116,
+        -0.3752
+      ],
+      "chorus": [
+        [
+          "inside",
+          0.4839
+        ],
+        [
+          "kind",
+          0.4489
+        ],
+        [
+          "air",
+          0.0673
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "279deb0840ffe30251c204ca4ebcba8fed7e370aad875397e9f608037c08ef90"
+    },
+    {
+      "id": "part",
+      "sym": "⟓",
+      "class": "entity",
+      "gloss": [
+        "part",
+        "piece"
+      ],
+      "file": "roots/part.wav",
+      "status": "generated",
+      "space": {
+        "type": "split",
+        "hz": 1600
+      },
+      "prompt": "the sound of part, piece: a high tone early; an upper tone held throughout; a low tone held throughout, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 73830,
+          "duration_ms": 700,
+          "early_energy": 81.605
+        },
+        {
+          "seed": 81749,
+          "duration_ms": 700,
+          "early_energy": 51.488
+        },
+        {
+          "seed": 89668,
+          "duration_ms": 700,
+          "early_energy": 158.851
+        },
+        {
+          "seed": 97587,
+          "duration_ms": 700,
+          "early_energy": 61.002
+        }
+      ],
+      "prompt_full": "the sound of part, piece: a high tone early; an upper tone held throughout; a low tone held throughout, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 89668,
+      "pick": 2,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.2,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "a9d5dce9312dbb3b799b770cf1f03daab2e7864875758b51fbe44178d3279026",
+        "legibility": {
+          "floor": -0.176,
+          "ceiling": 0.599,
+          "result": 0.188,
+          "retained": 0.47
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.26,
+            "retained": 0.562
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.188,
+            "retained": 0.47
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "centroid bands, spacing 1.0 oct, half width 0.4 oct",
+        "bands_hz": [
+          [
+            8680,
+            15113
+          ],
+          [
+            4340,
+            7556
+          ],
+          [
+            2170,
+            3778
+          ],
+          [
+            1085,
+            1889
+          ],
+          [
+            542,
+            945
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "a9d5dce9312dbb3b799b770cf1f03daab2e7864875758b51fbe44178d3279026",
+        "legibility": {
+          "engraved": 0.547,
+          "painted": 0.389
+        }
+      },
+      "style": [
+        -0.6497,
+        -0.4259,
+        0.0164,
+        0.278
+      ],
+      "chorus": [
+        [
+          "big",
+          0.4376
+        ],
+        [
+          "kind",
+          0.3005
+        ],
+        [
+          "good",
+          0.262
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "2a201c6d594c74deb52ce79a9a3bc2bee940cca7eaed10365fd2e17d3942c74a"
+    },
+    {
+      "id": "kind",
+      "sym": "⌘",
+      "class": "entity",
+      "gloss": [
+        "kind",
+        "sort"
+      ],
+      "file": "roots/kind.wav",
+      "status": "generated",
+      "space": {
+        "type": "orbit",
+        "hz": 1,
+        "depth": 0.5
+      },
+      "prompt": "the sound of kind, sort: a high tone early; a middle tone held throughout; a low tone held throughout, organic, alien, breathing",
+      "candidates": [
+        {
+          "seed": 95398,
+          "duration_ms": 700,
+          "early_energy": 67.444
+        },
+        {
+          "seed": 3318,
+          "duration_ms": 700,
+          "early_energy": 297.362
+        },
+        {
+          "seed": 11237,
+          "duration_ms": 700,
+          "early_energy": 642.993
+        },
+        {
+          "seed": 19156,
+          "duration_ms": 700,
+          "early_energy": 559.216
+        }
+      ],
+      "prompt_full": "the sound of kind, sort: a high tone early; a middle tone held throughout; a low tone held throughout, organic, alien, breathing, isolated, one shot, dry, mono, no reverb, no music, no voice",
+      "generation_run": 4,
+      "seed": 11237,
+      "pick": 2,
+      "pick_method": "pick_one: farthest from the other roots' base sounds",
+      "inscription": {
+        "run": 5,
+        "noise": 0.15,
+        "seed": 4242,
+        "bars": "noise",
+        "band_hz": [
+          1000,
+          6000
+        ],
+        "glyph_gain": 1,
+        "base_sha256": "72c6a6badf1cb4be19a291d7a4894439c3f5b9fec3e802d67a514d67f8f50780",
+        "legibility": {
+          "floor": 0.38,
+          "ceiling": 0.771,
+          "result": 0.553,
+          "retained": 0.443
+        },
+        "tried": [
+          {
+            "noise": 0.15,
+            "legibility": 0.553,
+            "retained": 0.443
+          },
+          {
+            "noise": 0.2,
+            "legibility": 0.512,
+            "retained": 0.336
+          }
+        ]
+      },
+      "glyph_method": "engraved",
+      "engraving": {
+        "boost_db": 18,
+        "dip_db": -18,
+        "n_fft": 2048,
+        "hop": 256,
+        "levels": "centroid bands, spacing 1.0 oct, half width 0.4 oct",
+        "bands_hz": [
+          [
+            6154,
+            10715
+          ],
+          [
+            3077,
+            5357
+          ],
+          [
+            1538,
+            2679
+          ],
+          [
+            769,
+            1339
+          ],
+          [
+            385,
+            670
+          ]
+        ],
+        "time": "linear over the root's length",
+        "base_sha256": "72c6a6badf1cb4be19a291d7a4894439c3f5b9fec3e802d67a514d67f8f50780",
+        "legibility": {
+          "engraved": 0.731,
+          "painted": 0.677
+        }
+      },
+      "style": [
+        -0.3632,
+        -0.2421,
+        -0.5395,
+        0.3313
+      ],
+      "chorus": [
+        [
+          "part",
+          0.4717
+        ],
+        [
+          "grow",
+          0.4244
+        ],
+        [
+          "time",
+          0.1039
+        ]
+      ],
+      "duration_ms": 700,
+      "sha256": "968e831acb522c81c63e9a67f4dc4fbd7752ac428ec3087aa9b218254bb08aba"
     }
   ],
   "generation_runs": [
@@ -7418,18 +9650,18 @@
       "halo_consonance"
     ],
     "explained_variance": [
-      0.196,
-      0.0723,
-      0.0678,
-      0.054
+      0.1355,
+      0.1209,
+      0.0664,
+      0.0561
     ],
     "chorus_k": 3,
     "chorus_mix": 0.4
   },
   "glyph_methods": {
     "rule": "engraved unless engraved legibility < painted - 0.02",
-    "engraved": 13,
-    "painted": 27
+    "engraved": 20,
+    "painted": 36
   },
   "prompt_method": "tools/meaning_prompts.py: gloss + Strata glyph form + shared family phrase"
 }

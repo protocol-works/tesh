@@ -11,7 +11,9 @@ vocabulary:
   currents     a full-height spine with ticks to its left
   roles        bars on the two lowest levels only, narrow
   pronouns     a block in the lower zone (filled, open, half)
-  quantifiers  three bars (all) or an open frame (none), lower three levels
+  quantifiers  bars on the lower three levels (all, one, two, some, few,
+               many) or an open frame (none)
+  determiners  a stem over the lower three levels, marked beside it
   operators    upper zone only
   links        a spine with detached dots, or a double spine
   content      three squares on the baseline
@@ -90,6 +92,19 @@ ROOTS = {
     "choose": "F.C.L",
     "oppose": "FS..F",
     "play": "F.C.S",
+    "happen": "F.F..",
+    "live": "FL...",
+    "good": "FR...",
+    "bad": "F..L.",
+    "big": "FS...",
+    "small": "FC...",
+    "true": "F.R..",
+    "above": "FF...",
+    "below": "F..F.",
+    "near": "F.L..",
+    "far": "F.S..",
+    "inside": "F.C..",
+    "touch": "F..R.",
     # entities: level 0 partial, level 4 = F
     "light": "C.C.F",
     "water": "L.R.F",
@@ -106,6 +121,9 @@ ROOTS = {
     "plant": "C..CF",
     "value": "S.L.F",
     "animal": "R..LF",
+    "side": "S..FF",
+    "part": "LF..F",
+    "kind": "L.F.F",
 }
 
 # currents: spine plus ticks on these levels
@@ -128,7 +146,9 @@ ROLES = {
     "toward": "RF",
     "from": "LF",
     "between": "LR",
+    "about": "L.",
     "as": "RL",
+    "like": "RR",
     "witness": "F.",
 }
 
@@ -203,6 +223,12 @@ def build_glyphs(lexicon, grammar):
 
     q = {"all": [rect(0, level_y(k)[0], bw, level_y(k)[1]) for k in (2, 3, 4)]}
     q["none"] = frame(0, 0, bw, level_y(2)[1])
+    lvl = lambda k, x0=0, x1=bw: rect(x0, level_y(k)[0], x1, level_y(k)[1])  # noqa: E731
+    q["one"] = [lvl(4)]
+    q["two"] = [lvl(3), lvl(4)]
+    q["some"] = [lvl(3, 0, bw / 2), lvl(4)]
+    q["few"] = [lvl(4, 0, bw / 2)]
+    q["many"] = [lvl(k, x0, x1) for k in (2, 3, 4) for x0, x1 in ((0, 1.5 * G), (2.5 * G, bw))]
     for x in grammar["quantifiers"]:
         g[ord(x["sym"])] = (x["id"], "quantifier", q[x["id"]], bw)
 
@@ -211,9 +237,24 @@ def build_glyphs(lexicon, grammar):
     ops = {
         "not": [rect(0, b0, bw - T, t0), rect(bw - T, b1, bw, t0)],
         "return": [rect(0, b1, T, t0), rect(T, b0, bw, t0), rect(T, b1, bw, t1)],
+        "very": [rect(0, b0, bw, t0), rect(0, b1, bw, t1)],
+        "more": [rect(0, b0, bw, t0), rect(1.5 * G, b1, 2.5 * G, t1)],
+        "can": [rect(0, b0, bw / 2, t0), rect(0, b1, bw, t1)],
+        "maybe": [rect(0, b0, 1.5 * G, t0), rect(2.5 * G, b0, bw, t0), rect(1.5 * G, b1, 2.5 * G, t1)],
     }
     for o in grammar["ops"]:
         g[ord(o["sym"])] = (o["id"], "op", ops[o["id"]], bw)
+
+    # determiners: a stem over the lower three levels, marked beside it
+    stem = rect(0, 0, T, level_y(2)[1])
+    dw = 5 * G
+    dets = {
+        "this": [stem, rect(T + 60, level_y(2)[0], dw, level_y(2)[1])],
+        "same": [stem, rect(dw - T, 0, dw, level_y(2)[1])],
+        "else": [stem, rect(T + 60, 0, dw, level_y(4)[1])],
+    }
+    for d in grammar["determiners"]:
+        g[ord(d["sym"])] = (d["id"], "determiner", dets[d["id"]], dw)
 
     gap = 80
     spine = rect(0, 0, T, CAP)
@@ -223,6 +264,8 @@ def build_glyphs(lexicon, grammar):
         "cause": ([spine, dot(T + gap, 0)], 2 * T + gap),
         "so": ([spine, dot(T + gap, 4)], 2 * T + gap),
         "but": ([rect(T + gap, 0, 2 * T + gap, CAP), dot(0, 2), dot(2 * T + 2 * gap, 2)], 3 * T + 2 * gap),
+        "before": ([dot(0, 2), rect(T + gap, 0, 2 * T + gap, CAP)], 2 * T + gap),
+        "after": ([spine, dot(T + gap, 2)], 2 * T + gap),
     }
     for l in grammar["links"]:
         if l["id"] == "seq":
@@ -314,7 +357,7 @@ def build_font(glyphs, path_ttf, path_woff2):
 
 def specimen_svg(glyphs, cell=64, cols=10):
     s = cell / UPM * 0.9
-    items = sorted(glyphs.items(), key=lambda kv: ["root", "current", "role", "pronoun", "quantifier", "op", "link", "content"].index(kv[1][1]))
+    items = sorted(glyphs.items(), key=lambda kv: ["root", "current", "role", "pronoun", "quantifier", "determiner", "op", "link", "content"].index(kv[1][1]))
     rows = (len(items) + cols - 1) // cols
     W, H = cols * cell * 1.6, rows * cell * 1.6
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}">']

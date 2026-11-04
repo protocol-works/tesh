@@ -1,42 +1,40 @@
 {
  "blend": {
   "legibility": {
-   "observe": 0.27,
-   "listen": 0.365,
-   "make": 0.448,
-   "move": 0.168,
-   "grow": 0.245,
-   "body": 0.184,
-   "time": 0.346,
-   "other": 0.287
+   "observe": 0.264,
+   "listen": 0.334,
+   "make": 0.557,
+   "move": 0.188,
+   "grow": 0.189,
+   "body": 0.186,
+   "time": 0.369
   },
-  "legibility_mean": 0.289,
+  "legibility_mean": 0.298,
   "meaning": {
-   "procrustes_disparity": 0.5225,
+   "procrustes_disparity": 0.549,
    "procrustes_p": 0.0002,
-   "mantel_r": 0.6587,
+   "mantel_r": 0.5596,
    "mantel_p": 0.0002,
-   "mantel_p_within_class": 0.0002
+   "mantel_p_within_class": 0.0116
   }
  },
  "response": {
   "legibility": {
-   "observe": 0.488,
-   "listen": 0.606,
-   "make": 0.507,
-   "move": 0.405,
-   "grow": 0.508,
-   "body": 0.428,
-   "time": 0.643,
-   "other": 0.504
+   "observe": 0.453,
+   "listen": 0.511,
+   "make": 0.651,
+   "move": 0.445,
+   "grow": 0.418,
+   "body": 0.481,
+   "time": 0.627
   },
-  "legibility_mean": 0.511,
+  "legibility_mean": 0.512,
   "meaning": {
-   "procrustes_disparity": 0.7327,
-   "procrustes_p": 0.0092,
-   "mantel_r": 0.5498,
+   "procrustes_disparity": 0.7249,
+   "procrustes_p": 0.0112,
+   "mantel_r": 0.4177,
    "mantel_p": 0.0002,
-   "mantel_p_within_class": 0.0052
+   "mantel_p_within_class": 0.1632
   }
  }
 }

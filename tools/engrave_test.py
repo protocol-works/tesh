@@ -107,6 +107,11 @@ def energy_warp(x, frames):
     return lambda u: int(np.clip(np.searchsorted(e, u), 0, frames))
 
 
+def linear_time(frames):
+    """Glyph width over the root's length: x / advance maps onto frames."""
+    return lambda u: int(np.clip(round(u * frames), 0, frames))
+
+
 def glyph_rects(g, cap, bands, warp):
     """Rects as (frame0, frame1, f_lo, f_hi), from Strata geometry."""
     out = []

@@ -1,0 +1,465 @@
+{
+ "suffix": "isolated, one shot, dry, mono, no reverb, no music, no voice",
+ "roots": {
+  "relate": {
+   "sym": "⟷",
+   "prompt": "Relate-hold: call-between-answer, sound-through, dark-water-among.",
+   "candidates": [
+    {
+     "seed": 71360,
+     "clarity": 0.646
+    },
+    {
+     "seed": 79279,
+     "clarity": 0.701
+    },
+    {
+     "seed": 87198,
+     "clarity": 0.557
+    },
+    {
+     "seed": 95117,
+     "clarity": 0.773
+    }
+   ],
+   "pick": 3
+  },
+  "observe": {
+   "sym": "◎",
+   "prompt": "Attend-hold: sound-through, distance-toward, stillness-among.",
+   "candidates": [
+    {
+     "seed": 28301,
+     "clarity": 0.924
+    },
+    {
+     "seed": 36220,
+     "clarity": 0.938
+    },
+    {
+     "seed": 44139,
+     "clarity": 0.926
+    },
+    {
+     "seed": 52058,
+     "clarity": 0.942
+    }
+   ],
+   "pick": 3
+  },
+  "think": {
+   "sym": "⊛",
+   "prompt": "Model-go: sound-through, pattern-toward, pulse-with.",
+   "candidates": [
+    {
+     "seed": 89185,
+     "clarity": 0.527
+    },
+    {
+     "seed": 97104,
+     "clarity": 0.562
+    },
+    {
+     "seed": 5024,
+     "clarity": 0.811
+    },
+    {
+     "seed": 12943,
+     "clarity": 0.646
+    }
+   ],
+   "pick": 2
+  },
+  "speak": {
+   "sym": "⌇",
+   "prompt": "Say-settle: sound-lead, breath-from, listener-toward.",
+   "candidates": [
+    {
+     "seed": 3267,
+     "clarity": 0.187
+    },
+    {
+     "seed": 11186,
+     "clarity": 0.846
+    },
+    {
+     "seed": 19105,
+     "clarity": 0.608
+    },
+    {
+     "seed": 27024,
+     "clarity": 0.964
+    }
+   ],
+   "pick": 3
+  },
+  "listen": {
+   "sym": "⌓",
+   "prompt": "Hear-go: sound-across, hollow-through, silence-among.",
+   "candidates": [
+    {
+     "seed": 62679,
+     "clarity": 0.686
+    },
+    {
+     "seed": 70598,
+     "clarity": 0.918
+    },
+    {
+     "seed": 78517,
+     "clarity": 0.967
+    },
+    {
+     "seed": 86436,
+     "clarity": 0.316
+    }
+   ],
+   "pick": 2
+  },
+  "make": {
+   "sym": "△",
+   "prompt": "Form-settle: sound-lead, matter-from, shape-toward.",
+   "candidates": [
+    {
+     "seed": 8672,
+     "clarity": 0.915
+    },
+    {
+     "seed": 16591,
+     "clarity": 0.657
+    },
+    {
+     "seed": 24510,
+     "clarity": 0.825
+    },
+    {
+     "seed": 32429,
+     "clarity": 0.639
+    }
+   ],
+   "pick": 0
+  },
+  "move": {
+   "sym": "⤳",
+   "prompt": "Travel-go: sound-with, low-from, high-toward.",
+   "candidates": [
+    {
+     "seed": 72479,
+     "clarity": 0.883
+    },
+    {
+     "seed": 80398,
+     "clarity": 0.679
+    },
+    {
+     "seed": 88317,
+     "clarity": 0.974
+    },
+    {
+     "seed": 96236,
+     "clarity": 0.679
+    }
+   ],
+   "pick": 2
+  },
+  "rest": {
+   "sym": "▁",
+   "prompt": "Pause-hold: sound-through, calm-among.",
+   "candidates": [
+    {
+     "seed": 9998,
+     "clarity": 0.781
+    },
+    {
+     "seed": 17917,
+     "clarity": 0.9
+    },
+    {
+     "seed": 25836,
+     "clarity": 0.893
+    },
+    {
+     "seed": 33755,
+     "clarity": 0.825
+    }
+   ],
+   "pick": 1
+  },
+  "open": {
+   "sym": "⊔",
+   "prompt": "Open-bud: sound-through, space-toward, light-for.",
+   "candidates": [
+    {
+     "seed": 38799,
+     "clarity": 0.721
+    },
+    {
+     "seed": 46718,
+     "clarity": 0.649
+    },
+    {
+     "seed": 54637,
+     "clarity": 0.889
+    },
+    {
+     "seed": 62556,
+     "clarity": 0.714
+    }
+   ],
+   "pick": 2
+  },
+  "close": {
+   "sym": "⊓",
+   "prompt": "Seal-settle: sound-through, space-across, quiet-toward.",
+   "candidates": [
+    {
+     "seed": 37047,
+     "clarity": 0.754
+    },
+    {
+     "seed": 44966,
+     "clarity": 0.609
+    },
+    {
+     "seed": 52885,
+     "clarity": 0.585
+    },
+    {
+     "seed": 60804,
+     "clarity": 0.676
+    }
+   ],
+   "pick": 0
+  },
+  "grow": {
+   "sym": "⋔",
+   "prompt": "Increase-go: sound-through, many-voices-with, size-toward.",
+   "candidates": [
+    {
+     "seed": 13445,
+     "clarity": 0.44
+    },
+    {
+     "seed": 21364,
+     "clarity": 0.679
+    },
+    {
+     "seed": 29283,
+     "clarity": 0.772
+    },
+    {
+     "seed": 37202,
+     "clarity": 0.67
+    }
+   ],
+   "pick": 2
+  },
+  "break": {
+   "sym": "⫽",
+   "prompt": "Divide-settle: sound-across, crack-through, fragments-toward.",
+   "candidates": [
+    {
+     "seed": 40948,
+     "clarity": 0.127
+    },
+    {
+     "seed": 48867,
+     "clarity": 0.141
+    },
+    {
+     "seed": 56786,
+     "clarity": 0.092
+    },
+    {
+     "seed": 64705,
+     "clarity": 0.099
+    }
+   ],
+   "pick": 1
+  },
+  "remain": {
+   "sym": "∎",
+   "prompt": "Persist-hold: sound-through, one-pitch-as, time-around.",
+   "candidates": [
+    {
+     "seed": 90764,
+     "clarity": 0.177
+    },
+    {
+     "seed": 98683,
+     "clarity": 0.384
+    },
+    {
+     "seed": 6603,
+     "clarity": 0.819
+    },
+    {
+     "seed": 14522,
+     "clarity": 0.234
+    }
+   ],
+   "pick": 2
+  },
+  "light": {
+   "sym": "✶",
+   "prompt": "Signal-go: light-as, sound-through, eye-toward, height-among.",
+   "candidates": [
+    {
+     "seed": 85714,
+     "early_energy": 534.611
+    },
+    {
+     "seed": 93633,
+     "early_energy": 242.685
+    },
+    {
+     "seed": 1553,
+     "early_energy": 330.069
+    },
+    {
+     "seed": 9472,
+     "early_energy": 327.163
+    }
+   ],
+   "pick": 0
+  },
+  "water": {
+   "sym": "≋",
+   "prompt": "Flow-go: water-lead, sound-through, ground-across.",
+   "candidates": [
+    {
+     "seed": 64713,
+     "early_energy": 88.688
+    },
+    {
+     "seed": 72632,
+     "early_energy": 159.045
+    },
+    {
+     "seed": 80551,
+     "early_energy": 82.107
+    },
+    {
+     "seed": 88470,
+     "early_energy": 232.25
+    }
+   ],
+   "pick": 3
+  },
+  "ground": {
+   "sym": "▤",
+   "prompt": "Support-hold: ground-as, sound-through, weight-against.",
+   "candidates": [
+    {
+     "seed": 74340,
+     "early_energy": 78.351
+    },
+    {
+     "seed": 82259,
+     "early_energy": 114.788
+    },
+    {
+     "seed": 90178,
+     "early_energy": 0.135
+    },
+    {
+     "seed": 98097,
+     "early_energy": 47.311
+    }
+   ],
+   "pick": 1
+  },
+  "pattern": {
+   "sym": "⁂",
+   "prompt": "Repeat-hold: pattern-as, structure-through, clicks-with.",
+   "candidates": [
+    {
+     "seed": 44842,
+     "early_energy": 1.872
+    },
+    {
+     "seed": 52761,
+     "early_energy": 32.601
+    },
+    {
+     "seed": 60680,
+     "early_energy": 41.948
+    },
+    {
+     "seed": 68599,
+     "early_energy": 43.728
+    }
+   ],
+   "pick": 3
+  },
+  "body": {
+   "sym": "⬭",
+   "prompt": "Contain-hold: body-as, vessel-through, breath-with, device-among.",
+   "candidates": [
+    {
+     "seed": 19371,
+     "early_energy": 190.682
+    },
+    {
+     "seed": 27290,
+     "early_energy": 13.732
+    },
+    {
+     "seed": 35209,
+     "early_energy": 43.71
+    },
+    {
+     "seed": 43128,
+     "early_energy": 80.526
+    }
+   ],
+   "pick": 0
+  },
+  "time": {
+   "sym": "⧗",
+   "prompt": "Pass-go: time-as, duration-through, sound-with.",
+   "candidates": [
+    {
+     "seed": 68798,
+     "early_energy": 9.827
+    },
+    {
+     "seed": 76717,
+     "early_energy": 70.303
+    },
+    {
+     "seed": 84636,
+     "early_energy": 72.974
+    },
+    {
+     "seed": 92555,
+     "early_energy": 68.008
+    }
+   ],
+   "pick": 2
+  },
+  "other": {
+   "sym": "◇",
+   "prompt": "Differ-hold: other-lead, mi-across, distance-among, sound-through.",
+   "candidates": [
+    {
+     "seed": 5178,
+     "early_energy": 98.923
+    },
+    {
+     "seed": 13097,
+     "early_energy": 427.259
+    },
+    {
+     "seed": 21016,
+     "early_energy": 382.511
+    },
+    {
+     "seed": 28935,
+     "early_energy": 204.231
+    }
+   ],
+   "pick": 1
+  }
+ }
+}

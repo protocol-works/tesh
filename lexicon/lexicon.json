@@ -214,10 +214,10 @@
             3505
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "b964be07df6e59f7cf670568a9f8a71af8b1d0cac5b1fe9ca915f26248e29c6f",
         "legibility": {
-          "engraved": 0.547,
+          "engraved": 0.591,
           "painted": 0.635
         }
       }
@@ -235,7 +235,7 @@
       "prompt": "a sound that observes, attends: a high tone held throughout; a middle tone brief, in the middle; a low tone held throughout, organic, alien, breathing",
       "seed": 28301,
       "file": "roots/observe.wav",
-      "sha256": "5a06a2af8b36dcae3567fec2dd6d95f0f2978ff7fa3fa89df147c04f3fef3a38",
+      "sha256": "9a0ceef62dd50fcde0a2e366bc101526e66e1af38caf4bcd2db9260f5dfaa59e",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -432,10 +432,10 @@
             3661
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "493b6244ad778277218e74a0c5772581f07f067b823bd66e28084f994850b321",
         "legibility": {
-          "engraved": 0.558,
+          "engraved": 0.543,
           "painted": 0.562
         }
       }
@@ -704,10 +704,10 @@
             4192
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "ba3ce544fc0a1f30eff98b55c7071f79ee5ce1e2d5f27923f4af8589308d3085",
         "legibility": {
-          "engraved": 0.447,
+          "engraved": 0.419,
           "painted": 0.666
         }
       }
@@ -924,10 +924,10 @@
             4192
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "99a9f60f630729ea6097c46ea8c1825f0b69ff6cdd37bd8f40f6532ab6bba812",
         "legibility": {
-          "engraved": 0.096,
+          "engraved": 0.1,
           "painted": 0.717
         }
       }
@@ -945,7 +945,7 @@
       "prompt": "a sound that receives, hears: a high tone held throughout; a middle tone early; a low tone late, organic, alien, breathing",
       "seed": 78517,
       "file": "roots/listen.wav",
-      "sha256": "01c53438da18126753ef32cbb97be1301fc57a965066cfec77808b91d5b2908a",
+      "sha256": "726a2dca76353ed632a49da57950b16053e305ba29c301d7188cea93d2a696b3",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1144,10 +1144,10 @@
             2199
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "f72d4851b17dfc5eae98e76b210135658dc7946c7359671a2cfe3f00690aa29b",
         "legibility": {
-          "engraved": 0.643,
+          "engraved": 0.588,
           "painted": 0.598
         }
       }
@@ -1165,7 +1165,7 @@
       "prompt": "a sound that makes, forms: a high tone held throughout; an upper tone brief, in the middle; a lower tone brief, in the middle; a low tone held throughout, organic, alien, breathing",
       "seed": 8672,
       "file": "roots/make.wav",
-      "sha256": "b1c7dd210c50f79ae2ef15d1e805a00c224ea0b1eda04a8169335ba20ae59099",
+      "sha256": "764fbe18a7f7a0631da8360a2a28e97fce9640fb0a36cf4077fc6f4a04b62d88",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1414,10 +1414,10 @@
             693
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "1bddde74ed7e1c15f035e168e2f9f36375fbb4ad162dfc4443c775736eddd621",
         "legibility": {
-          "engraved": 0.629,
+          "engraved": 0.781,
           "painted": 0.627
         }
       }
@@ -1436,7 +1436,7 @@
       "prompt": "a sound that moves, travels, changes: a high tone held throughout; an upper tone early; a lower tone late; a low tone held throughout, organic, alien, breathing",
       "seed": 96236,
       "file": "roots/move.wav",
-      "sha256": "706f38185237ec48eff47be16bb40324ed8e2cf647560c96891b1a67f45229b9",
+      "sha256": "b8c866a9aa150d2292cc14182c19cbfac8daa5b058faae7d7a43a6f8e3e2d21f",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1635,10 +1635,10 @@
             3640
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "c6ae8af4f222376d9b131926cd3dc4fbdf85b88fc4ca49d298b4805427adb9a9",
         "legibility": {
-          "engraved": 0.57,
+          "engraved": 0.591,
           "painted": 0.521
         }
       }
@@ -1853,10 +1853,10 @@
             3860
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "6fef318760be96babcd93fb79a29ae6724ea7494dd447f0320bd9dc7de47fdb5",
         "legibility": {
-          "engraved": 0.472,
+          "engraved": 0.468,
           "painted": 0.694
         }
       }
@@ -2124,10 +2124,10 @@
             4130
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "99daa2ca25ad602df0b0da7fdc6f9d66f42f303e23022772b4f4bd0764bbe6e5",
         "legibility": {
-          "engraved": 0.293,
+          "engraved": 0.206,
           "painted": 0.538
         }
       }
@@ -2344,10 +2344,10 @@
             4192
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "b96828bb5ea8523bf1501c2ff5e5d5abdfee7d009c44f80d49cc5055bcc83e02",
         "legibility": {
-          "engraved": 0.182,
+          "engraved": 0.153,
           "painted": 0.639
         }
       }
@@ -2365,7 +2365,7 @@
       "prompt": "a sound that grows, increases: a high tone held throughout; an upper tone late; a lower tone early; a low tone held throughout, organic, alien, breathing",
       "seed": 21364,
       "file": "roots/grow.wav",
-      "sha256": "10349818e65f286bbf46d432f2fe6d6b37d554e0fddf36129c24d03662179382",
+      "sha256": "5e4b78a0bff8a15c406ea9ee308436a187095fc013e2f77abb5c792d6db03480",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -2563,10 +2563,10 @@
             3336
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "4b32130b89908bf5bee5f189e31d87d3afd11a044678aa12f1deadb656c8be8f",
         "legibility": {
-          "engraved": 0.591,
+          "engraved": 0.55,
           "painted": 0.51
         }
       }
@@ -2782,10 +2782,10 @@
             4026
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "7a2fc13381833fe33ca1e014b5b91dc1e5036c008b292333c3edf38882191b73",
         "legibility": {
-          "engraved": 0.33,
+          "engraved": 0.163,
           "painted": 0.417
         }
       }
@@ -3052,10 +3052,10 @@
             4192
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "93933903a27b3f8c10046296ab49c890b45f2923c2d20a5a2b1c449c2e303163",
         "legibility": {
-          "engraved": 0.447,
+          "engraved": 0.423,
           "painted": 0.697
         }
       }
@@ -3245,10 +3245,10 @@
             629
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "e59dae6fa821d2446fca7d386ffb99a68917c11f292bf7ac612c87e788eaac17",
         "legibility": {
-          "engraved": 0.411,
+          "engraved": 0.467,
           "painted": 0.522
         }
       }
@@ -3479,10 +3479,10 @@
             775
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "c202eff5e580b9d34a2e1f3dcacf7cc950d84434ea0d44ae815f56bde5c7f5c4",
         "legibility": {
-          "engraved": 0.508,
+          "engraved": 0.442,
           "painted": 0.578
         }
       }
@@ -3671,10 +3671,10 @@
             105
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "04a073b330366cc00613b18f63a890f29b85f222f62bf140bdacdcb89069d219",
         "legibility": {
-          "engraved": 0.561,
+          "engraved": 0.552,
           "painted": 0.67
         }
       }
@@ -3865,10 +3865,10 @@
             83
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "5348e6a50f53760eaa689c0fdc1f0c131a46ec6b7437633b393c490cda08cf92",
         "legibility": {
-          "engraved": 0.508,
+          "engraved": 0.516,
           "painted": 0.657
         }
       }
@@ -3885,7 +3885,7 @@
       "prompt": "the sound of body, vessel, device: a high tone brief, in the middle; a low tone held throughout, organic, alien, breathing",
       "seed": 19371,
       "file": "roots/body.wav",
-      "sha256": "afa8fbbf456bb0a0f0b3476dd70638e7907c50ba6e67190e4f9202708f613f5c",
+      "sha256": "c0be46726041d193dca2c4fa2c9122f2021f437a5d4a667562f4a5d42791dde0",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -4058,10 +4058,10 @@
             273
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "1bb3e12cb319b442ceb108a307edaea9553a22211d814cd5040962f5d8a7738e",
         "legibility": {
-          "engraved": 0.652,
+          "engraved": 0.712,
           "painted": 0.644
         }
       }
@@ -4077,7 +4077,7 @@
       "prompt": "the sound of time, duration: a high tone early; a lower tone late; a low tone held throughout, organic, alien, breathing",
       "seed": 68798,
       "file": "roots/time.wav",
-      "sha256": "0caab4ba6f6e64b3e41d4d34ce6acf924faf7455dbd3f6cffbb7a05c58c56b62",
+      "sha256": "1faad4d4bc69e66752924421d6b73c7418815f1d0cdf5e006e786bee739731d2",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -4252,10 +4252,10 @@
             490
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "1f5c8b984c2672b2fb62e26f6cd487f9dcffc4cb4719529dfaff6fba37446d37",
         "legibility": {
-          "engraved": 0.775,
+          "engraved": 0.747,
           "painted": 0.62
         }
       }
@@ -4271,7 +4271,7 @@
       "prompt": "the sound of other, not self: a high tone late; a middle tone early; a low tone held throughout, organic, alien, breathing",
       "seed": 5178,
       "file": "roots/other.wav",
-      "sha256": "df15c6a8a2864f2a79e44047e023b50fd319af1bc94265be3b4d85a5ce51b3ab",
+      "sha256": "6385f978df8dc463c42be5c3120c15019ed4cdba487099ebcd11222e7a4aa7af",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -4416,7 +4416,7 @@
           }
         ]
       },
-      "glyph_method": "engraved",
+      "glyph_method": "painted",
       "engraving": {
         "boost_db": 18,
         "dip_db": -18,
@@ -4445,10 +4445,10 @@
             433
           ]
         ],
-        "time": "cumulative energy",
+        "time": "linear over the root's length",
         "base_sha256": "df55f85d7e8d55295734894be24782f1497dd136a7baf7db1b9d53695b71a0d9",
         "legibility": {
-          "engraved": 0.683,
+          "engraved": 0.655,
           "painted": 0.698
         }
       }
@@ -4621,8 +4621,8 @@
   },
   "glyph_methods": {
     "rule": "engraved unless engraved legibility < painted - 0.02",
-    "engraved": 8,
-    "painted": 12
+    "engraved": 7,
+    "painted": 13
   },
   "prompt_method": "tools/meaning_prompts.py: gloss + Strata glyph form + shared family phrase"
 }

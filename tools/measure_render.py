@@ -91,7 +91,7 @@ def main():
             else:
                 bands = et.level_bands("entity", base, None)
                 ratio = 1.0
-            rects = et.glyph_rects(geo["glyphs"][r["sym"]], geo["cap"], bands, et.energy_warp(base, frames))
+            rects = et.glyph_rects(geo["glyphs"][r["sym"]], geo["cap"], bands, et.linear_time(frames))
             off = int(round(PRE_ROLL / et.HOP))
             rects = [(off + int(a / ratio), off + max(int(a / ratio) + 1, int(b / ratio)), lo * ratio, hi * ratio) for a, b, lo, hi in rects]
             bands = [(lo * ratio, hi * ratio) for lo, hi in bands]

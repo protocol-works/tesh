@@ -5,7 +5,8 @@ out of its own spectrum or painted in by Stable Audio, whichever reads.
             (lexicon/roots_base/): +18 dB inside the glyph's bars, -18 dB in
             the rest of its level bands. Levels on harmonics 3, 5, 7, 9, 11
             for pitched processes; on octave-spaced bands around the spectral
-            centroid for entities. Glyph width over cumulative energy.
+            centroid for entities. Glyph width over the root's full length,
+            as in painted roots and the synthesizer's script.
   painted   noise bars regrown by Stable Audio (tools/inscribe_bank.py);
             kept in lexicon/roots_painted/.
 
@@ -76,7 +77,7 @@ def main():
         else:
             base_hz = None
             bands = et.level_bands("entity", base, None)
-        rects = et.glyph_rects(g, geo["cap"], bands, et.energy_warp(base, frames))
+        rects = et.glyph_rects(g, geo["cap"], bands, et.linear_time(frames))
         engraved = et.engrave(base, rects, bands)
         leg_e, coup_e = et.metrics(engraved, rects, bands)
         p_rects, p_bands = et.painted_geometry(g, geo["cap"], n)
@@ -99,7 +100,7 @@ def main():
             "levels": "harmonics " + ",".join(map(str, et.HARMONICS)) if r["class"] == "process"
             else f"centroid bands, spacing {ENTITY_SPACING} oct, half width {ENTITY_HALF_WIDTH} oct",
             "bands_hz": [[round(a), round(b)] for a, b in bands],
-            "time": "cumulative energy",
+            "time": "linear over the root's length",
             "base_sha256": sha(os.path.join(BASE_DIR, f"{rid}.wav")),
             "legibility": {"engraved": leg_e, "painted": leg_p},
         }

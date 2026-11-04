@@ -1,7 +1,7 @@
 {
   "lexicon": "pilot-0.1",
   "sample_rate": 48000,
-  "prompt_suffix": "isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+  "prompt_suffix": "isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
   "roots": [
     {
       "id": "relate",
@@ -12,11 +12,11 @@
         "connect"
       ],
       "note": "A3",
-      "f0_hz": 267.038,
-      "prompt": "two detuned metal drones grinding against each other",
-      "seed": 79279,
+      "f0_hz": 196.946,
+      "prompt": "two whale calls answering each other, slow overlapping glides",
+      "seed": 95117,
       "file": "roots/relate.wav",
-      "sha256": "fc83a35e9dc809429b2028a11b7872818438bd9804b458e534bb1852f8750c6c",
+      "sha256": "6c923073f79f65556e2080d2c6e82d8d9140735f741d0f63eaec93b8044eaf8a",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -27,36 +27,76 @@
         {
           "seed": 71360,
           "duration_ms": 700,
-          "f0_raw_hz": 273.178,
-          "clarity": 0.756,
-          "f0_folded_hz": 273.178
+          "f0_raw_hz": 812.965,
+          "clarity": 0.986,
+          "f0_folded_hz": 203.241
         },
         {
           "seed": 79279,
           "duration_ms": 700,
-          "f0_raw_hz": 133.519,
-          "clarity": 0.644,
-          "f0_folded_hz": 267.038
+          "f0_raw_hz": 743.265,
+          "clarity": 0.939,
+          "f0_folded_hz": 185.816
         },
         {
           "seed": 87198,
           "duration_ms": 700,
-          "f0_raw_hz": 275.647,
-          "clarity": 0.548,
-          "f0_folded_hz": 275.647
+          "f0_raw_hz": 744.912,
+          "clarity": 0.794,
+          "f0_folded_hz": 186.228
         },
         {
           "seed": 95117,
           "duration_ms": 700,
-          "f0_raw_hz": 269.64,
-          "clarity": 0.73,
-          "f0_folded_hz": 269.64
+          "f0_raw_hz": 787.784,
+          "clarity": 0.983,
+          "f0_folded_hz": 196.946
         }
       ],
-      "prompt_full": "two detuned metal drones grinding against each other, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 1,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "two whale calls answering each other, slow overlapping glides, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 3,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "two detuned metal drones grinding against each other, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 71360,
+              "duration_ms": 700,
+              "f0_raw_hz": 273.178,
+              "clarity": 0.756,
+              "f0_folded_hz": 273.178
+            },
+            {
+              "seed": 79279,
+              "duration_ms": 700,
+              "f0_raw_hz": 133.519,
+              "clarity": 0.644,
+              "f0_folded_hz": 267.038
+            },
+            {
+              "seed": 87198,
+              "duration_ms": 700,
+              "f0_raw_hz": 275.647,
+              "clarity": 0.548,
+              "f0_folded_hz": 275.647
+            },
+            {
+              "seed": 95117,
+              "duration_ms": 700,
+              "f0_raw_hz": 269.64,
+              "clarity": 0.73,
+              "f0_folded_hz": 269.64
+            }
+          ],
+          "pick": 1,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 267.038,
+          "sha256": "fc83a35e9dc809429b2028a11b7872818438bd9804b458e534bb1852f8750c6c"
+        }
+      ]
     },
     {
       "id": "observe",
@@ -67,12 +107,12 @@
         "attend"
       ],
       "note": "D4",
-      "f0_hz": 244.41,
-      "prompt": "bowed glass tone with harsh upper overtones",
-      "seed": 36220,
+      "f0_hz": 262.477,
+      "prompt": "long pure whale song tone, slowly rising, glassy",
+      "seed": 28301,
       "file": "roots/observe.wav",
-      "sha256": "b2e4be43f2be34cbcddf9e133dedc4d0444a302c4853dd053b23f1bbdd78f4c2",
-      "duration_ms": 587,
+      "sha256": "06c2750100a4e90d5182442f308787eff849c0c779a16cb7f2150f60376aa34f",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "center"
@@ -80,37 +120,77 @@
       "candidates": [
         {
           "seed": 28301,
-          "duration_ms": 536,
-          "f0_raw_hz": 653.23,
-          "clarity": 0.97,
-          "f0_folded_hz": 326.615
+          "duration_ms": 700,
+          "f0_raw_hz": 1049.91,
+          "clarity": 0.973,
+          "f0_folded_hz": 262.477
         },
         {
           "seed": 36220,
-          "duration_ms": 587,
-          "f0_raw_hz": 977.638,
-          "clarity": 0.979,
-          "f0_folded_hz": 244.41
+          "duration_ms": 700,
+          "f0_raw_hz": 1088.352,
+          "clarity": 0.988,
+          "f0_folded_hz": 272.088
         },
         {
           "seed": 44139,
-          "duration_ms": 505,
-          "f0_raw_hz": 980.183,
+          "duration_ms": 700,
+          "f0_raw_hz": 1076.713,
           "clarity": 0.987,
-          "f0_folded_hz": 245.046
+          "f0_folded_hz": 269.178
         },
         {
           "seed": 52058,
-          "duration_ms": 448,
-          "f0_raw_hz": 978.527,
-          "clarity": 0.987,
-          "f0_folded_hz": 244.632
+          "duration_ms": 700,
+          "f0_raw_hz": 1070.843,
+          "clarity": 0.991,
+          "f0_folded_hz": 267.711
         }
       ],
-      "prompt_full": "bowed glass tone with harsh upper overtones, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 1,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "long pure whale song tone, slowly rising, glassy, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "bowed glass tone with harsh upper overtones, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 28301,
+              "duration_ms": 536,
+              "f0_raw_hz": 653.23,
+              "clarity": 0.97,
+              "f0_folded_hz": 326.615
+            },
+            {
+              "seed": 36220,
+              "duration_ms": 587,
+              "f0_raw_hz": 977.638,
+              "clarity": 0.979,
+              "f0_folded_hz": 244.41
+            },
+            {
+              "seed": 44139,
+              "duration_ms": 505,
+              "f0_raw_hz": 980.183,
+              "clarity": 0.987,
+              "f0_folded_hz": 245.046
+            },
+            {
+              "seed": 52058,
+              "duration_ms": 448,
+              "f0_raw_hz": 978.527,
+              "clarity": 0.987,
+              "f0_folded_hz": 244.632
+            }
+          ],
+          "pick": 1,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 244.41,
+          "sha256": "b2e4be43f2be34cbcddf9e133dedc4d0444a302c4853dd053b23f1bbdd78f4c2"
+        }
+      ]
     },
     {
       "id": "think",
@@ -121,11 +201,11 @@
         "model"
       ],
       "note": "C4",
-      "f0_hz": 293.249,
-      "prompt": "rapid stuttering digital clicks over a low pulse",
-      "seed": 28781,
+      "f0_hz": 319.691,
+      "prompt": "low pulsing whale moan with slow tremolo",
+      "seed": 5024,
       "file": "roots/think.wav",
-      "sha256": "aef6c9c14d5d4f2a9db6214e514f3dd0d4a52896fd3591984f5223bd2d29213e",
+      "sha256": "87a66c77a3f4eeea08d597f01678f372e78ad37b04d79ed95b09dde668b6a426",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -137,48 +217,34 @@
         {
           "seed": 89185,
           "duration_ms": 700,
-          "f0_raw_hz": 276.809,
-          "clarity": 0.122,
-          "f0_folded_hz": 276.809
+          "f0_raw_hz": 162.21,
+          "clarity": 0.949,
+          "f0_folded_hz": 324.42
         },
         {
           "seed": 97104,
-          "duration_ms": 695,
-          "f0_raw_hz": 270.444,
-          "clarity": 0.186,
-          "f0_folded_hz": 270.444
+          "duration_ms": 700,
+          "f0_raw_hz": 160.292,
+          "clarity": 0.944,
+          "f0_folded_hz": 320.584
         },
         {
           "seed": 5024,
-          "duration_ms": 687,
-          "f0_raw_hz": 429.792,
-          "clarity": 0.174,
-          "f0_folded_hz": 214.896
+          "duration_ms": 700,
+          "f0_raw_hz": 159.846,
+          "clarity": 0.939,
+          "f0_folded_hz": 319.691
         },
         {
           "seed": 12943,
-          "duration_ms": 686,
-          "f0_raw_hz": 281.955,
-          "clarity": 0.247,
-          "f0_folded_hz": 281.955
-        },
-        {
-          "seed": 20862,
-          "duration_ms": 650,
-          "f0_raw_hz": 413.192,
-          "clarity": 0.263,
-          "f0_folded_hz": 206.596
-        },
-        {
-          "seed": 28781,
           "duration_ms": 700,
-          "f0_raw_hz": 293.249,
-          "clarity": 0.202,
-          "f0_folded_hz": 293.249
+          "f0_raw_hz": 162.419,
+          "clarity": 0.95,
+          "f0_folded_hz": 324.838
         }
       ],
-      "prompt_full": "rapid stuttering digital clicks over a low pulse, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 5,
+      "prompt_full": "low pulsing whale moan with slow tremolo, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 2,
       "generation_run": 1,
       "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
       "prompt_history": [
@@ -219,6 +285,58 @@
           "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
           "f0_hz": 296.296,
           "sha256": "4feff7ccfd2802af83e9645d0364b0185d03134a82abedec694ff4d0efb4a454"
+        },
+        {
+          "prompt_full": "rapid stuttering digital clicks over a low pulse, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 1,
+          "candidates": [
+            {
+              "seed": 89185,
+              "duration_ms": 700,
+              "f0_raw_hz": 276.809,
+              "clarity": 0.122,
+              "f0_folded_hz": 276.809
+            },
+            {
+              "seed": 97104,
+              "duration_ms": 695,
+              "f0_raw_hz": 270.444,
+              "clarity": 0.186,
+              "f0_folded_hz": 270.444
+            },
+            {
+              "seed": 5024,
+              "duration_ms": 687,
+              "f0_raw_hz": 429.792,
+              "clarity": 0.174,
+              "f0_folded_hz": 214.896
+            },
+            {
+              "seed": 12943,
+              "duration_ms": 686,
+              "f0_raw_hz": 281.955,
+              "clarity": 0.247,
+              "f0_folded_hz": 281.955
+            },
+            {
+              "seed": 20862,
+              "duration_ms": 650,
+              "f0_raw_hz": 413.192,
+              "clarity": 0.263,
+              "f0_folded_hz": 206.596
+            },
+            {
+              "seed": 28781,
+              "duration_ms": 700,
+              "f0_raw_hz": 293.249,
+              "clarity": 0.202,
+              "f0_folded_hz": 293.249
+            }
+          ],
+          "pick": 5,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 293.249,
+          "sha256": "aef6c9c14d5d4f2a9db6214e514f3dd0d4a52896fd3591984f5223bd2d29213e"
         }
       ]
     },
@@ -231,12 +349,12 @@
         "say"
       ],
       "note": "E4",
-      "f0_hz": 375.999,
-      "prompt": "overdriven reed tone, short and nasal",
-      "seed": 11186,
+      "f0_hz": 282.46,
+      "prompt": "short upward whale whoop",
+      "seed": 19105,
       "file": "roots/speak.wav",
-      "sha256": "ec850af68c92d7d6958000444370a8aef160b03e1a7167a3710ab10dc966abe6",
-      "duration_ms": 407,
+      "sha256": "09c574086988aeacc441bce165aae6b69bede292cc34a867812f7e1557b0bc3f",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "drift",
@@ -247,36 +365,76 @@
         {
           "seed": 3267,
           "duration_ms": 700,
-          "f0_raw_hz": 340.796,
-          "clarity": 0.799,
-          "f0_folded_hz": 340.796
+          "f0_raw_hz": 974.624,
+          "clarity": 0.523,
+          "f0_folded_hz": 243.656
         },
         {
           "seed": 11186,
-          "duration_ms": 407,
-          "f0_raw_hz": 94,
-          "clarity": 0.807,
-          "f0_folded_hz": 375.999
+          "duration_ms": 700,
+          "f0_raw_hz": 468.699,
+          "clarity": 0.639,
+          "f0_folded_hz": 234.349
         },
         {
           "seed": 19105,
-          "duration_ms": 648,
-          "f0_raw_hz": 172.358,
-          "clarity": 0.476,
-          "f0_folded_hz": 344.715
+          "duration_ms": 700,
+          "f0_raw_hz": 564.921,
+          "clarity": 0.417,
+          "f0_folded_hz": 282.46
         },
         {
           "seed": 27024,
           "duration_ms": 700,
-          "f0_raw_hz": 345.375,
-          "clarity": 0.792,
-          "f0_folded_hz": 345.375
+          "f0_raw_hz": 946.798,
+          "clarity": 0.736,
+          "f0_folded_hz": 236.699
         }
       ],
-      "prompt_full": "overdriven reed tone, short and nasal, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 1,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "short upward whale whoop, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "overdriven reed tone, short and nasal, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 3267,
+              "duration_ms": 700,
+              "f0_raw_hz": 340.796,
+              "clarity": 0.799,
+              "f0_folded_hz": 340.796
+            },
+            {
+              "seed": 11186,
+              "duration_ms": 407,
+              "f0_raw_hz": 94,
+              "clarity": 0.807,
+              "f0_folded_hz": 375.999
+            },
+            {
+              "seed": 19105,
+              "duration_ms": 648,
+              "f0_raw_hz": 172.358,
+              "clarity": 0.476,
+              "f0_folded_hz": 344.715
+            },
+            {
+              "seed": 27024,
+              "duration_ms": 700,
+              "f0_raw_hz": 345.375,
+              "clarity": 0.792,
+              "f0_folded_hz": 345.375
+            }
+          ],
+          "pick": 1,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 375.999,
+          "sha256": "ec850af68c92d7d6958000444370a8aef160b03e1a7167a3710ab10dc966abe6"
+        }
+      ]
     },
     {
       "id": "listen",
@@ -287,12 +445,12 @@
         "hear"
       ],
       "note": "G3",
-      "f0_hz": 259.777,
-      "prompt": "hollow metallic resonance, inward, rough",
-      "seed": 62679,
+      "f0_hz": 144.936,
+      "prompt": "faint descending whale sigh, hollow",
+      "seed": 78517,
       "file": "roots/listen.wav",
-      "sha256": "d3ee790de175c5e1b695f143022f6dec0179637046952d78c79bf52b54f8204e",
-      "duration_ms": 694,
+      "sha256": "7b63c1a58de3fce1c40557bc5d0a0ae95da2ca949f65b6c85e98810a6ad811c5",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "drift",
@@ -302,37 +460,77 @@
       "candidates": [
         {
           "seed": 62679,
-          "duration_ms": 694,
-          "f0_raw_hz": 1039.108,
-          "clarity": 0.439,
-          "f0_folded_hz": 259.777
+          "duration_ms": 700,
+          "f0_raw_hz": 144.713,
+          "clarity": 0.925,
+          "f0_folded_hz": 144.713
         },
         {
           "seed": 70598,
           "duration_ms": 700,
-          "f0_raw_hz": 1035.702,
-          "clarity": 0.345,
-          "f0_folded_hz": 258.925
+          "f0_raw_hz": 162.934,
+          "clarity": 0.963,
+          "f0_folded_hz": 162.934
         },
         {
           "seed": 78517,
-          "duration_ms": 671,
-          "f0_raw_hz": 1056.488,
-          "clarity": 0.373,
-          "f0_folded_hz": 264.122
+          "duration_ms": 700,
+          "f0_raw_hz": 144.936,
+          "clarity": 0.934,
+          "f0_folded_hz": 144.936
         },
         {
           "seed": 86436,
           "duration_ms": 700,
-          "f0_raw_hz": 335.105,
-          "clarity": 0.358,
-          "f0_folded_hz": 167.553
+          "f0_raw_hz": 147.822,
+          "clarity": 0.943,
+          "f0_folded_hz": 147.822
         }
       ],
-      "prompt_full": "hollow metallic resonance, inward, rough, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 0,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "faint descending whale sigh, hollow, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "hollow metallic resonance, inward, rough, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 62679,
+              "duration_ms": 694,
+              "f0_raw_hz": 1039.108,
+              "clarity": 0.439,
+              "f0_folded_hz": 259.777
+            },
+            {
+              "seed": 70598,
+              "duration_ms": 700,
+              "f0_raw_hz": 1035.702,
+              "clarity": 0.345,
+              "f0_folded_hz": 258.925
+            },
+            {
+              "seed": 78517,
+              "duration_ms": 671,
+              "f0_raw_hz": 1056.488,
+              "clarity": 0.373,
+              "f0_folded_hz": 264.122
+            },
+            {
+              "seed": 86436,
+              "duration_ms": 700,
+              "f0_raw_hz": 335.105,
+              "clarity": 0.358,
+              "f0_folded_hz": 167.553
+            }
+          ],
+          "pick": 0,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 259.777,
+          "sha256": "d3ee790de175c5e1b695f143022f6dec0179637046952d78c79bf52b54f8204e"
+        }
+      ]
     },
     {
       "id": "make",
@@ -343,12 +541,12 @@
         "form"
       ],
       "note": "A4",
-      "f0_hz": 483.759,
-      "prompt": "heavy anvil strike, low metallic clang",
-      "seed": 48267,
+      "f0_hz": 317.082,
+      "prompt": "deep resonant whale knock, single sonar ping",
+      "seed": 8672,
       "file": "roots/make.wav",
-      "sha256": "70c3ccaaf3076908bed1e6c6a4779191b4e49bb5690b713b3a92ec87d4c34a07",
-      "duration_ms": 325,
+      "sha256": "1087099584088b9a4b3e8d1992f8b3460802bb0d68ed81045d88619fa5e315e1",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "center"
@@ -356,49 +554,35 @@
       "candidates": [
         {
           "seed": 8672,
-          "duration_ms": 301,
-          "f0_raw_hz": 489.681,
-          "clarity": 0.362,
-          "f0_folded_hz": 489.681
+          "duration_ms": 700,
+          "f0_raw_hz": 317.082,
+          "clarity": 0.766,
+          "f0_folded_hz": 317.082
         },
         {
           "seed": 16591,
           "duration_ms": 700,
-          "f0_raw_hz": 172.281,
-          "clarity": 0.369,
-          "f0_folded_hz": 344.561
+          "f0_raw_hz": 327.894,
+          "clarity": 0.773,
+          "f0_folded_hz": 327.894
         },
         {
           "seed": 24510,
-          "duration_ms": 309,
-          "f0_raw_hz": 261.534,
-          "clarity": 0.192,
-          "f0_folded_hz": 523.068
+          "duration_ms": 700,
+          "f0_raw_hz": 324.801,
+          "clarity": 0.776,
+          "f0_folded_hz": 324.801
         },
         {
           "seed": 32429,
-          "duration_ms": 331,
-          "f0_raw_hz": 487.015,
-          "clarity": 0.367,
-          "f0_folded_hz": 487.015
-        },
-        {
-          "seed": 40348,
-          "duration_ms": 348,
-          "f0_raw_hz": 239.585,
-          "clarity": 0.212,
-          "f0_folded_hz": 479.171
-        },
-        {
-          "seed": 48267,
-          "duration_ms": 325,
-          "f0_raw_hz": 483.759,
-          "clarity": 0.39,
-          "f0_folded_hz": 483.759
+          "duration_ms": 700,
+          "f0_raw_hz": 328.919,
+          "clarity": 0.649,
+          "f0_folded_hz": 328.919
         }
       ],
-      "prompt_full": "heavy anvil strike, low metallic clang, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 5,
+      "prompt_full": "deep resonant whale knock, single sonar ping, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 0,
       "generation_run": 1,
       "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
       "prompt_history": [
@@ -439,6 +623,58 @@
           "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
           "f0_hz": 337.558,
           "sha256": "e07def89d0056d785a974c145a5b829d05d2f6deec9f8e5d741077b0220f9532"
+        },
+        {
+          "prompt_full": "heavy anvil strike, low metallic clang, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 1,
+          "candidates": [
+            {
+              "seed": 8672,
+              "duration_ms": 301,
+              "f0_raw_hz": 489.681,
+              "clarity": 0.362,
+              "f0_folded_hz": 489.681
+            },
+            {
+              "seed": 16591,
+              "duration_ms": 700,
+              "f0_raw_hz": 172.281,
+              "clarity": 0.369,
+              "f0_folded_hz": 344.561
+            },
+            {
+              "seed": 24510,
+              "duration_ms": 309,
+              "f0_raw_hz": 261.534,
+              "clarity": 0.192,
+              "f0_folded_hz": 523.068
+            },
+            {
+              "seed": 32429,
+              "duration_ms": 331,
+              "f0_raw_hz": 487.015,
+              "clarity": 0.367,
+              "f0_folded_hz": 487.015
+            },
+            {
+              "seed": 40348,
+              "duration_ms": 348,
+              "f0_raw_hz": 239.585,
+              "clarity": 0.212,
+              "f0_folded_hz": 479.171
+            },
+            {
+              "seed": 48267,
+              "duration_ms": 325,
+              "f0_raw_hz": 483.759,
+              "clarity": 0.39,
+              "f0_folded_hz": 483.759
+            }
+          ],
+          "pick": 5,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 483.759,
+          "sha256": "70c3ccaaf3076908bed1e6c6a4779191b4e49bb5690b713b3a92ec87d4c34a07"
         }
       ]
     },
@@ -452,12 +688,12 @@
         "change"
       ],
       "note": "D3",
-      "f0_hz": 123.655,
-      "prompt": "scraped string glide with grit",
-      "seed": 88317,
+      "f0_hz": 114.204,
+      "prompt": "long sweeping whale glide from low to high",
+      "seed": 80398,
       "file": "roots/move.wav",
-      "sha256": "5ffe9845e163ffc2dc3e84dc4bf6e0ff879daa0c2e44c0cd9fcaeef4e5b7be68",
-      "duration_ms": 521,
+      "sha256": "23948d899c82f71e1b6f4e5ecf8c0e5d762ffd78394b3d5c1e692419e5dcefaa",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "drift",
@@ -468,36 +704,76 @@
         {
           "seed": 72479,
           "duration_ms": 700,
-          "f0_raw_hz": 969.502,
-          "clarity": 0.309,
-          "f0_folded_hz": 121.188
+          "f0_raw_hz": 150.362,
+          "clarity": 0.778,
+          "f0_folded_hz": 150.362
         },
         {
           "seed": 80398,
-          "duration_ms": 662,
-          "f0_raw_hz": 728.601,
-          "clarity": 0.175,
-          "f0_folded_hz": 182.15
+          "duration_ms": 700,
+          "f0_raw_hz": 456.817,
+          "clarity": 0.931,
+          "f0_folded_hz": 114.204
         },
         {
           "seed": 88317,
-          "duration_ms": 521,
-          "f0_raw_hz": 494.618,
-          "clarity": 0.311,
-          "f0_folded_hz": 123.655
+          "duration_ms": 700,
+          "f0_raw_hz": 463.516,
+          "clarity": 0.962,
+          "f0_folded_hz": 115.879
         },
         {
           "seed": 96236,
           "duration_ms": 700,
-          "f0_raw_hz": 743.474,
-          "clarity": 0.235,
-          "f0_folded_hz": 185.868
+          "f0_raw_hz": 468.138,
+          "clarity": 0.94,
+          "f0_folded_hz": 117.035
         }
       ],
-      "prompt_full": "scraped string glide with grit, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 2,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "long sweeping whale glide from low to high, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "scraped string glide with grit, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 72479,
+              "duration_ms": 700,
+              "f0_raw_hz": 969.502,
+              "clarity": 0.309,
+              "f0_folded_hz": 121.188
+            },
+            {
+              "seed": 80398,
+              "duration_ms": 662,
+              "f0_raw_hz": 728.601,
+              "clarity": 0.175,
+              "f0_folded_hz": 182.15
+            },
+            {
+              "seed": 88317,
+              "duration_ms": 521,
+              "f0_raw_hz": 494.618,
+              "clarity": 0.311,
+              "f0_folded_hz": 123.655
+            },
+            {
+              "seed": 96236,
+              "duration_ms": 700,
+              "f0_raw_hz": 743.474,
+              "clarity": 0.235,
+              "f0_folded_hz": 185.868
+            }
+          ],
+          "pick": 2,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 123.655,
+          "sha256": "5ffe9845e163ffc2dc3e84dc4bf6e0ff879daa0c2e44c0cd9fcaeef4e5b7be68"
+        }
+      ]
     },
     {
       "id": "rest",
@@ -508,11 +784,11 @@
         "pause"
       ],
       "note": "C3",
-      "f0_hz": 151.558,
-      "prompt": "low distorted piano note, damped",
-      "seed": 33755,
+      "f0_hz": 144.457,
+      "prompt": "very low sustained whale drone, calm",
+      "seed": 9998,
       "file": "roots/rest.wav",
-      "sha256": "fb77eb395322c1bdffc7196e60adcdccb4368cd647e185f3b40cb2d8b8dc96dd",
+      "sha256": "9ad91b9b15cd9be4d40e2193dfecdecfe345aafac51f7736e6b2b5136a6d74dc",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -522,36 +798,76 @@
         {
           "seed": 9998,
           "duration_ms": 700,
-          "f0_raw_hz": 151.846,
-          "clarity": 0.394,
-          "f0_folded_hz": 151.846
+          "f0_raw_hz": 144.457,
+          "clarity": 0.951,
+          "f0_folded_hz": 144.457
         },
         {
           "seed": 17917,
           "duration_ms": 700,
-          "f0_raw_hz": 149.932,
-          "clarity": 0.381,
-          "f0_folded_hz": 149.932
+          "f0_raw_hz": 149.515,
+          "clarity": 0.93,
+          "f0_folded_hz": 149.515
         },
         {
           "seed": 25836,
           "duration_ms": 700,
-          "f0_raw_hz": 1215.19,
-          "clarity": 0.35,
-          "f0_folded_hz": 151.899
+          "f0_raw_hz": 143.361,
+          "clarity": 0.95,
+          "f0_folded_hz": 143.361
         },
         {
           "seed": 33755,
           "duration_ms": 700,
-          "f0_raw_hz": 151.558,
-          "clarity": 0.417,
-          "f0_folded_hz": 151.558
+          "f0_raw_hz": 1215.19,
+          "clarity": 0.792,
+          "f0_folded_hz": 151.899
         }
       ],
-      "prompt_full": "low distorted piano note, damped, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 3,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "very low sustained whale drone, calm, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "low distorted piano note, damped, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 9998,
+              "duration_ms": 700,
+              "f0_raw_hz": 151.846,
+              "clarity": 0.394,
+              "f0_folded_hz": 151.846
+            },
+            {
+              "seed": 17917,
+              "duration_ms": 700,
+              "f0_raw_hz": 149.932,
+              "clarity": 0.381,
+              "f0_folded_hz": 149.932
+            },
+            {
+              "seed": 25836,
+              "duration_ms": 700,
+              "f0_raw_hz": 1215.19,
+              "clarity": 0.35,
+              "f0_folded_hz": 151.899
+            },
+            {
+              "seed": 33755,
+              "duration_ms": 700,
+              "f0_raw_hz": 151.558,
+              "clarity": 0.417,
+              "f0_folded_hz": 151.558
+            }
+          ],
+          "pick": 3,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 151.558,
+          "sha256": "fb77eb395322c1bdffc7196e60adcdccb4368cd647e185f3b40cb2d8b8dc96dd"
+        }
+      ]
     },
     {
       "id": "open",
@@ -562,11 +878,11 @@
         "admit"
       ],
       "note": "G4",
-      "f0_hz": 392.573,
-      "prompt": "bright airy synth tone swelling upward",
-      "seed": 38799,
+      "f0_hz": 427.759,
+      "prompt": "bright ascending whale cry",
+      "seed": 62556,
       "file": "roots/open.wav",
-      "sha256": "2877f7db077dd1bbeb16a545b1d2eedcc5da3bda3df047081c068ee6aec0c914",
+      "sha256": "3d529158659069ce9d089b686b3668580864d76872bd27edbada087fb91c6115",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -577,48 +893,34 @@
         {
           "seed": 38799,
           "duration_ms": 700,
-          "f0_raw_hz": 392.573,
-          "clarity": 0.934,
-          "f0_folded_hz": 392.573
+          "f0_raw_hz": 855.107,
+          "clarity": 0.974,
+          "f0_folded_hz": 427.553
         },
         {
           "seed": 46718,
           "duration_ms": 700,
-          "f0_raw_hz": 983.298,
-          "clarity": 0.972,
-          "f0_folded_hz": 491.649
+          "f0_raw_hz": 420.346,
+          "clarity": 0.97,
+          "f0_folded_hz": 420.346
         },
         {
           "seed": 54637,
           "duration_ms": 700,
-          "f0_raw_hz": 986.438,
-          "clarity": 0.97,
-          "f0_folded_hz": 493.219
+          "f0_raw_hz": 843.111,
+          "clarity": 0.969,
+          "f0_folded_hz": 421.556
         },
         {
           "seed": 62556,
           "duration_ms": 700,
-          "f0_raw_hz": 333.605,
-          "clarity": 0.916,
-          "f0_folded_hz": 333.605
-        },
-        {
-          "seed": 70475,
-          "duration_ms": 700,
-          "f0_raw_hz": 333.687,
-          "clarity": 0.915,
-          "f0_folded_hz": 333.687
-        },
-        {
-          "seed": 78394,
-          "duration_ms": 700,
-          "f0_raw_hz": 394.803,
-          "clarity": 0.987,
-          "f0_folded_hz": 394.803
+          "f0_raw_hz": 427.759,
+          "clarity": 0.983,
+          "f0_folded_hz": 427.759
         }
       ],
-      "prompt_full": "bright airy synth tone swelling upward, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 0,
+      "prompt_full": "bright ascending whale cry, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 3,
       "generation_run": 1,
       "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
       "prompt_history": [
@@ -659,6 +961,58 @@
           "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
           "f0_hz": 378.974,
           "sha256": "50667a4a6ca97742471b3613854c3059797167bad86308a836a60464ecdb862a"
+        },
+        {
+          "prompt_full": "bright airy synth tone swelling upward, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 1,
+          "candidates": [
+            {
+              "seed": 38799,
+              "duration_ms": 700,
+              "f0_raw_hz": 392.573,
+              "clarity": 0.934,
+              "f0_folded_hz": 392.573
+            },
+            {
+              "seed": 46718,
+              "duration_ms": 700,
+              "f0_raw_hz": 983.298,
+              "clarity": 0.972,
+              "f0_folded_hz": 491.649
+            },
+            {
+              "seed": 54637,
+              "duration_ms": 700,
+              "f0_raw_hz": 986.438,
+              "clarity": 0.97,
+              "f0_folded_hz": 493.219
+            },
+            {
+              "seed": 62556,
+              "duration_ms": 700,
+              "f0_raw_hz": 333.605,
+              "clarity": 0.916,
+              "f0_folded_hz": 333.605
+            },
+            {
+              "seed": 70475,
+              "duration_ms": 700,
+              "f0_raw_hz": 333.687,
+              "clarity": 0.915,
+              "f0_folded_hz": 333.687
+            },
+            {
+              "seed": 78394,
+              "duration_ms": 700,
+              "f0_raw_hz": 394.803,
+              "clarity": 0.987,
+              "f0_folded_hz": 394.803
+            }
+          ],
+          "pick": 0,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 392.573,
+          "sha256": "2877f7db077dd1bbeb16a545b1d2eedcc5da3bda3df047081c068ee6aec0c914"
         }
       ]
     },
@@ -671,12 +1025,12 @@
         "seal"
       ],
       "note": "E3",
-      "f0_hz": 121.037,
-      "prompt": "falling metallic tone ending in a hard click",
-      "seed": 52885,
+      "f0_hz": 149.859,
+      "prompt": "falling whale groan ending softly",
+      "seed": 37047,
       "file": "roots/close.wav",
-      "sha256": "c4b8bbcead66fbe4180d3440ea18673b05e88ed8c4ba36c46a7fca544d369c4e",
-      "duration_ms": 534,
+      "sha256": "dd4f96131cadb7c2267ee8d51425faee0e991214126637663c395c9ecb4163d9",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "drift",
@@ -686,37 +1040,77 @@
       "candidates": [
         {
           "seed": 37047,
-          "duration_ms": 472,
-          "f0_raw_hz": 234.194,
-          "clarity": 0.474,
-          "f0_folded_hz": 117.097
+          "duration_ms": 700,
+          "f0_raw_hz": 149.859,
+          "clarity": 0.954,
+          "f0_folded_hz": 149.859
         },
         {
           "seed": 44966,
-          "duration_ms": 693,
-          "f0_raw_hz": 132.579,
-          "clarity": 0.368,
-          "f0_folded_hz": 132.579
+          "duration_ms": 700,
+          "f0_raw_hz": 150.38,
+          "clarity": 0.958,
+          "f0_folded_hz": 150.38
         },
         {
           "seed": 52885,
-          "duration_ms": 534,
-          "f0_raw_hz": 242.074,
-          "clarity": 0.515,
-          "f0_folded_hz": 121.037
+          "duration_ms": 700,
+          "f0_raw_hz": 150.537,
+          "clarity": 0.95,
+          "f0_folded_hz": 150.537
         },
         {
           "seed": 60804,
-          "duration_ms": 571,
-          "f0_raw_hz": 1164.131,
-          "clarity": 0.289,
-          "f0_folded_hz": 145.516
+          "duration_ms": 700,
+          "f0_raw_hz": 151.048,
+          "clarity": 0.953,
+          "f0_folded_hz": 151.048
         }
       ],
-      "prompt_full": "falling metallic tone ending in a hard click, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 2,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "falling whale groan ending softly, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "falling metallic tone ending in a hard click, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 37047,
+              "duration_ms": 472,
+              "f0_raw_hz": 234.194,
+              "clarity": 0.474,
+              "f0_folded_hz": 117.097
+            },
+            {
+              "seed": 44966,
+              "duration_ms": 693,
+              "f0_raw_hz": 132.579,
+              "clarity": 0.368,
+              "f0_folded_hz": 132.579
+            },
+            {
+              "seed": 52885,
+              "duration_ms": 534,
+              "f0_raw_hz": 242.074,
+              "clarity": 0.515,
+              "f0_folded_hz": 121.037
+            },
+            {
+              "seed": 60804,
+              "duration_ms": 571,
+              "f0_raw_hz": 1164.131,
+              "clarity": 0.289,
+              "f0_folded_hz": 145.516
+            }
+          ],
+          "pick": 2,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 121.037,
+          "sha256": "c4b8bbcead66fbe4180d3440ea18673b05e88ed8c4ba36c46a7fca544d369c4e"
+        }
+      ]
     },
     {
       "id": "grow",
@@ -727,11 +1121,11 @@
         "increase"
       ],
       "note": "A3",
-      "f0_hz": 269.404,
-      "prompt": "swelling overdriven organ drone",
+      "f0_hz": 162.486,
+      "prompt": "swelling chorus of whale tones",
       "seed": 13445,
       "file": "roots/grow.wav",
-      "sha256": "24c3d94d8a5ece8ed87047117f128dffcef014c781d08e2b53955fdddec8c10b",
+      "sha256": "c681f3f895b0caf0e4943a31032b8d694d5b37aea92ee5338ecf0f9bcde9dfda",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -742,36 +1136,76 @@
         {
           "seed": 13445,
           "duration_ms": 700,
-          "f0_raw_hz": 269.404,
-          "clarity": 0.749,
-          "f0_folded_hz": 269.404
+          "f0_raw_hz": 162.486,
+          "clarity": 0.917,
+          "f0_folded_hz": 162.486
         },
         {
           "seed": 21364,
           "duration_ms": 700,
-          "f0_raw_hz": 268.372,
-          "clarity": 0.668,
-          "f0_folded_hz": 268.372
+          "f0_raw_hz": 341.693,
+          "clarity": 0.767,
+          "f0_folded_hz": 170.847
         },
         {
           "seed": 29283,
           "duration_ms": 700,
-          "f0_raw_hz": 264.433,
-          "clarity": 0.722,
-          "f0_folded_hz": 264.433
+          "f0_raw_hz": 160.642,
+          "clarity": 0.957,
+          "f0_folded_hz": 160.642
         },
         {
           "seed": 37202,
           "duration_ms": 700,
-          "f0_raw_hz": 270.461,
-          "clarity": 0.847,
-          "f0_folded_hz": 270.461
+          "f0_raw_hz": 158.672,
+          "clarity": 0.924,
+          "f0_folded_hz": 158.672
         }
       ],
-      "prompt_full": "swelling overdriven organ drone, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "prompt_full": "swelling chorus of whale tones, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
       "pick": 0,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "swelling overdriven organ drone, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 13445,
+              "duration_ms": 700,
+              "f0_raw_hz": 269.404,
+              "clarity": 0.749,
+              "f0_folded_hz": 269.404
+            },
+            {
+              "seed": 21364,
+              "duration_ms": 700,
+              "f0_raw_hz": 268.372,
+              "clarity": 0.668,
+              "f0_folded_hz": 268.372
+            },
+            {
+              "seed": 29283,
+              "duration_ms": 700,
+              "f0_raw_hz": 264.433,
+              "clarity": 0.722,
+              "f0_folded_hz": 264.433
+            },
+            {
+              "seed": 37202,
+              "duration_ms": 700,
+              "f0_raw_hz": 270.461,
+              "clarity": 0.847,
+              "f0_folded_hz": 270.461
+            }
+          ],
+          "pick": 0,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 269.404,
+          "sha256": "24c3d94d8a5ece8ed87047117f128dffcef014c781d08e2b53955fdddec8c10b"
+        }
+      ]
     },
     {
       "id": "break",
@@ -782,12 +1216,12 @@
         "divide"
       ],
       "note": "D4",
-      "f0_hz": 246.97,
-      "prompt": "struck glass with a cracked ring",
-      "seed": 56786,
+      "f0_hz": 283.789,
+      "prompt": "cracking whale squeal, fractured",
+      "seed": 48867,
       "file": "roots/break.wav",
-      "sha256": "211cd3ff61bd74c44369de596a4679f38a695b65772e78a2862abb67ba4b8932",
-      "duration_ms": 479,
+      "sha256": "68c49ea4269c33feaf2356026b05c63424e965eb07171c0ab018047c0efadbc5",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "split",
@@ -796,37 +1230,77 @@
       "candidates": [
         {
           "seed": 40948,
-          "duration_ms": 517,
-          "f0_raw_hz": 1144.801,
-          "clarity": 0.718,
-          "f0_folded_hz": 286.2
+          "duration_ms": 700,
+          "f0_raw_hz": 1000.468,
+          "clarity": 0.891,
+          "f0_folded_hz": 250.117
         },
         {
           "seed": 48867,
-          "duration_ms": 496,
-          "f0_raw_hz": 1143.784,
-          "clarity": 0.398,
-          "f0_folded_hz": 285.946
+          "duration_ms": 700,
+          "f0_raw_hz": 567.577,
+          "clarity": 0.529,
+          "f0_folded_hz": 283.789
         },
         {
           "seed": 56786,
-          "duration_ms": 479,
-          "f0_raw_hz": 493.939,
-          "clarity": 0.553,
-          "f0_folded_hz": 246.97
+          "duration_ms": 700,
+          "f0_raw_hz": 1139.869,
+          "clarity": 0.705,
+          "f0_folded_hz": 284.967
         },
         {
           "seed": 64705,
-          "duration_ms": 555,
-          "f0_raw_hz": 1143.447,
-          "clarity": 0.497,
-          "f0_folded_hz": 285.862
+          "duration_ms": 700,
+          "f0_raw_hz": 377.157,
+          "clarity": 0.685,
+          "f0_folded_hz": 377.157
         }
       ],
-      "prompt_full": "struck glass with a cracked ring, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 2,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "cracking whale squeal, fractured, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 1,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "struck glass with a cracked ring, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 40948,
+              "duration_ms": 517,
+              "f0_raw_hz": 1144.801,
+              "clarity": 0.718,
+              "f0_folded_hz": 286.2
+            },
+            {
+              "seed": 48867,
+              "duration_ms": 496,
+              "f0_raw_hz": 1143.784,
+              "clarity": 0.398,
+              "f0_folded_hz": 285.946
+            },
+            {
+              "seed": 56786,
+              "duration_ms": 479,
+              "f0_raw_hz": 493.939,
+              "clarity": 0.553,
+              "f0_folded_hz": 246.97
+            },
+            {
+              "seed": 64705,
+              "duration_ms": 555,
+              "f0_raw_hz": 1143.447,
+              "clarity": 0.497,
+              "f0_folded_hz": 285.862
+            }
+          ],
+          "pick": 2,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 246.97,
+          "sha256": "211cd3ff61bd74c44369de596a4679f38a695b65772e78a2862abb67ba4b8932"
+        }
+      ]
     },
     {
       "id": "remain",
@@ -837,11 +1311,11 @@
         "persist"
       ],
       "note": "G3",
-      "f0_hz": 170.193,
-      "prompt": "steady electrical hum with harsh harmonics",
-      "seed": 14522,
+      "f0_hz": 154.7,
+      "prompt": "steady deep whale hum, unchanging",
+      "seed": 6603,
       "file": "roots/remain.wav",
-      "sha256": "898593bc53be6d61f99b77013ef315a7a99e7732421be629dba7fb7596795722",
+      "sha256": "342a8b361a15380270ff05796964943f6aa58f732e689d63705d91b6de0260ea",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -851,36 +1325,76 @@
         {
           "seed": 90764,
           "duration_ms": 700,
-          "f0_raw_hz": 86.654,
-          "clarity": 0.127,
-          "f0_folded_hz": 173.307
+          "f0_raw_hz": 147.863,
+          "clarity": 0.956,
+          "f0_folded_hz": 147.863
         },
         {
           "seed": 98683,
           "duration_ms": 700,
-          "f0_raw_hz": 86.645,
-          "clarity": 0.19,
-          "f0_folded_hz": 173.29
+          "f0_raw_hz": 146.247,
+          "clarity": 0.962,
+          "f0_folded_hz": 146.247
         },
         {
           "seed": 6603,
           "duration_ms": 700,
-          "f0_raw_hz": 86.658,
-          "clarity": 0.18,
-          "f0_folded_hz": 173.316
+          "f0_raw_hz": 154.7,
+          "clarity": 0.93,
+          "f0_folded_hz": 154.7
         },
         {
           "seed": 14522,
           "duration_ms": 700,
-          "f0_raw_hz": 170.193,
-          "clarity": 0.136,
-          "f0_folded_hz": 170.193
+          "f0_raw_hz": 146.046,
+          "clarity": 0.955,
+          "f0_folded_hz": 146.046
         }
       ],
-      "prompt_full": "steady electrical hum with harsh harmonics, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 3,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "steady deep whale hum, unchanging, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "steady electrical hum with harsh harmonics, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 90764,
+              "duration_ms": 700,
+              "f0_raw_hz": 86.654,
+              "clarity": 0.127,
+              "f0_folded_hz": 173.307
+            },
+            {
+              "seed": 98683,
+              "duration_ms": 700,
+              "f0_raw_hz": 86.645,
+              "clarity": 0.19,
+              "f0_folded_hz": 173.29
+            },
+            {
+              "seed": 6603,
+              "duration_ms": 700,
+              "f0_raw_hz": 86.658,
+              "clarity": 0.18,
+              "f0_folded_hz": 173.316
+            },
+            {
+              "seed": 14522,
+              "duration_ms": 700,
+              "f0_raw_hz": 170.193,
+              "clarity": 0.136,
+              "f0_folded_hz": 170.193
+            }
+          ],
+          "pick": 3,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": 170.193,
+          "sha256": "898593bc53be6d61f99b77013ef315a7a99e7732421be629dba7fb7596795722"
+        }
+      ]
     },
     {
       "id": "light",
@@ -890,10 +1404,10 @@
         "light",
         "signal"
       ],
-      "prompt": "bitcrushed high hiss, sizzling",
-      "seed": 93633,
+      "prompt": "high shimmering whale whistles",
+      "seed": 1553,
       "file": "roots/light.wav",
-      "sha256": "aeb0264f8fe49c9ce8e2c8eaf33a82a0125aba9e405aef52e01fba4340a9604d",
+      "sha256": "1221292c4c490a1a884c9e6f19f8012bb0ad95e1c49faa04fd9ef93d7e49420c",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -904,28 +1418,60 @@
         {
           "seed": 85714,
           "duration_ms": 700,
-          "early_energy": 45.817
+          "early_energy": 23.725
         },
         {
           "seed": 93633,
           "duration_ms": 700,
-          "early_energy": 348.896
+          "early_energy": 32.206
         },
         {
           "seed": 1553,
           "duration_ms": 700,
-          "early_energy": 150.129
+          "early_energy": 101.044
         },
         {
           "seed": 9472,
           "duration_ms": 700,
-          "early_energy": 352.117
+          "early_energy": 58.18
         }
       ],
-      "prompt_full": "bitcrushed high hiss, sizzling, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 1,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "high shimmering whale whistles, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "bitcrushed high hiss, sizzling, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 85714,
+              "duration_ms": 700,
+              "early_energy": 45.817
+            },
+            {
+              "seed": 93633,
+              "duration_ms": 700,
+              "early_energy": 348.896
+            },
+            {
+              "seed": 1553,
+              "duration_ms": 700,
+              "early_energy": 150.129
+            },
+            {
+              "seed": 9472,
+              "duration_ms": 700,
+              "early_energy": 352.117
+            }
+          ],
+          "pick": 1,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "aeb0264f8fe49c9ce8e2c8eaf33a82a0125aba9e405aef52e01fba4340a9604d"
+        }
+      ]
     },
     {
       "id": "water",
@@ -935,10 +1481,10 @@
         "water",
         "flow"
       ],
-      "prompt": "thick bubbling liquid gurgle, low and wet",
+      "prompt": "underwater bubbles and distant currents",
       "seed": 88470,
       "file": "roots/water.wav",
-      "sha256": "0dbd8f643b3410fcaf7389a852497a326c88ab1ce3d97c201e4015d4f6a2306e",
+      "sha256": "00b431a22bc8450fb876b5a8eb91617b63c946c2d175d7d2bac921791b8f44b2",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -950,35 +1496,25 @@
         {
           "seed": 64713,
           "duration_ms": 700,
-          "early_energy": 134.102
+          "early_energy": 577.806
         },
         {
           "seed": 72632,
           "duration_ms": 700,
-          "early_energy": 153.827
+          "early_energy": 413.35
         },
         {
           "seed": 80551,
           "duration_ms": 700,
-          "early_energy": 117.476
+          "early_energy": 281.228
         },
         {
           "seed": 88470,
           "duration_ms": 700,
-          "early_energy": 133.144
-        },
-        {
-          "seed": 96389,
-          "duration_ms": 700,
-          "early_energy": 190.467
-        },
-        {
-          "seed": 4309,
-          "duration_ms": 700,
-          "early_energy": 137.792
+          "early_energy": 367.873
         }
       ],
-      "prompt_full": "thick bubbling liquid gurgle, low and wet, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+      "prompt_full": "underwater bubbles and distant currents, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
       "pick": 3,
       "generation_run": 1,
       "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
@@ -1012,6 +1548,46 @@
           "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
           "f0_hz": null,
           "sha256": "83c7925d9dad4910226da468927498ff8f1960b6f70aabfd3b9ba4ce90181db7"
+        },
+        {
+          "prompt_full": "thick bubbling liquid gurgle, low and wet, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 1,
+          "candidates": [
+            {
+              "seed": 64713,
+              "duration_ms": 700,
+              "early_energy": 134.102
+            },
+            {
+              "seed": 72632,
+              "duration_ms": 700,
+              "early_energy": 153.827
+            },
+            {
+              "seed": 80551,
+              "duration_ms": 700,
+              "early_energy": 117.476
+            },
+            {
+              "seed": 88470,
+              "duration_ms": 700,
+              "early_energy": 133.144
+            },
+            {
+              "seed": 96389,
+              "duration_ms": 700,
+              "early_energy": 190.467
+            },
+            {
+              "seed": 4309,
+              "duration_ms": 700,
+              "early_energy": 137.792
+            }
+          ],
+          "pick": 3,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "0dbd8f643b3410fcaf7389a852497a326c88ab1ce3d97c201e4015d4f6a2306e"
         }
       ]
     },
@@ -1023,10 +1599,10 @@
         "ground",
         "substrate"
       ],
-      "prompt": "distorted sub rumble, short",
-      "seed": 82259,
+      "prompt": "deep seafloor rumble",
+      "seed": 98097,
       "file": "roots/ground.wav",
-      "sha256": "6c99f56d1f175b62f5cc7b5d840e367715cb5e7436e439a4fd71ec32c1ef1f7c",
+      "sha256": "9eed60babf3cc0ddc5e39579891f36452c26da5f8a050774dd814aebdd1a2817",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1036,28 +1612,60 @@
         {
           "seed": 74340,
           "duration_ms": 700,
-          "early_energy": 1417.634
+          "early_energy": 361.407
         },
         {
           "seed": 82259,
           "duration_ms": 700,
-          "early_energy": 746.07
+          "early_energy": 235.865
         },
         {
           "seed": 90178,
           "duration_ms": 700,
-          "early_energy": 850.926
+          "early_energy": 241.908
         },
         {
           "seed": 98097,
           "duration_ms": 700,
-          "early_energy": 1329.927
+          "early_energy": 225.962
         }
       ],
-      "prompt_full": "distorted sub rumble, short, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 1,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "deep seafloor rumble, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 3,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "distorted sub rumble, short, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 74340,
+              "duration_ms": 700,
+              "early_energy": 1417.634
+            },
+            {
+              "seed": 82259,
+              "duration_ms": 700,
+              "early_energy": 746.07
+            },
+            {
+              "seed": 90178,
+              "duration_ms": 700,
+              "early_energy": 850.926
+            },
+            {
+              "seed": 98097,
+              "duration_ms": 700,
+              "early_energy": 1329.927
+            }
+          ],
+          "pick": 1,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "6c99f56d1f175b62f5cc7b5d840e367715cb5e7436e439a4fd71ec32c1ef1f7c"
+        }
+      ]
     },
     {
       "id": "pattern",
@@ -1067,10 +1675,10 @@
         "pattern",
         "structure"
       ],
-      "prompt": "hard gated mechanical ticking",
-      "seed": 60680,
+      "prompt": "rhythmic whale echolocation clicks",
+      "seed": 68599,
       "file": "roots/pattern.wav",
-      "sha256": "a97d8b9aac22ef8a3c41663af370f2ecbe177ad8915069a7cd76ea16e90c6a6e",
+      "sha256": "24c6734e8d867349870adcb5cc9b9c04b30d8d7ff39cb8081f25cf453d10b184",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1081,29 +1689,61 @@
       "candidates": [
         {
           "seed": 44842,
-          "duration_ms": 361,
-          "early_energy": 13.57
+          "duration_ms": 700,
+          "early_energy": 9.34
         },
         {
           "seed": 52761,
-          "duration_ms": 613,
-          "early_energy": 12.17
+          "duration_ms": 700,
+          "early_energy": 21.95
         },
         {
           "seed": 60680,
           "duration_ms": 700,
-          "early_energy": 15.801
+          "early_energy": 18.305
         },
         {
           "seed": 68599,
-          "duration_ms": 612,
-          "early_energy": 13.541
+          "duration_ms": 700,
+          "early_energy": 22.537
         }
       ],
-      "prompt_full": "hard gated mechanical ticking, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 2,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "rhythmic whale echolocation clicks, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 3,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "hard gated mechanical ticking, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 44842,
+              "duration_ms": 361,
+              "early_energy": 13.57
+            },
+            {
+              "seed": 52761,
+              "duration_ms": 613,
+              "early_energy": 12.17
+            },
+            {
+              "seed": 60680,
+              "duration_ms": 700,
+              "early_energy": 15.801
+            },
+            {
+              "seed": 68599,
+              "duration_ms": 612,
+              "early_energy": 13.541
+            }
+          ],
+          "pick": 2,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "a97d8b9aac22ef8a3c41663af370f2ecbe177ad8915069a7cd76ea16e90c6a6e"
+        }
+      ]
     },
     {
       "id": "body",
@@ -1114,11 +1754,11 @@
         "vessel",
         "device"
       ],
-      "prompt": "short distorted membrane thud",
-      "seed": 19371,
+      "prompt": "soft thump of a large body underwater",
+      "seed": 35209,
       "file": "roots/body.wav",
-      "sha256": "866b107e185cb1b79437cb15d4dd22bc21278865b190c7b4c9afd31b69f87229",
-      "duration_ms": 310,
+      "sha256": "98e2da5aea91b3fae84f912ed8a9b6e188de761ee89505fb69c522cb5bcffc87",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "center"
@@ -1126,29 +1766,61 @@
       "candidates": [
         {
           "seed": 19371,
-          "duration_ms": 310,
-          "early_energy": 131.395
+          "duration_ms": 700,
+          "early_energy": 265.202
         },
         {
           "seed": 27290,
-          "duration_ms": 265,
-          "early_energy": 212.059
+          "duration_ms": 700,
+          "early_energy": 327.586
         },
         {
           "seed": 35209,
-          "duration_ms": 157,
-          "early_energy": 192.354
+          "duration_ms": 700,
+          "early_energy": 149.469
         },
         {
           "seed": 43128,
-          "duration_ms": 270,
-          "early_energy": 310.666
+          "duration_ms": 700,
+          "early_energy": 481.581
         }
       ],
-      "prompt_full": "short distorted membrane thud, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 0,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "soft thump of a large body underwater, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 2,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "short distorted membrane thud, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 19371,
+              "duration_ms": 310,
+              "early_energy": 131.395
+            },
+            {
+              "seed": 27290,
+              "duration_ms": 265,
+              "early_energy": 212.059
+            },
+            {
+              "seed": 35209,
+              "duration_ms": 157,
+              "early_energy": 192.354
+            },
+            {
+              "seed": 43128,
+              "duration_ms": 270,
+              "early_energy": 310.666
+            }
+          ],
+          "pick": 0,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "866b107e185cb1b79437cb15d4dd22bc21278865b190c7b4c9afd31b69f87229"
+        }
+      ]
     },
     {
       "id": "time",
@@ -1158,11 +1830,11 @@
         "time",
         "duration"
       ],
-      "prompt": "granular sand bursts, dry and sharp",
-      "seed": 84636,
+      "prompt": "slow tidal wash, distant",
+      "seed": 68798,
       "file": "roots/time.wav",
-      "sha256": "a66905c98360ac745b08d97d0e3ba75eab83c1bd228bddcecd1744aa8a828dd7",
-      "duration_ms": 682,
+      "sha256": "3764b993bc2f18043ab906f14bef74b39d815c7bb12de16b1a3bc3a64fc725c0",
+      "duration_ms": 700,
       "status": "generated",
       "space": {
         "type": "orbit",
@@ -1173,28 +1845,60 @@
         {
           "seed": 68798,
           "duration_ms": 700,
-          "early_energy": 83.37
+          "early_energy": 56.58
         },
         {
           "seed": 76717,
           "duration_ms": 700,
-          "early_energy": 71.755
+          "early_energy": 39.511
         },
         {
           "seed": 84636,
-          "duration_ms": 682,
-          "early_energy": 130.071
+          "duration_ms": 700,
+          "early_energy": 27.374
         },
         {
           "seed": 92555,
-          "duration_ms": 697,
-          "early_energy": 167.713
+          "duration_ms": 700,
+          "early_energy": 37.081
         }
       ],
-      "prompt_full": "granular sand bursts, dry and sharp, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 2,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "slow tidal wash, distant, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "granular sand bursts, dry and sharp, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 68798,
+              "duration_ms": 700,
+              "early_energy": 83.37
+            },
+            {
+              "seed": 76717,
+              "duration_ms": 700,
+              "early_energy": 71.755
+            },
+            {
+              "seed": 84636,
+              "duration_ms": 682,
+              "early_energy": 130.071
+            },
+            {
+              "seed": 92555,
+              "duration_ms": 697,
+              "early_energy": 167.713
+            }
+          ],
+          "pick": 2,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "a66905c98360ac745b08d97d0e3ba75eab83c1bd228bddcecd1744aa8a828dd7"
+        }
+      ]
     },
     {
       "id": "other",
@@ -1204,10 +1908,10 @@
         "other",
         "not self"
       ],
-      "prompt": "metallic noise ringing through a comb filter",
-      "seed": 21016,
+      "prompt": "distant alien whale call, far away",
+      "seed": 5178,
       "file": "roots/other.wav",
-      "sha256": "f167c13b07069811ef4c98add7de060edb421e4b4a3d85c25905c42cfa2fc838",
+      "sha256": "8bad527121ba02bf6e9af3a3a9983260baace702b6a98cb9c25f9acb99a0ea1b",
       "duration_ms": 700,
       "status": "generated",
       "space": {
@@ -1217,29 +1921,61 @@
       "candidates": [
         {
           "seed": 5178,
-          "duration_ms": 227,
-          "early_energy": 26.077
+          "duration_ms": 700,
+          "early_energy": 50.171
         },
         {
           "seed": 13097,
-          "duration_ms": 485,
-          "early_energy": 37.209
+          "duration_ms": 700,
+          "early_energy": 458.169
         },
         {
           "seed": 21016,
           "duration_ms": 700,
-          "early_energy": 201.303
+          "early_energy": 287.677
         },
         {
           "seed": 28935,
           "duration_ms": 700,
-          "early_energy": 18.376
+          "early_energy": 415.695
         }
       ],
-      "prompt_full": "metallic noise ringing through a comb filter, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
-      "pick": 2,
-      "generation_run": 0,
-      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates"
+      "prompt_full": "distant alien whale call, far away, isolated, one shot, dry, mono, organic, alien, no reverb, no music, no voice",
+      "pick": 0,
+      "generation_run": 1,
+      "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+      "prompt_history": [
+        {
+          "prompt_full": "metallic noise ringing through a comb filter, isolated, one shot, dry, mono, harsh, no reverb, no music, no voice",
+          "generation_run": 0,
+          "candidates": [
+            {
+              "seed": 5178,
+              "duration_ms": 227,
+              "early_energy": 26.077
+            },
+            {
+              "seed": 13097,
+              "duration_ms": 485,
+              "early_energy": 37.209
+            },
+            {
+              "seed": 21016,
+              "duration_ms": 700,
+              "early_energy": 201.303
+            },
+            {
+              "seed": 28935,
+              "duration_ms": 700,
+              "early_energy": 18.376
+            }
+          ],
+          "pick": 2,
+          "pick_method": "spectral: max-min distance in Laplacian eigenmap of all candidates",
+          "f0_hz": null,
+          "sha256": "f167c13b07069811ef4c98add7de060edb421e4b4a3d85c25905c42cfa2fc838"
+        }
+      ]
     }
   ],
   "generation_runs": [

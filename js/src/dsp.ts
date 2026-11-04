@@ -257,3 +257,63 @@ export function buzz(hz: number, len: number, g = 1): Signal {
   }
   return y;
 }
+
+// Whale-like call: a tone with a slow vibrato and a glide over its length,
+// with soft second and third harmonics. Phase is accumulated per sample.
+export function call(
+  hz: number, len: number, glideSt: number, vibHz: number, vibSt: number, g = 1,
+): Signal {
+  const y = zeros(len);
+  let ph = 0;
+  const att = Math.min(ms(40), Math.floor(len / 3));
+  const rel = Math.min(ms(80), Math.floor(len / 2));
+  for (let i = 0; i < len; i++) {
+    const st = (glideSt * i) / Math.max(1, len - 1) + vibSt * Math.sin((2 * Math.PI * vibHz * i) / SR);
+    ph += (2 * Math.PI * hz * Math.pow(2, st / 12)) / SR;
+    let env = 1;
+    if (i < att) env = i / att;
+    if (i >= len - rel) env = Math.min(env, (len - 1 - i) / rel);
+    y[i] = g * env * (Math.sin(ph) + 0.3 * Math.sin(2 * ph) + 0.1 * Math.sin(3 * ph));
+  }
+  return y;
+}
+
+// Hyperspace reverb: 4-line feedback delay network with a Householder
+// matrix, one-pole damping in the loop, 30 ms pre-delay. Different line
+// lengths per channel decorrelate left and right. Returns the wet signal,
+// tail-extended.
+const FDN = [
+  [1931, 2477, 3037, 3517],
+  [2011, 2591, 3119, 3637],
+];
+const FDN_FEEDBACK = 0.86;
+const FDN_DAMP_HZ = 4500;
+
+export function spaceReverb(x: Signal, channel: 0 | 1, tail = ms(3500)): Signal {
+  const D = FDN[channel];
+  const n = x.length + tail;
+  const pre = ms(30);
+  const bufs = D.map((d) => new Float64Array(d));
+  const pos = [0, 0, 0, 0];
+  const lp = [0, 0, 0, 0];
+  const a = 1 - Math.exp((-2 * Math.PI * FDN_DAMP_HZ) / SR);
+  const y = zeros(n);
+  const o = [0, 0, 0, 0];
+  for (let i = 0; i < n; i++) {
+    const j = i - pre;
+    const inp = j >= 0 && j < x.length ? x[j] : 0;
+    let s = 0;
+    for (let k = 0; k < 4; k++) {
+      o[k] = bufs[k][pos[k]];
+      s += o[k];
+    }
+    y[i] = s * 0.25;
+    const m = s * 0.5;
+    for (let k = 0; k < 4; k++) {
+      lp[k] += a * (o[k] - m - lp[k]);
+      bufs[k][pos[k]] = inp * 0.5 + FDN_FEEDBACK * lp[k];
+      pos[k] = (pos[k] + 1) % D[k];
+    }
+  }
+  return y;
+}

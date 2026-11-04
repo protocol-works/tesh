@@ -7,9 +7,9 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from .dsp import (
-    SR, biquad, buzz, concat, crossfade, fades, fixed, gain, hash32, idx, mix_into,
-    ms, one_pole, peak, prng, reverb, reverse, ringmod, saturate, semitones, sweep,
-    varispeed, zeros,
+    SR, biquad, call, concat, crossfade, fades, fixed, gain, hash32, idx, mix_into,
+    ms, one_pole, peak, prng, reverb, reverse, ringmod, saturate, semitones,
+    space_reverb, sweep, varispeed, zeros,
 )
 from .grammar import CONTENT, currents, default_lexicon, links, ops, pronoun_hz, pronouns, quantifiers, roles
 from .script import write_script
@@ -27,8 +27,11 @@ PRE_ROLL = ms(50)
 TAIL = ms(300)
 PEAK = 0.8912509381337456
 STAGGER = ms(15)
-RING_GAIN = 1.5
-DRIVE = 2.2
+RING_GAIN = 0.7
+DRIVE = 1.3
+SPACE_WET = 0.35
+DOPPLER = 0.015
+PRONOUN_CALL = {"mi": (1.5, 5.5, 0.25), "yu": (-1.5, 5.5, 0.25), "they": (0, 8, 0.4)}
 
 _NOTE_SEMIS = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
 
@@ -120,7 +123,8 @@ class _Renderer:
 
     def element(self, rid: str) -> np.ndarray:
         if rid in pronoun_hz:
-            return fades(buzz(pronoun_hz[rid], ms(150), 0.35), ms(5))
+            glide, vhz, vst = PRONOUN_CALL[rid]
+            return call(pronoun_hz[rid], ms(260), glide, vhz, vst, 0.45)
         entry = self.by_id.get(rid)
         x = self.bank.get(rid)
         if entry is None or x is None:
@@ -216,9 +220,11 @@ class _Renderer:
         if role == "through":
             return pan(biquad(x, "bandpass", fixed(1414), 0.7), 0)
         if role == "toward":
-            return pan_sweep(biquad(x, "lowpass", sweep(500, 16000), 0.7071), -1, 1)
+            d = varispeed(x, lambda p, n: 1 + DOPPLER - 2 * DOPPLER * (p / n))
+            return pan_sweep(biquad(d, "lowpass", sweep(500, 16000), 0.7071), -1, 1)
         if role == "from":
-            return pan_sweep(biquad(x, "lowpass", sweep(16000, 500), 0.7071), 1, -1)
+            d = varispeed(x, lambda p, n: 1 - DOPPLER)
+            return pan_sweep(biquad(d, "lowpass", sweep(16000, 500), 0.7071), 1, -1)
         if role == "between":
             return concat(x, zeros(ms(12))), concat(zeros(ms(12)), x)
         if role == "as":
@@ -294,9 +300,9 @@ class _Renderer:
 
     def mood(self, m: str) -> np.ndarray:
         if m == "ask":
-            return concat(fades(buzz(880, ms(60), 0.25), ms(5)), fades(buzz(1318.5102276514797, ms(60), 0.25), ms(5)))
+            return call(880, ms(240), 5, 6, 0.2, 0.3)
         if m == "urge":
-            return fades(buzz(220, ms(100), 0.35), ms(5))
+            return call(220, ms(260), -3, 4, 0.15, 0.4)
         return zeros(0)
 
     def utterance(self, ir) -> Track:
@@ -347,9 +353,27 @@ def render(text_or_ir, bank: Bank, lexicon=None, channels: int = 2, script: bool
     renderer = _Renderer(bank, lex)
     t = renderer.utterance(ir)
     L, R = saturate(t.L, DRIVE), saturate(t.R, DRIVE)
+    wl, wr = space_reverb(L, 0), space_reverb(R, 1)
+    L2, R2 = zeros(len(wl)), zeros(len(wl))
+    mix_into(L2, L, 0)
+    mix_into(R2, R, 0)
+    mix_into(L2, wl, 0, SPACE_WET)
+    mix_into(R2, wr, 0, SPACE_WET)
+    L, R = L2, R2
     if script:
         write_script(L, renderer.spans)
         write_script(R, renderer.spans)
+    pk = max(peak(L), peak(R))
+    thr = pk * 0.001
+    loud = np.nonzero((np.abs(L) > thr) | (np.abs(R) > thr))[0]
+    last = int(loud[-1]) if len(loud) else 0
+    keep = min(len(L), last + ms(150))
+    L, R = L[:keep].copy(), R[:keep].copy()
+    f = min(ms(150), keep)
+    for i in range(f):
+        g_ = i / f
+        L[keep - 1 - i] *= g_
+        R[keep - 1 - i] *= g_
     if channels == 1:
         m = (L + R) * math.sqrt(0.5)
         g = PEAK / peak(m) if peak(m) > 0 else 1

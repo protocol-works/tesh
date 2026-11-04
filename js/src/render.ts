@@ -7,7 +7,7 @@ import { parse, contentRoles } from "./parse";
 import {
   type Signal, SR, ms, zeros, gain, envelope, fades, reverse, concat, mixInto,
   crossfade, varispeed, semitones, biquad, onePole, sweep, fixed, reverb,
-  peak, prng, hash32, saturate, ringmod, buzz,
+  peak, prng, hash32, saturate, ringmod, call, spaceReverb,
 } from "./dsp";
 
 // Root audio, by root id, as float64 mono at the lexicon sample rate.
@@ -30,8 +30,17 @@ const PRE_ROLL = ms(50);
 const TAIL = ms(300);
 const PEAK = 0.8912509381337456; // -1 dBFS
 const STAGGER = ms(15); // compound modifiers enter one after another
-const RING_GAIN = 1.5; // head x modifier cross-product layer
-const DRIVE = 2.2; // master saturation
+const RING_GAIN = 0.7; // head x modifier cross-product layer
+const DRIVE = 1.3; // master saturation, gentle
+const SPACE_WET = 0.35; // hyperspace reverb send
+const DOPPLER = 0.015; // toward/from pitch deviation as a participant passes
+
+// pronoun calls: [glide in semitones, vibrato Hz, vibrato depth in semitones]
+const PRONOUN_CALL: Record<string, [number, number, number]> = {
+  mi: [1.5, 5.5, 0.25],
+  yu: [-1.5, 5.5, 0.25],
+  they: [0, 8, 0.4],
+};
 
 type Stereo = { L: Signal; R: Signal };
 
@@ -163,7 +172,10 @@ class Renderer {
 
   private element(id: string): Signal {
     const hz = pronounHz.get(id);
-    if (hz !== undefined) return fades(buzz(hz, ms(150), 0.35), ms(5));
+    if (hz !== undefined) {
+      const [glide, vhz, vst] = PRONOUN_CALL[id];
+      return call(hz, ms(260), glide, vhz, vst, 0.45);
+    }
     const entry = this.byId.get(id);
     const x = this.bank.get(id);
     if (!entry || !x) throw new Error(`no audio for root "${id}"`);
@@ -272,10 +284,15 @@ class Renderer {
         return pan(gain(x, 0.7), 0.3);
       case "through":
         return pan(biquad(x, "bandpass", fixed(1414), 0.7), 0);
-      case "toward":
-        return panSweep(biquad(x, "lowpass", sweep(500, 16000), 0.7071), -1, 1);
-      case "from":
-        return panSweep(biquad(x, "lowpass", sweep(16000, 500), 0.7071), 1, -1);
+      case "toward": {
+        // approaches and passes: Doppler from above to below the true pitch
+        const d = varispeed(x, (p, n) => 1 + DOPPLER - 2 * DOPPLER * (p / n));
+        return panSweep(biquad(d, "lowpass", sweep(500, 16000), 0.7071), -1, 1);
+      }
+      case "from": {
+        const d = varispeed(x, () => 1 - DOPPLER);
+        return panSweep(biquad(d, "lowpass", sweep(16000, 500), 0.7071), 1, -1);
+      }
       case "between":
         return { L: concat(x, zeros(ms(12))), R: delay(x, ms(12)) };
       case "as":
@@ -364,8 +381,8 @@ class Renderer {
   }
 
   mood(m: string): Signal {
-    if (m === "ask") return concat(fades(buzz(880, ms(60), 0.25), ms(5)), fades(buzz(1318.5102276514797, ms(60), 0.25), ms(5)));
-    if (m === "urge") return fades(buzz(220, ms(100), 0.35), ms(5));
+    if (m === "ask") return call(880, ms(240), 5, 6, 0.2, 0.3);
+    if (m === "urge") return call(220, ms(260), -3, 4, 0.15, 0.4);
     return zeros(0);
   }
 
@@ -423,15 +440,41 @@ export function render(input: string | Ir, opts: RenderOptions): Float32Array[] 
   const ir = typeof input === "string" ? parse(input, lex) : input;
   const renderer = new Renderer(opts.bank, lex);
   const t = renderer.utterance(ir);
-  const n = t.length;
-  let L = zeros(n), R = zeros(n);
+  const n0 = t.length;
+  let L = zeros(n0), R = zeros(n0);
   L.set(t.L); R.set(t.R);
   L = saturate(L, DRIVE);
   R = saturate(R, DRIVE);
+  // hyperspace: the whole utterance sits in one vast, damped space
+  const wl = spaceReverb(L, 0), wr = spaceReverb(R, 1);
+  const N = wl.length;
+  const L2 = zeros(N), R2 = zeros(N);
+  mixInto(L2, L, 0); mixInto(R2, R, 0);
+  mixInto(L2, wl, 0, SPACE_WET); mixInto(R2, wr, 0, SPACE_WET);
+  L = L2; R = R2;
   if (opts.script ?? true) {
     writeScript(L, renderer.spans);
     writeScript(R, renderer.spans);
   }
+  // trim the room's tail once it falls below -60 dB of the peak
+  {
+    const pk = Math.max(peak(L), peak(R));
+    const thr = pk * 0.001;
+    let last = 0;
+    for (let i = L.length - 1; i >= 0; i--) {
+      if (Math.abs(L[i]) > thr || Math.abs(R[i]) > thr) { last = i; break; }
+    }
+    const keep = Math.min(L.length, last + ms(150));
+    L = L.slice(0, keep);
+    R = R.slice(0, keep);
+    const f = Math.min(ms(150), keep);
+    for (let i = 0; i < f; i++) {
+      const g = i / f;
+      L[keep - 1 - i] *= g;
+      R[keep - 1 - i] *= g;
+    }
+  }
+  const n = L.length;
   if ((opts.channels ?? 2) === 1) {
     const m = zeros(n);
     for (let i = 0; i < n; i++) m[i] = (L[i] + R[i]) * Math.SQRT1_2;

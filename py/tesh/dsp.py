@@ -225,3 +225,67 @@ def buzz(hz: float, length: int, g: float = 1.0) -> Signal:
         y = y + (g * np.sin(w * i)) / k
         k += 2
     return y
+
+
+def call(hz: float, length: int, glide_st: float, vib_hz: float, vib_st: float, g: float = 1.0) -> Signal:
+    y = [0.0] * length
+    ph = 0.0
+    att = min(ms(40), length // 3)
+    rel = min(ms(80), length // 2)
+    two_pi = 2 * math.pi
+    for i in range(length):
+        st = (glide_st * i) / max(1, length - 1) + vib_st * math.sin((two_pi * vib_hz * i) / SR)
+        ph += (two_pi * hz * math.pow(2, st / 12)) / SR
+        env = 1.0
+        if i < att:
+            env = i / att
+        if i >= length - rel:
+            env = min(env, (length - 1 - i) / rel)
+        y[i] = g * env * (math.sin(ph) + 0.3 * math.sin(2 * ph) + 0.1 * math.sin(3 * ph))
+    return np.array(y, dtype=np.float64)
+
+
+_FDN = [[1931, 2477, 3037, 3517], [2011, 2591, 3119, 3637]]
+FDN_FEEDBACK = 0.86
+FDN_DAMP_HZ = 4500
+
+
+def space_reverb(x: Signal, channel: int, tail: int = None) -> Signal:
+    tail = ms(3500) if tail is None else tail
+    D = _FDN[channel]
+    n = len(x) + tail
+    pre = ms(30)
+    xs = x.tolist()
+    nx = len(xs)
+    bufs = [[0.0] * d for d in D]
+    pos = [0, 0, 0, 0]
+    lp = [0.0, 0.0, 0.0, 0.0]
+    a = 1 - math.exp((-2 * math.pi * FDN_DAMP_HZ) / SR)
+    y = [0.0] * n
+    b0, b1, b2, b3 = bufs
+    d0, d1, d2, d3 = D
+    p0 = p1 = p2 = p3 = 0
+    l0 = l1 = l2 = l3 = 0.0
+    fb = FDN_FEEDBACK
+    for i in range(n):
+        j = i - pre
+        inp = xs[j] if 0 <= j < nx else 0.0
+        o0, o1, o2, o3 = b0[p0], b1[p1], b2[p2], b3[p3]
+        s = o0 + o1
+        s += o2
+        s += o3
+        y[i] = s * 0.25
+        m = s * 0.5
+        l0 += a * (o0 - m - l0)
+        l1 += a * (o1 - m - l1)
+        l2 += a * (o2 - m - l2)
+        l3 += a * (o3 - m - l3)
+        b0[p0] = inp * 0.5 + fb * l0
+        b1[p1] = inp * 0.5 + fb * l1
+        b2[p2] = inp * 0.5 + fb * l2
+        b3[p3] = inp * 0.5 + fb * l3
+        p0 = (p0 + 1) % d0
+        p1 = (p1 + 1) % d1
+        p2 = (p2 + 1) % d2
+        p3 = (p3 + 1) % d3
+    return np.array(y, dtype=np.float64)

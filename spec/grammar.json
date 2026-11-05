@@ -1,5 +1,5 @@
 {
-  "tesh": "0.5",
+  "tesh": "0.6",
   "currents": [
     { "id": "bud", "sym": "↗" },
     { "id": "go", "sym": "→" },
@@ -62,5 +62,16 @@
     { "id": "this", "sym": "⌖", "hz": 659.2551138257398 },
     { "id": "same", "sym": "≗" },
     { "id": "else", "sym": "≠" }
+  ],
+  "number_base": 8,
+  "digits": [
+    { "id": "nil", "sym": "⡀", "value": 0 },
+    { "id": "mon", "sym": "⡁", "value": 1 },
+    { "id": "duo", "sym": "⡂", "value": 2 },
+    { "id": "tri", "sym": "⡃", "value": 3 },
+    { "id": "tet", "sym": "⡄", "value": 4 },
+    { "id": "pen", "sym": "⡅", "value": 5 },
+    { "id": "hex", "sym": "⡆", "value": 6 },
+    { "id": "hep", "sym": "⡇", "value": 7 }
   ]
 }

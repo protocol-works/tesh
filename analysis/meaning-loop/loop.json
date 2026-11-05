@@ -21,5 +21,22 @@
    "action": "bank kept by researcher decision for its sound and its tie to the symbols, not for the score"
   }
  ],
- "stopped": "after iteration 2 (two in a row without a verified gain)"
+ "stopped": "after iteration 2 (two in a row without a verified gain)",
+ "baselines": [
+  {
+   "tag": "baseline-v3-62roots",
+   "date": "2026-11-05",
+   "roots": 62,
+   "grammar": "0.6",
+   "composite": 0.132,
+   "parts": {
+    "L": 0.0,
+    "M": 0.0947,
+    "R": 0.2778,
+    "D": 0.1554
+   },
+   "listener": "MRR 0.089 vs chance 0.076, p 0.066",
+   "note": "M from T5Gemma only (circular with derived prompts); lock rewritten for 62 roots and grammar 0.6; the 20-root lock is kept as lock-v2-20roots.json"
+  }
+ ]
 }

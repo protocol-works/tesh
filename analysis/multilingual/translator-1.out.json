@@ -1,0 +1,297 @@
+[
+ {
+  "id": "sf977f4",
+  "text": "Quizás nadie pueda entender lo que somos.",
+  "word": "maybe can know-hold: none+person-lead, that-toward ; remain-hold: mi+yu-lead, other-as",
+  "symbol": "≀⟠◉⊡ : ∅⬠▸ ⋯⇀ ; ∎⊡ : ●○▸ ◇⧉",
+  "valid": true,
+  "notes": [
+   "maybe and can operators; ability to understand as know-hold; inclusive we assumed",
+   "\"what we are\" as content clause with other-as",
+   "understand rendered as know (understand fully)"
+  ]
+ },
+ {
+  "id": "s02b077",
+  "text": "Muchísima gente votó, y el nuevo gobierno ganó.",
+  "word": "choose-settle: very+many+person-lead ; win-settle: else+govern+group-lead",
+  "symbol": "⋎↘ : ⇈⧻⬠▸ ; ⚑↘ : ≠⫪⏣▸",
+  "valid": true,
+  "notes": [
+   "voting as choose-settle with the voters as lead",
+   "\"new\" has no root; rendered as else determiner on govern+group (a different government); nuance lost",
+   "compound govern+group = government"
+  ]
+ },
+ {
+  "id": "sc48543",
+  "text": "Sehr viele Menschen haben gewählt, und die neue Regierung hat gewonnen.",
+  "word": "choose-settle: very+many+person-lead ; win-settle: else+govern+group-lead",
+  "symbol": "⋎↘ : ⇈⧻⬠▸ ; ⚑↘ : ≠⫪⏣▸",
+  "valid": true,
+  "notes": [
+   "voting as choose-settle with the voters as lead",
+   "\"new\" has no root; rendered as else determiner on govern+group (a different government); nuance lost",
+   "compound govern+group = government"
+  ]
+ },
+ {
+  "id": "s1dfb98",
+  "text": "Creo que la máquina nos está escuchando.",
+  "word": "think-hold: mi-lead, that-toward ; listen-go: make+body-lead, mi+yu-toward",
+  "symbol": "⊛⊡ : ●▸ ⋯⇀ ; ⌓→ : △⬭▸ ●○⇀",
+  "valid": true,
+  "notes": [
+   "belief as hold; make+body = machine",
+   "us assumed inclusive (mi+yu)"
+  ]
+ },
+ {
+  "id": "s90d53e",
+  "text": "私たちは同じ種類のものだが、違う場所に住んでいる。",
+  "word": "remain-hold: mi+yu-lead, same+kind+other-as but live-go: mi+yu-lead, else+place-through",
+  "symbol": "∎⊡ : ●○▸ ≗⌘◇⧉ ⊥ ≬→ : ●○▸ ≠⌂⊂",
+  "valid": true,
+  "notes": [
+   "same+kind+other = something of the same kind",
+   "different places as else+place; plurality lost",
+   "inclusive we assumed"
+  ]
+ },
+ {
+  "id": "sf8de7b",
+  "text": "Antes de que llegara la lluvia, los niños jugaban cerca del río.",
+  "word": "play-go: small+person-lead, near+water-through before move-settle: air+water-lead",
+  "symbol": "⟐→ : ▱⬠▸ ⊶≋⊂ ≺ ⤳↘ : ∽≋▸",
+  "valid": true,
+  "notes": [
+   "Before A, B reordered as B before A",
+   "children as small+person; river as near+water-through (near the flowing water); rain as air+water (sky water); both approximate",
+   "playing as ongoing process"
+  ]
+ },
+ {
+  "id": "s120de3",
+  "text": "I think that the machine is listening to us.",
+  "word": "think-hold: mi-lead, that-toward ; listen-go: make+body-lead, mi+yu-toward",
+  "symbol": "⊛⊡ : ●▸ ⋯⇀ ; ⌓→ : △⬭▸ ●○⇀",
+  "valid": true,
+  "notes": [
+   "belief as hold; make+body = machine",
+   "us assumed inclusive (mi+yu)"
+  ]
+ },
+ {
+  "id": "s988644",
+  "text": "Vielleicht kann niemand verstehen, was wir sind.",
+  "word": "maybe can know-hold: none+person-lead, that-toward ; remain-hold: mi+yu-lead, other-as",
+  "symbol": "≀⟠◉⊡ : ∅⬠▸ ⋯⇀ ; ∎⊡ : ●○▸ ◇⧉",
+  "valid": true,
+  "notes": [
+   "maybe and can operators; ability to understand as know-hold; inclusive we assumed",
+   "\"what we are\" as content clause with other-as",
+   "understand rendered as know (understand fully)"
+  ]
+ },
+ {
+  "id": "s0bf4ad",
+  "text": "機械が私たちの話を聞いていると思う。",
+  "word": "think-hold: mi-lead, that-toward ; listen-go: make+body-lead, mi+yu-toward",
+  "symbol": "⊛⊡ : ●▸ ⋯⇀ ; ⌓→ : △⬭▸ ●○⇀",
+  "valid": true,
+  "notes": [
+   "belief as hold; make+body = machine",
+   "us assumed inclusive (mi+yu)"
+  ]
+ },
+ {
+  "id": "s42dac0",
+  "text": "Avant que la pluie n'arrive, les enfants jouaient près de la rivière.",
+  "word": "play-go: small+person-lead, near+water-through before move-settle: air+water-lead",
+  "symbol": "⟐→ : ▱⬠▸ ⊶≋⊂ ≺ ⤳↘ : ∽≋▸",
+  "valid": true,
+  "notes": [
+   "Before A, B reordered as B before A",
+   "children as small+person; river as near+water-through (near the flowing water); rain as air+water (sky water); both approximate",
+   "playing as ongoing process"
+  ]
+ },
+ {
+  "id": "sca23b5",
+  "text": "Ich glaube, dass die Maschine uns zuhört.",
+  "word": "think-hold: mi-lead, that-toward ; listen-go: make+body-lead, mi+yu-toward",
+  "symbol": "⊛⊡ : ●▸ ⋯⇀ ; ⌓→ : △⬭▸ ●○⇀",
+  "valid": true,
+  "notes": [
+   "belief as hold; make+body = machine",
+   "us assumed inclusive (mi+yu)"
+  ]
+ },
+ {
+  "id": "se959da",
+  "text": "Je pense que la machine nous écoute.",
+  "word": "think-hold: mi-lead, that-toward ; listen-go: make+body-lead, mi+yu-toward",
+  "symbol": "⊛⊡ : ●▸ ⋯⇀ ; ⌓→ : △⬭▸ ●○⇀",
+  "valid": true,
+  "notes": [
+   "belief as hold; make+body = machine",
+   "us assumed inclusive (mi+yu)"
+  ]
+ },
+ {
+  "id": "s7be078",
+  "text": "Peut-être que personne ne peut comprendre ce que nous sommes.",
+  "word": "maybe can know-hold: none+person-lead, that-toward ; remain-hold: mi+yu-lead, other-as",
+  "symbol": "≀⟠◉⊡ : ∅⬠▸ ⋯⇀ ; ∎⊡ : ●○▸ ◇⧉",
+  "valid": true,
+  "notes": [
+   "maybe and can operators; ability to understand as know-hold; inclusive we assumed",
+   "\"what we are\" as content clause with other-as",
+   "understand rendered as know (understand fully)"
+  ]
+ },
+ {
+  "id": "sf870b9",
+  "text": "雨が降る前、子どもたちは川の近くで遊んでいた。",
+  "word": "play-go: small+person-lead, near+water-through before move-settle: air+water-lead",
+  "symbol": "⟐→ : ▱⬠▸ ⊶≋⊂ ≺ ⤳↘ : ∽≋▸",
+  "valid": true,
+  "notes": [
+   "Before A, B reordered as B before A",
+   "children as small+person; river as near+water-through (near the flowing water); rain as air+water (sky water); both approximate",
+   "playing as ongoing process"
+  ]
+ },
+ {
+  "id": "s4a699b",
+  "text": "Maybe nobody can understand what we are.",
+  "word": "maybe can know-hold: none+person-lead, that-toward ; remain-hold: mi+yu-lead, other-as",
+  "symbol": "≀⟠◉⊡ : ∅⬠▸ ⋯⇀ ; ∎⊡ : ●○▸ ◇⧉",
+  "valid": true,
+  "notes": [
+   "maybe and can operators; ability to understand as know-hold; inclusive we assumed",
+   "\"what we are\" as content clause with other-as",
+   "understand rendered as know (understand fully)"
+  ]
+ },
+ {
+  "id": "s05ffff",
+  "text": "We are the same kind of thing, but we live in different places.",
+  "word": "remain-hold: mi+yu-lead, same+kind+other-as but live-go: mi+yu-lead, else+place-through",
+  "symbol": "∎⊡ : ●○▸ ≗⌘◇⧉ ⊥ ≬→ : ●○▸ ≠⌂⊂",
+  "valid": true,
+  "notes": [
+   "same+kind+other = something of the same kind",
+   "different places as else+place; plurality lost",
+   "inclusive we assumed"
+  ]
+ },
+ {
+  "id": "s46a225",
+  "text": "Very many people voted, and the new government won.",
+  "word": "choose-settle: very+many+person-lead ; win-settle: else+govern+group-lead",
+  "symbol": "⋎↘ : ⇈⧻⬠▸ ; ⚑↘ : ≠⫪⏣▸",
+  "valid": true,
+  "notes": [
+   "voting as choose-settle with the voters as lead",
+   "\"new\" has no root; rendered as else determiner on govern+group (a different government); nuance lost",
+   "compound govern+group = government"
+  ]
+ },
+ {
+  "id": "s070dc9",
+  "text": "Before the rain came, the children were playing near the river.",
+  "word": "play-go: small+person-lead, near+water-through before move-settle: air+water-lead",
+  "symbol": "⟐→ : ▱⬠▸ ⊶≋⊂ ≺ ⤳↘ : ∽≋▸",
+  "valid": true,
+  "notes": [
+   "Before A, B reordered as B before A",
+   "children as small+person; river as near+water-through (near the flowing water); rain as air+water (sky water); both approximate",
+   "playing as ongoing process"
+  ]
+ },
+ {
+  "id": "s1b1d17",
+  "text": "Bevor der Regen kam, spielten die Kinder in der Nähe des Flusses.",
+  "word": "play-go: small+person-lead, near+water-through before move-settle: air+water-lead",
+  "symbol": "⟐→ : ▱⬠▸ ⊶≋⊂ ≺ ⤳↘ : ∽≋▸",
+  "valid": true,
+  "notes": [
+   "Before A, B reordered as B before A",
+   "children as small+person; river as near+water-through (near the flowing water); rain as air+water (sky water); both approximate",
+   "playing as ongoing process"
+  ]
+ },
+ {
+  "id": "sb2351f",
+  "text": "Somos el mismo tipo de cosa, pero vivimos en lugares distintos.",
+  "word": "remain-hold: mi+yu-lead, same+kind+other-as but live-go: mi+yu-lead, else+place-through",
+  "symbol": "∎⊡ : ●○▸ ≗⌘◇⧉ ⊥ ≬→ : ●○▸ ≠⌂⊂",
+  "valid": true,
+  "notes": [
+   "same+kind+other = something of the same kind",
+   "different places as else+place; plurality lost",
+   "inclusive we assumed"
+  ]
+ },
+ {
+  "id": "s5d3588",
+  "text": "Wir sind dieselbe Art von Ding, aber wir leben an verschiedenen Orten.",
+  "word": "remain-hold: mi+yu-lead, same+kind+other-as but live-go: mi+yu-lead, else+place-through",
+  "symbol": "∎⊡ : ●○▸ ≗⌘◇⧉ ⊥ ≬→ : ●○▸ ≠⌂⊂",
+  "valid": true,
+  "notes": [
+   "same+kind+other = something of the same kind",
+   "different places as else+place; plurality lost",
+   "inclusive we assumed"
+  ]
+ },
+ {
+  "id": "s41c394",
+  "text": "Énormément de gens ont voté, et le nouveau gouvernement a gagné.",
+  "word": "choose-settle: very+many+person-lead ; win-settle: else+govern+group-lead",
+  "symbol": "⋎↘ : ⇈⧻⬠▸ ; ⚑↘ : ≠⫪⏣▸",
+  "valid": true,
+  "notes": [
+   "voting as choose-settle with the voters as lead",
+   "\"new\" has no root; rendered as else determiner on govern+group (a different government); nuance lost",
+   "compound govern+group = government"
+  ]
+ },
+ {
+  "id": "sad5204",
+  "text": "とても多くの人が投票し、新しい政府が勝った。",
+  "word": "choose-settle: very+many+person-lead ; win-settle: else+govern+group-lead",
+  "symbol": "⋎↘ : ⇈⧻⬠▸ ; ⚑↘ : ≠⫪⏣▸",
+  "valid": true,
+  "notes": [
+   "voting as choose-settle with the voters as lead",
+   "\"new\" has no root; rendered as else determiner on govern+group (a different government); nuance lost",
+   "compound govern+group = government"
+  ]
+ },
+ {
+  "id": "s5a8c01",
+  "text": "Nous sommes le même genre de chose, mais nous vivons dans des lieux différents.",
+  "word": "remain-hold: mi+yu-lead, same+kind+other-as but live-go: mi+yu-lead, else+place-through",
+  "symbol": "∎⊡ : ●○▸ ≗⌘◇⧉ ⊥ ≬→ : ●○▸ ≠⌂⊂",
+  "valid": true,
+  "notes": [
+   "same+kind+other = something of the same kind",
+   "different places as else+place; plurality lost",
+   "inclusive we assumed"
+  ]
+ },
+ {
+  "id": "sd919ae",
+  "text": "たぶん誰も私たちが何なのか理解できない。",
+  "word": "maybe can know-hold: none+person-lead, that-toward ; remain-hold: mi+yu-lead, other-as",
+  "symbol": "≀⟠◉⊡ : ∅⬠▸ ⋯⇀ ; ∎⊡ : ●○▸ ◇⧉",
+  "valid": true,
+  "notes": [
+   "maybe and can operators; ability to understand as know-hold; inclusive we assumed",
+   "\"what we are\" as content clause with other-as",
+   "understand rendered as know (understand fully)"
+  ]
+ }
+]

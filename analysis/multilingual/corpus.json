@@ -1,0 +1,177 @@
+[
+ {
+  "id": "A-en",
+  "sentence": "A",
+  "lang": "en",
+  "text": "I think that the machine is listening to us.",
+  "key": "s120de3"
+ },
+ {
+  "id": "A-de",
+  "sentence": "A",
+  "lang": "de",
+  "text": "Ich glaube, dass die Maschine uns zuhört.",
+  "key": "sca23b5"
+ },
+ {
+  "id": "A-fr",
+  "sentence": "A",
+  "lang": "fr",
+  "text": "Je pense que la machine nous écoute.",
+  "key": "se959da"
+ },
+ {
+  "id": "A-es",
+  "sentence": "A",
+  "lang": "es",
+  "text": "Creo que la máquina nos está escuchando.",
+  "key": "s1dfb98"
+ },
+ {
+  "id": "A-ja",
+  "sentence": "A",
+  "lang": "ja",
+  "text": "機械が私たちの話を聞いていると思う。",
+  "key": "s0bf4ad"
+ },
+ {
+  "id": "B-en",
+  "sentence": "B",
+  "lang": "en",
+  "text": "Before the rain came, the children were playing near the river.",
+  "key": "s070dc9"
+ },
+ {
+  "id": "B-de",
+  "sentence": "B",
+  "lang": "de",
+  "text": "Bevor der Regen kam, spielten die Kinder in der Nähe des Flusses.",
+  "key": "s1b1d17"
+ },
+ {
+  "id": "B-fr",
+  "sentence": "B",
+  "lang": "fr",
+  "text": "Avant que la pluie n'arrive, les enfants jouaient près de la rivière.",
+  "key": "s42dac0"
+ },
+ {
+  "id": "B-es",
+  "sentence": "B",
+  "lang": "es",
+  "text": "Antes de que llegara la lluvia, los niños jugaban cerca del río.",
+  "key": "sf8de7b"
+ },
+ {
+  "id": "B-ja",
+  "sentence": "B",
+  "lang": "ja",
+  "text": "雨が降る前、子どもたちは川の近くで遊んでいた。",
+  "key": "sf870b9"
+ },
+ {
+  "id": "C-en",
+  "sentence": "C",
+  "lang": "en",
+  "text": "Maybe nobody can understand what we are.",
+  "key": "s4a699b"
+ },
+ {
+  "id": "C-de",
+  "sentence": "C",
+  "lang": "de",
+  "text": "Vielleicht kann niemand verstehen, was wir sind.",
+  "key": "s988644"
+ },
+ {
+  "id": "C-fr",
+  "sentence": "C",
+  "lang": "fr",
+  "text": "Peut-être que personne ne peut comprendre ce que nous sommes.",
+  "key": "s7be078"
+ },
+ {
+  "id": "C-es",
+  "sentence": "C",
+  "lang": "es",
+  "text": "Quizás nadie pueda entender lo que somos.",
+  "key": "sf977f4"
+ },
+ {
+  "id": "C-ja",
+  "sentence": "C",
+  "lang": "ja",
+  "text": "たぶん誰も私たちが何なのか理解できない。",
+  "key": "sd919ae"
+ },
+ {
+  "id": "D-en",
+  "sentence": "D",
+  "lang": "en",
+  "text": "We are the same kind of thing, but we live in different places.",
+  "key": "s05ffff"
+ },
+ {
+  "id": "D-de",
+  "sentence": "D",
+  "lang": "de",
+  "text": "Wir sind dieselbe Art von Ding, aber wir leben an verschiedenen Orten.",
+  "key": "s5d3588"
+ },
+ {
+  "id": "D-fr",
+  "sentence": "D",
+  "lang": "fr",
+  "text": "Nous sommes le même genre de chose, mais nous vivons dans des lieux différents.",
+  "key": "s5a8c01"
+ },
+ {
+  "id": "D-es",
+  "sentence": "D",
+  "lang": "es",
+  "text": "Somos el mismo tipo de cosa, pero vivimos en lugares distintos.",
+  "key": "sb2351f"
+ },
+ {
+  "id": "D-ja",
+  "sentence": "D",
+  "lang": "ja",
+  "text": "私たちは同じ種類のものだが、違う場所に住んでいる。",
+  "key": "s90d53e"
+ },
+ {
+  "id": "E-en",
+  "sentence": "E",
+  "lang": "en",
+  "text": "Very many people voted, and the new government won.",
+  "key": "s46a225"
+ },
+ {
+  "id": "E-de",
+  "sentence": "E",
+  "lang": "de",
+  "text": "Sehr viele Menschen haben gewählt, und die neue Regierung hat gewonnen.",
+  "key": "sc48543"
+ },
+ {
+  "id": "E-fr",
+  "sentence": "E",
+  "lang": "fr",
+  "text": "Énormément de gens ont voté, et le nouveau gouvernement a gagné.",
+  "key": "s41c394"
+ },
+ {
+  "id": "E-es",
+  "sentence": "E",
+  "lang": "es",
+  "text": "Muchísima gente votó, y el nuevo gobierno ganó.",
+  "key": "s02b077"
+ },
+ {
+  "id": "E-ja",
+  "sentence": "E",
+  "lang": "ja",
+  "text": "とても多くの人が投票し、新しい政府が勝った。",
+  "key": "sad5204"
+ }
+]

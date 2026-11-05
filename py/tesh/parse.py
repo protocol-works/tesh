@@ -6,8 +6,8 @@ import re
 from typing import Callable, List, Optional
 
 from .grammar import (
-    CONTENT, DEGREES, MAX_COMPOUND, ROLE_ORDER, TeshError, currents, default_lexicon,
-    determiners, grammar, link_words, links, ops, pronouns, quantifiers, roles, root_maps,
+    CONTENT, DEGREES, MAX_COMPOUND, MAX_DIGITS, ROLE_ORDER, TeshError, currents, default_lexicon,
+    determiners, digit_value, digits, grammar, link_words, links, ops, pronouns, quantifiers, roles, root_maps,
 )
 
 
@@ -201,7 +201,7 @@ class _Parser:
             if s == CONTENT["sym"]:
                 rid = CONTENT["id"]
             else:
-                rid = (quantifiers.by_sym.get(s) or determiners.by_sym.get(s) or _degree_by_sym(s)
+                rid = (quantifiers.by_sym.get(s) or digits.by_sym.get(s) or determiners.by_sym.get(s) or _degree_by_sym(s)
                        or pronouns.by_sym.get(s) or self.roots_by_sym.get(s))
             if not rid:
                 self.fail(f'"{s}" cannot appear in a participant')
@@ -235,12 +235,20 @@ class _Parser:
             return
         s = ref_structure(ref)
         if s is None:
-            self.fail("expected [degree] [quantifier] [determiner] [degree] before the participant's roots", at)
-        if not s["head"]:
+            self.fail("expected [degree] [quantifier or number] [determiner] [degree] before the participant's roots", at)
+        if s["number"]:
+            if len(s["number"]) > MAX_DIGITS:
+                self.fail(f"a number has at most {MAX_DIGITS} digits", at)
+            if len(s["number"]) > 1 and digit_value[s["number"][0]] == 0:
+                self.fail("a number has no leading zero", at)
+        # a number alone is a value (a year, an amount); anything else needs a head
+        if not s["head"] and not (s["number"] and not s["det"] and not s["head_deg"]):
             self.fail("prefix without a participant", at)
         for e in s["head"]:
             if e in quantifiers.by_id:
                 self.fail("a quantifier must begin the participant", at)
+            if e in digits.by_id:
+                self.fail("a number must begin the participant, in one run of digits", at)
             if e in determiners.by_id:
                 self.fail("a determiner must precede the participant's roots", at)
             if e in DEGREES:
@@ -260,7 +268,7 @@ def _degree_by_sym(s: str) -> Optional[str]:
 def ref_structure(ref: List[str]) -> Optional[dict]:
     """Splits a participant ref into its prefixes and head. Mirrors refStructure
     in js/src/parse.ts. None if the prefixes are out of order."""
-    out = {"quant_deg": None, "quant": None, "det": None, "head_deg": None, "head": []}
+    out = {"quant_deg": None, "quant": None, "number": None, "det": None, "head_deg": None, "head": []}
     i = 0
     n = len(ref)
     if i + 1 < n and ref[i] in DEGREES and ref[i + 1] in quantifiers.by_id:
@@ -271,6 +279,12 @@ def ref_structure(ref: List[str]) -> Optional[dict]:
         i += 1
     elif out["quant_deg"]:
         return None
+    elif i < n and ref[i] in digits.by_id:
+        num = []
+        while i < n and ref[i] in digits.by_id:
+            num.append(ref[i])
+            i += 1
+        out["number"] = num
     if i < n and ref[i] in determiners.by_id:
         out["det"] = ref[i]
         i += 1

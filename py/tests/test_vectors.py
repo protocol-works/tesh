@@ -52,7 +52,9 @@ class Vectors(unittest.TestCase):
         for bad in ["◎→ : ○⇀ ●▸", "fly-go", "⊛→ : ●▸ ⋯⇀", "relate+make+open+close-go", "",
                     "observe-go: very+place-toward", "observe-go: many+very+person-toward",
                     "observe-go: this+many+person-toward", "observe-go: person+this-toward",
-                    "observe-go: very-toward", "speak-go: mi-lead, yu-like, other-about"]:
+                    "observe-go: very-toward", "speak-go: mi-lead, yu-like, other-about",
+                    "observe-go: nil+mon+person-toward", "observe-go: pen+nil+many+person-toward",
+                    "observe-go: person+pen-toward", "observe-go: pen+this-toward"]:
             with self.subTest(bad):
                 with self.assertRaises(TeshError):
                     parse(bad)

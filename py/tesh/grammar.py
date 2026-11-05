@@ -32,6 +32,10 @@ ops = BiMap(grammar["ops"])
 pronouns = BiMap(grammar["pronouns"])
 quantifiers = BiMap(grammar["quantifiers"])
 determiners = BiMap(grammar["determiners"])
+# octal digits (grammar 0.6): word, symbol and value
+digits = BiMap(grammar["digits"])
+digit_value: Dict[str, int] = {d["id"]: d["value"] for d in grammar["digits"]}
+MAX_DIGITS = 12
 # degree prefixes: the operators very and more, used inside a participant
 DEGREES = set(grammar["degrees"])
 determiner_hz: Dict[str, float] = {d["id"]: d["hz"] for d in grammar["determiners"] if "hz" in d}

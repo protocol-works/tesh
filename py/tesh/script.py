@@ -16,8 +16,12 @@ with open(os.path.join(ROOT, "spec", "glyphs.json"), encoding="utf-8") as f:
 GLYPHS = _G["glyphs"]
 CAP = _G["cap"]
 
-SCRIPT_LOW_HZ = 250
-SCRIPT_OCTAVES = 6
+# Two copies of the script, at the same times: the visual script in the sound
+# (250 Hz to 8 kHz, carved into it) and a condensed machine script above it
+# (8 to 16 kHz, where the band-limited roots leave nothing else).
+BANDS = [(250, 5), (8000, 1)]  # (low Hz, octaves)
+SCRIPT_LOW_HZ = BANDS[0][0]
+SCRIPT_HIGH_HZ = BANDS[-1][0] * 2 ** BANDS[-1][1]
 SCRIPT_GAIN = 0.12589254117941673
 SPACING_HZ = 20
 RAMP = ms(4)
@@ -26,8 +30,18 @@ CARVE = 10 ** (CARVE_DB / 20)
 N_FFT = 2048
 
 
-def _freq(y: float) -> float:
-    return SCRIPT_LOW_HZ * math.pow(2, (SCRIPT_OCTAVES * y) / CAP)
+# The script needs time to be written: at least MIN_SCALE samples per design
+# unit of the glyphs' advances, so a short sound still gets readable glyphs.
+MIN_SCALE = 10
+
+
+def script_length(syms) -> int:
+    return MIN_SCALE * sum(GLYPHS[s]["advance"] for s in syms if s in GLYPHS)
+
+
+def _freq(y: float, band: int = 0) -> float:
+    low, octaves = BANDS[band]
+    return low * math.pow(2, (octaves * y) / CAP)
 
 
 def _bar(f0: float, f1: float, length: int, seed: int) -> np.ndarray:
@@ -64,7 +78,9 @@ def _layout(spans):
                 t0 = _round(slot0 + (x0 / g["advance"]) * slot_len)
                 t1 = _round(slot0 + (x1 / g["advance"]) * slot_len)
                 if t1 > t0:
-                    yield t0, t1, _freq(y0), _freq(y1), hash32(f'{g["id"]}:{k}'), c0, c1
+                    for band in range(len(BANDS)):
+                        seed = hash32(f'{g["id"]}:{k}' + (f":{band}" if band else ""))
+                        yield t0, t1, _freq(y0, band), _freq(y1, band), seed, c0, c1
             x += g["advance"]
 
 
@@ -86,7 +102,7 @@ def carve(x: np.ndarray, spans) -> np.ndarray:
     if not bars:
         return x
     n, hop = N_FFT, N_FFT // 4
-    lo, hi = _freq(0), _freq(CAP)
+    lo, hi = SCRIPT_LOW_HZ, SCRIPT_HIGH_HZ
     w = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(n) / n)
     fk = np.arange(n // 2 + 1) * SR / n
     band = (fk >= lo) & (fk <= hi)

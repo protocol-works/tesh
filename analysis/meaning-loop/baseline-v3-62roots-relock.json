@@ -1,0 +1,135 @@
+{
+ "tag": "baseline-v3-62roots-relock",
+ "composite": 0.132,
+ "parts": {
+  "L": 0.0,
+  "M": 0.0947,
+  "R": 0.2778,
+  "D": 0.1554
+ },
+ "listener": {
+  "mrr": 0.0894,
+  "chance_mrr": 0.076,
+  "p": 0.066,
+  "top1": 0.016,
+  "top3": 0.065,
+  "ranks": {
+   "relate": 54,
+   "observe": 9,
+   "think": 59,
+   "speak": 2,
+   "listen": 11,
+   "make": 12,
+   "move": 51,
+   "rest": 32,
+   "open": 1,
+   "close": 25,
+   "grow": 39,
+   "break": 54,
+   "remain": 14,
+   "feel": 44,
+   "want": 55,
+   "know": 41,
+   "give": 27,
+   "take": 51,
+   "hurt": 22,
+   "end": 18,
+   "care": 13,
+   "eat": 28,
+   "choose": 9,
+   "oppose": 40,
+   "play": 55,
+   "happen": 43,
+   "live": 33,
+   "good": 42,
+   "bad": 2,
+   "big": 12,
+   "small": 5,
+   "true": 35,
+   "above": 8,
+   "below": 4,
+   "near": 4,
+   "far": 15,
+   "inside": 9,
+   "touch": 12,
+   "govern": 20,
+   "guide": 30,
+   "win": 21,
+   "judge": 37,
+   "cold": 16,
+   "light": 25,
+   "water": 60,
+   "ground": 51,
+   "pattern": 58,
+   "body": 24,
+   "time": 25,
+   "other": 2,
+   "person": 17,
+   "air": 43,
+   "heat": 42,
+   "food": 62,
+   "place": 48,
+   "plant": 54,
+   "value": 60,
+   "animal": 21,
+   "side": 26,
+   "part": 42,
+   "kind": 20,
+   "group": 51
+  }
+ },
+ "meaning": {
+  "t5gemma": {
+   "r": 0.1894,
+   "p": 0.0184
+  },
+  "clap_text": {
+   "r": -0.0681,
+   "p": 0.7207
+  }
+ },
+ "roles": {
+  "accuracy_min": 0.35,
+  "splits": {
+   "group_centered": 0.7667,
+   "participant": 0.4333,
+   "root": 0.35,
+   "group_uncentered": 0.55
+  },
+  "chance": 0.1
+ },
+ "distinctness": {
+  "closest3": [
+   [
+    0.411,
+    "ground",
+    "value"
+   ],
+   [
+    0.571,
+    "true",
+    "above"
+   ],
+   [
+    0.596,
+    "think",
+    "judge"
+   ]
+  ],
+  "median": 3.384,
+  "ratio": 0.1554
+ },
+ "guards": {
+  "script_leak_median": 0.000276099804761155,
+  "tone_M": 0.1894,
+  "tone_D": 0.1554
+ },
+ "hashes": {
+  "tools/meaning_score.py": "fe8c8c6eeffe4b35b8a0409081a16e5ec3032dce98bd0cfa38ce923d25293e91",
+  "tools/embed_roots.py": "18fdbfe909701d9efa8fd2fa5970bda0ee24c6e0ea23c397f30e0fa572cfe530",
+  "tools/pick_spectral.py": "d88c7a7113214b2fdadabeaf7401d11754fb6acf51d81a834780a0c947c69588",
+  "skill/SKILL.md": "0ef0d8d0cb107b749992bf6b917b65dda19262af5a03d8e3fa6b9fa4abc6317b",
+  "spec/grammar.json": "ad6c25d9cfd0df4bc4b0e7584f2f49fb86c5d454e4a13315ec64ab11deb405f9",
+  "lexicon.glosses": "19f2804068dbe52be68165f7c7fbcee901c1dd203bf947dcd89034cb0a886f78"
+ }
+}

@@ -1,6 +1,6 @@
 import {
   type Clause, type Ir, type Lexicon, type Participant,
-  CONTENT, DEGREES, currents, defaultLexicon, determiners, grammar, linkWordById, links, ops,
+  CONTENT, DEGREES, currents, defaultLexicon, determiners, digits, grammar, linkWordById, links, ops,
   pronouns, quantifiers, roles,
 } from "./grammar";
 
@@ -10,7 +10,7 @@ export function format(ir: Ir, form: Form = "sym", lex: Lexicon = defaultLexicon
   const rootSym = new Map(lex.roots.map((r) => [r.id, r.sym]));
   const sym = (id: string) =>
     id === CONTENT.id ? CONTENT.sym
-    : quantifiers.byId.get(id) ?? determiners.byId.get(id) ?? (DEGREES.has(id) ? ops.byId.get(id) : undefined)
+    : quantifiers.byId.get(id) ?? digits.byId.get(id) ?? determiners.byId.get(id) ?? (DEGREES.has(id) ? ops.byId.get(id) : undefined)
       ?? pronouns.byId.get(id) ?? rootSym.get(id) ?? "?";
 
   const participant = (p: Participant) =>

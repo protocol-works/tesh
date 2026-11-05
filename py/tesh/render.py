@@ -9,13 +9,14 @@ import numpy as np
 from .dsp import (
     SR, biquad, call, concat, crossfade, fades, fixed, gain, hash32, idx, mix_into,
     ms, one_pole, peak, prng, reverb, reverse, ringmod, saturate, semitones,
-    space_reverb, sweep, varispeed, zeros,
+    sine, space_reverb, sweep, varispeed, zeros,
 )
 from .grammar import (
-    CONTENT, DEGREES, currents, default_lexicon, determiner_hz, determiners, links, ops, pronoun_hz,
-    pronouns, quantifiers, roles,
+    CONTENT, DEGREES, currents, default_lexicon, determiner_hz, determiners, digit_value, digits, links,
+    ops, pronoun_hz,
+    pronouns, quantifiers, roles, grammar,
 )
-from .script import carve, write_script
+from .script import carve, script_length, write_script
 from .parse import content_roles, parse, ref_structure
 
 Bank = Dict[str, np.ndarray]
@@ -86,6 +87,33 @@ def quantify(x: np.ndarray, q: str) -> np.ndarray:
     if q == "few":
         return concat(fades(x[: ms(80)], ms(5)), zeros(ms(60)), fades(x[ms(80): ms(140)], ms(5)))
     return x
+
+
+# ---- grammar 0.6: octal numbers ----
+
+DIGIT_LEN = ms(80)
+DIGIT_GAP = ms(20)
+BIT_HZ = [1760, 1318.5102276514797, 880]  # bits 1, 2, 4: A6, E6, A5
+
+
+def digit_signal(v: int) -> np.ndarray:
+    """One digit: a tick that marks it, and one tone per set bit (a 3-bit chord)."""
+    y = zeros(DIGIT_LEN)
+    mix_into(y, burst("digit", 4000, ms(10)), 0)
+    for b, hz in enumerate(BIT_HZ):
+        if v & (1 << b):
+            mix_into(y, fades(sine(hz, DIGIT_LEN, 0.25), ms(5)), 0)
+    return y
+
+
+def number_signal(ids) -> np.ndarray:
+    """A number: its digits, most significant first, 20 ms apart."""
+    parts = []
+    for k, i in enumerate(ids):
+        if k > 0:
+            parts.append(zeros(DIGIT_GAP))
+        parts.append(digit_signal(digit_value.get(i, 0)))
+    return concat(*parts)
 
 
 def determine(x: np.ndarray, d: str) -> np.ndarray:
@@ -287,6 +315,8 @@ class _Renderer:
         self.sym_of.update(pronouns.by_id)
         self.sym_of.update(quantifiers.by_id)
         self.sym_of.update(determiners.by_id)
+        self.sym_of.update(digits.by_id)
+        self.sym_of[CONTENT["id"]] = CONTENT["sym"]
         self.sym_of.update({d: ops.by_id[d] for d in DEGREES})
         self.spans = []
         self.clause_spans = []
@@ -398,6 +428,9 @@ class _Renderer:
         s = ref_structure(pt["ref"])
         if s is None:
             raise ValueError("invalid participant " + "+".join(pt["ref"]))
+        # a number alone is a value; before a head it is a count, heard first
+        if s["number"] and not s["head"]:
+            return number_signal(s["number"])
         x = self.compound(s["head"])
         if s["head_deg"]:
             x = degree(x, s["head_deg"])
@@ -407,6 +440,8 @@ class _Renderer:
             x = quantify(x, s["quant"])
         if s["quant_deg"]:
             x = degree(x, s["quant_deg"])
+        if s["number"]:
+            x = concat(number_signal(s["number"]), zeros(DIGIT_GAP), x)
         return x
 
     def role(self, x: np.ndarray, role: str) -> Stereo:
@@ -469,31 +504,47 @@ class _Renderer:
         sl, sr = self.process_root(cl["root"])
         r = even((shape(sl), shape(sr)))
         r_len = len(r[0])
-        parts = [p for p in cl["participants"] if p["ref"][0] != CONTENT["id"]]
+        # `that` makes no sound but is written: its script takes its own time
+        def is_content(p):
+            return p["ref"][0] == CONTENT["id"]
+
+        parts = cl["participants"]
         spans = []
         at = 0
         for p in [p for p in parts if p["role"] == "lead"]:
-            x = self.participant_signal(p)
-            t.add(self.role(x, "lead"), at)
-            spans.append((at, len(x), self.ref_syms(p)))
-            at += len(x) + GAP_PARTICIPANT
+            x = zeros(0) if is_content(p) else self.participant_signal(p)
+            if len(x):
+                t.add(self.role(x, "lead"), at)
+            syms = self.ref_syms(p)
+            ln = max(len(x), script_length(syms))
+            spans.append((at, ln, syms))
+            at += ln + GAP_PARTICIPANT
         root_at = at
         t.add(r, root_at)
         a4 = head_style[3] if head_style else -1
         t.add(pan(halo(cl["current"], head_hz, r_len, 35 * (a4 + 1) / 2), 0), root_at)
-        withs = [p for p in parts if p["role"] == "with"]
+        withs = [p for p in parts if p["role"] == "with" and not is_content(p)]
         for p in withs:
             t.add(self.role(self.participant_signal(p), "with"), root_at)
         syms = [ops.by_id.get(o, "") for o in cl["ops"]] + [self.sym_of.get(i, "") for i in cl["root"]]
         syms += [currents.by_id.get(cl["current"], "")] + [s for p in withs for s in self.ref_syms(p)]
-        spans.append((root_at, r_len, syms))
-        at = root_at + r_len + GAP_PARTICIPANT
-        for p in [p for p in parts if p["role"] not in ("lead", "with")]:
-            x = self.participant_signal(p)
+        r_span = max(r_len, script_length(syms))
+        spans.append((root_at, r_span, syms))
+        at = root_at + r_span + GAP_PARTICIPANT
+        for p in [p for p in parts if p["role"] != "lead" and (p["role"] != "with" or is_content(p))]:
+            x = zeros(0) if is_content(p) else self.participant_signal(p)
             start = max(0, at - GAP_PARTICIPANT - AS_OVERLAP) if p["role"] == "as" else at
-            t.add(self.role(x, p["role"]), start)
-            spans.append((start, len(x), self.ref_syms(p)))
-            at = start + len(x) + GAP_PARTICIPANT
+            # as: the sound fades in over the end of the element before it; the
+            # script still starts after the script before it
+            if len(x):
+                t.add(self.role(x, p["role"]), start)
+            syms = self.ref_syms(p)
+            ln = max(start + len(x) - at, script_length(syms))
+            spans.append((at, ln, syms))
+            at += ln + GAP_PARTICIPANT
+        # the clause lasts at least as long as its script
+        span_end = max([0] + [a + n for a, n, _ in spans])
+        t.add((zeros(0), zeros(0)), span_end)
         self.response(t, cl["root"][-1])
         self.clause_spans = spans
         return t
@@ -523,9 +574,12 @@ class _Renderer:
         at = PRE_ROLL
         for si, s in enumerate(ir["sentences"]):
             if si > 0:
+                # the sentence break is written in the gap between sentences
+                self.spans.append((at, GAP_SENTENCE, ["."]))
                 at += GAP_SENTENCE
             content = content_roles(s["clauses"])
             prev_lean = False
+            script_end = 0  # where the last clause's script ends
             for ci, cl in enumerate(s["clauses"]):
                 track = self.clause(cl)
                 cr = content[ci]
@@ -537,17 +591,23 @@ class _Renderer:
                 if ci > 0:
                     link = cl.get("link", "seq")
                     click = self.click(link)
-                    link_sym = [] if link == "seq" else [links.by_id.get(link, "")]
+                    link_sym = [links.by_id.get(link, "")]  # ";" is written too
                     if prev_lean:
-                        at -= LEAN_OVERLAP
-                        out.add(pan(click, 0), at + (LEAN_OVERLAP - len(click)) // 2)
-                        self.spans.append((at, LEAN_OVERLAP, link_sym))
+                        # lean: the next clause starts LEAN_OVERLAP early, over the
+                        # sound's tail, but never over script
+                        link_len = max(LEAN_OVERLAP, script_length(link_sym)) if link_sym else 0
+                        nxt = max(at - LEAN_OVERLAP, script_end + link_len)
+                        out.add(pan(click, 0), nxt - (LEAN_OVERLAP + len(click)) // 2)
+                        if link_len:
+                            self.spans.append((nxt - link_len, link_len, link_sym))
+                        at = nxt
                     else:
                         out.add(pan(click, 0), at + (GAP_CLAUSE - len(click)) // 2)
                         self.spans.append((at, GAP_CLAUSE, link_sym))
                         at += GAP_CLAUSE
                 for a0, ln, sy in clause_spans:
                     self.spans.append((a0 + at, ln, sy))
+                    script_end = max(script_end, a0 + at + ln)
                 out.add((track.L, track.R), at)
                 at += len(track)
                 prev_lean = cl["current"] == "lean"
@@ -555,7 +615,11 @@ class _Renderer:
             if len(m):
                 at += ms(120)
                 out.add(pan(m, 0), at)
-                at += len(m)
+                # the mood mark is written over its call
+                mark = next(x["mark"] for x in grammar["moods"] if x["id"] == s["mood"])
+                ln = max(len(m), script_length([mark]))
+                self.spans.append((at, ln, [mark]))
+                at += ln
         out.add((zeros(0), zeros(0)), at + TAIL)
         return out
 

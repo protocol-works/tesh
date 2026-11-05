@@ -1,5 +1,6 @@
 // Spectral script: writes the Tesh Strata glyphs into the spectrogram of the
-// rendered audio. Glyph height maps onto six octaves (250 Hz to 16 kHz, log
+// rendered audio, twice: in the sound (250 Hz to 8 kHz) and above it (8 to
+// 16 kHz, for machines). Glyph height maps onto each band (log
 // frequency); glyph width maps onto the time span of the element it spells.
 // Each bar is a block of sines 20 Hz apart with seeded phases, so its edges
 // stay sharp. Before the glyphs are written, the sound is carved: inside each
@@ -14,8 +15,12 @@ type Glyph = { id: string; class: string; advance: number; rects: number[][] };
 const GLYPHS = glyphsJson.glyphs as Record<string, Glyph>;
 const CAP = glyphsJson.cap;
 
-export const SCRIPT_LOW_HZ = 250; // baseline
-export const SCRIPT_OCTAVES = 6; // glyph height in octaves
+// Two copies of the script, at the same times: the visual script in the sound
+// (250 Hz to 8 kHz, carved into it) and a condensed machine script above it
+// (8 to 16 kHz, where the band-limited roots leave nothing else).
+export const BANDS: [number, number][] = [[250, 5], [8000, 1]]; // [low Hz, octaves]
+export const SCRIPT_LOW_HZ = BANDS[0][0];
+export const SCRIPT_HIGH_HZ = BANDS[BANDS.length - 1][0] * Math.pow(2, BANDS[BANDS.length - 1][1]);
 export const SCRIPT_GAIN = 0.12589254117941673; // -18 dB
 const SPACING_HZ = 20; // sine spacing inside a bar
 const RAMP = ms(4);
@@ -23,11 +28,18 @@ export const CARVE_DB = -30;
 const CARVE = Math.pow(10, CARVE_DB / 20);
 const N_FFT = 2048;
 
+// The script needs time to be written: at least MIN_SCALE samples per design
+// unit of the glyphs' advances, so a short sound still gets readable glyphs.
+export const MIN_SCALE = 10;
+export function scriptLength(syms: string[]): number {
+  return MIN_SCALE * syms.reduce((t, s) => t + (GLYPHS[s]?.advance ?? 0), 0);
+}
+
 // A span of time, in samples from the start of the utterance, spelled by a
 // sequence of symbols.
 export type Span = { at: number; len: number; syms: string[] };
 
-const freq = (y: number) => SCRIPT_LOW_HZ * Math.pow(2, (SCRIPT_OCTAVES * y) / CAP);
+const freq = (y: number, band = 0) => BANDS[band][0] * Math.pow(2, (BANDS[band][1] * y) / CAP);
 
 function bar(f0: number, f1: number, len: number, seed: number): Signal {
   const y = zeros(len);
@@ -82,7 +94,12 @@ function layout(spans: Span[]): Bar[] {
       g.rects.forEach(([x0, y0, x1, y1], k) => {
         const t0 = Math.round(slot0 + (x0 / g.advance) * slotLen);
         const t1 = Math.round(slot0 + (x1 / g.advance) * slotLen);
-        if (t1 > t0) out.push({ t0, t1, f0: freq(y0), f1: freq(y1), seed: hash32(`${g.id}:${k}`), c0, c1 });
+        if (t1 > t0) {
+          for (let band = 0; band < BANDS.length; band++) {
+            const seed = hash32(`${g.id}:${k}` + (band ? `:${band}` : ""));
+            out.push({ t0, t1, f0: freq(y0, band), f1: freq(y1, band), seed, c0, c1 });
+          }
+        }
       });
       x += g.advance;
     }
@@ -148,8 +165,8 @@ export function carve(x: Signal, spans: Span[]): Signal {
   if (!bars.length) return x;
   const n = N_FFT;
   const hop = n / 4;
-  const lo = freq(0);
-  const hi = freq(CAP);
+  const lo = SCRIPT_LOW_HZ;
+  const hi = SCRIPT_HIGH_HZ;
   const w = new Float64Array(n);
   for (let i = 0; i < n; i++) w[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n);
   const pad = new Float64Array(x.length + 2 * n);

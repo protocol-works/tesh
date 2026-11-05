@@ -1,0 +1,32 @@
+{
+ "corpus": "27 golden vectors, 58 news sentences, 10 multilingual translations (94 utterances, 1859 glyphs)",
+ "compared_with": "the full source text: that, every link, sentence breaks and moods are written into the script",
+ "results": {
+  "clean": {
+   "exact": 94,
+   "glyph_accuracy": 1.0
+  },
+  "noise20": {
+   "exact": 94,
+   "glyph_accuracy": 1.0
+  },
+  "noise10": {
+   "exact": 91,
+   "glyph_accuracy": 0.9978
+  },
+  "mp3_128": {
+   "exact": 94,
+   "glyph_accuracy": 1.0
+  },
+  "mp3_64": {
+   "exact": 94,
+   "glyph_accuracy": 1.0
+  },
+  "opus_64": {
+   "exact": 94,
+   "glyph_accuracy": 1.0
+  }
+ },
+ "tool": "tools/decode_eval.py",
+ "date": "2026-11-05"
+}

@@ -1,14 +1,14 @@
 import {
   type Clause, type Current, type Ir, type Lexicon, type Participant, type Role,
-  CONTENT, DEGREES, defaultLexicon, determinerHz, determiners, pronounHz, quantifiers, currents,
-  roles, ops, pronouns, links,
+  CONTENT, DEGREES, defaultLexicon, determinerHz, determiners, digitValue, digits, pronounHz, quantifiers, currents,
+  roles, ops, pronouns, links, grammar,
 } from "./grammar";
-import { type Span, carve, writeScript } from "./script";
+import { type Span, carve, scriptLength, writeScript } from "./script";
 import { parse, contentRoles, refStructure } from "./parse";
 import {
   type Signal, SR, ms, zeros, gain, envelope, fades, reverse, concat, mixInto,
   crossfade, varispeed, semitones, biquad, onePole, sweep, fixed, reverb,
-  peak, prng, hash32, saturate, ringmod, call, spaceReverb,
+  peak, prng, hash32, saturate, ringmod, call, spaceReverb, sine,
 } from "./dsp";
 
 // Root audio, by root id, as float64 mono at the lexicon sample rate.
@@ -331,6 +331,32 @@ function determine(x: Signal, d: string): Signal {
   return crossfade(x.slice(0, h), varispeed(x.slice(h), () => semitones(1)), ms(5));
 }
 
+// ---- grammar 0.6: octal numbers ----
+
+const DIGIT_LEN = ms(80);
+const DIGIT_GAP = ms(20);
+const BIT_HZ = [1760, 1318.5102276514797, 880]; // bits 1, 2, 4: A6, E6, A5
+
+// one digit: a tick that marks it, and one tone per set bit (a 3-bit chord)
+function digitSignal(v: number): Signal {
+  const y = zeros(DIGIT_LEN);
+  mixInto(y, burst("digit", 4000, ms(10)), 0);
+  BIT_HZ.forEach((hz, b) => {
+    if (v & (1 << b)) mixInto(y, fades(sine(hz, DIGIT_LEN, 0.25), ms(5)), 0);
+  });
+  return y;
+}
+
+// a number: its digits, most significant first, 20 ms apart
+function numberSignal(ids: string[]): Signal {
+  const parts: Signal[] = [];
+  ids.forEach((id, k) => {
+    if (k > 0) parts.push(zeros(DIGIT_GAP));
+    parts.push(digitSignal(digitValue.get(id) ?? 0));
+  });
+  return concat(...parts);
+}
+
 // ---- synthesis ----
 
 class Renderer {
@@ -344,8 +370,9 @@ class Renderer {
     this.chorusMix = (lex as { style_basis?: { chorus_mix?: number } }).style_basis?.chorus_mix ?? 0;
     this.symOf = new Map<string, string>([
       ...lex.roots.map((r) => [r.id, r.sym] as [string, string]),
-      ...[pronouns, quantifiers, determiners].flatMap((m) => [...m.byId]),
+      ...[pronouns, quantifiers, determiners, digits].flatMap((m) => [...m.byId]),
       ...[...DEGREES].map((d) => [d, ops.byId.get(d) ?? ""] as [string, string]),
+      [CONTENT.id, CONTENT.sym],
     ]);
   }
 
@@ -476,11 +503,14 @@ class Renderer {
   private participantSignal(pt: Participant): Signal {
     const s = refStructure(pt.ref);
     if (!s) throw new Error(`invalid participant ${pt.ref.join("+")}`);
+    // a number alone is a value; before a head it is a count, heard first
+    if (s.number && !s.head.length) return numberSignal(s.number);
     let x = this.compound(s.head);
     if (s.headDeg) x = degree(x, s.headDeg);
     if (s.det) x = determine(x, s.det);
     if (s.quant) x = quantify(x, s.quant);
     if (s.quantDeg) x = degree(x, s.quantDeg);
+    if (s.number) x = concat(numberSignal(s.number), zeros(DIGIT_GAP), x);
     return x;
   }
 
@@ -547,42 +577,51 @@ class Renderer {
     const r = even({ L: shape(st.L), R: shape(st.R) });
     const rLen = stereoLength(r);
 
-    const parts = cl.participants.filter((p) => p.ref[0] !== CONTENT.id);
+    // `that` makes no sound but is written: its script takes its own time
+    const isContent = (p: Participant) => p.ref[0] === CONTENT.id;
+    const parts = cl.participants;
     const spans: Span[] = [];
     let at = 0;
     for (const p of parts.filter((p) => p.role === "lead")) {
-      const x = this.participantSignal(p);
-      t.add(this.role(x, "lead"), at);
-      spans.push({ at, len: x.length, syms: this.refSyms(p) });
-      at += x.length + GAP_PARTICIPANT;
+      const x = isContent(p) ? zeros(0) : this.participantSignal(p);
+      if (x.length) t.add(this.role(x, "lead"), at);
+      const syms = this.refSyms(p);
+      const len = Math.max(x.length, scriptLength(syms));
+      spans.push({ at, len, syms });
+      at += len + GAP_PARTICIPANT;
     }
     const rootAt = at;
     t.add(r, rootAt);
     t.add(pan(halo(cl.current, headHz, rLen, 35 * ((headStyle?.[3] ?? -1) + 1) / 2), 0), rootAt);
-    const withs = parts.filter((p) => p.role === "with");
+    const withs = parts.filter((p) => p.role === "with" && !isContent(p));
     for (const p of withs) {
       t.add(this.role(this.participantSignal(p), "with"), rootAt);
     }
     // the root span spells operators, root, current, then any with-participants,
     // which sound at the same time
-    spans.push({
-      at: rootAt,
-      len: rLen,
-      syms: [
-        ...cl.ops.map((o) => ops.byId.get(o) ?? ""),
-        ...cl.root.map((id) => this.symOf.get(id) ?? ""),
-        currents.byId.get(cl.current) ?? "",
-        ...withs.flatMap((p) => this.refSyms(p)),
-      ],
-    });
-    at = rootAt + rLen + GAP_PARTICIPANT;
-    for (const p of parts.filter((p) => p.role !== "lead" && p.role !== "with")) {
-      const x = this.participantSignal(p);
+    const rootSyms = [
+      ...cl.ops.map((o) => ops.byId.get(o) ?? ""),
+      ...cl.root.map((id) => this.symOf.get(id) ?? ""),
+      currents.byId.get(cl.current) ?? "",
+      ...withs.flatMap((p) => this.refSyms(p)),
+    ];
+    const rSpan = Math.max(rLen, scriptLength(rootSyms));
+    spans.push({ at: rootAt, len: rSpan, syms: rootSyms });
+    at = rootAt + rSpan + GAP_PARTICIPANT;
+    for (const p of parts.filter((p) => p.role !== "lead" && (p.role !== "with" || isContent(p)))) {
+      const x = isContent(p) ? zeros(0) : this.participantSignal(p);
+      // as: the sound fades in over the end of the element before it; the
+      // script still starts after the script before it
       const start = p.role === "as" ? Math.max(0, at - GAP_PARTICIPANT - AS_OVERLAP) : at;
-      t.add(this.role(x, p.role), start);
-      spans.push({ at: start, len: x.length, syms: this.refSyms(p) });
-      at = start + x.length + GAP_PARTICIPANT;
+      if (x.length) t.add(this.role(x, p.role), start);
+      const syms = this.refSyms(p);
+      const len = Math.max(start + x.length - at, scriptLength(syms));
+      spans.push({ at, len, syms });
+      at += len + GAP_PARTICIPANT;
     }
+    // the clause lasts at least as long as its script
+    const spanEnd = Math.max(0, ...spans.map((sp) => sp.at + sp.len));
+    t.add({ L: zeros(0), R: zeros(0) }, spanEnd);
     this.response(t, cl.root[cl.root.length - 1]);
     this.clauseSpans = spans;
     return t;
@@ -612,9 +651,14 @@ class Renderer {
     const out = new Track();
     let at = PRE_ROLL;
     ir.sentences.forEach((s, si) => {
-      if (si > 0) at += GAP_SENTENCE;
+      if (si > 0) {
+        // the sentence break is written in the gap between sentences
+        this.spans.push({ at, len: GAP_SENTENCE, syms: ["."] });
+        at += GAP_SENTENCE;
+      }
       const content = contentRoles(s.clauses);
       let prevLean = false;
+      let scriptEnd = 0; // where the last clause's script ends
       s.clauses.forEach((cl, ci) => {
         let track = this.clause(cl);
         const cr = content[ci];
@@ -629,18 +673,25 @@ class Renderer {
         if (ci > 0) {
           const link = cl.link ?? "seq";
           const click = this.click(link);
-          const linkSym = link === "seq" ? [] : [links.byId.get(link) ?? ""];
+          const linkSym = [links.byId.get(link) ?? ""]; // ";" is written too
           if (prevLean) {
-            at -= LEAN_OVERLAP;
-            out.add(pan(click, 0), at + Math.floor((LEAN_OVERLAP - click.length) / 2));
-            this.spans.push({ at, len: LEAN_OVERLAP, syms: linkSym });
+            // lean: the next clause starts LEAN_OVERLAP early, over the sound's
+            // tail, but never over script: the link's glyph needs its own time
+            const linkLen = linkSym.length ? Math.max(LEAN_OVERLAP, scriptLength(linkSym)) : 0;
+            const next = Math.max(at - LEAN_OVERLAP, scriptEnd + linkLen);
+            out.add(pan(click, 0), next - Math.floor((LEAN_OVERLAP + click.length) / 2));
+            if (linkLen) this.spans.push({ at: next - linkLen, len: linkLen, syms: linkSym });
+            at = next;
           } else {
             out.add(pan(click, 0), at + Math.floor((GAP_CLAUSE - click.length) / 2));
             this.spans.push({ at, len: GAP_CLAUSE, syms: linkSym });
             at += GAP_CLAUSE;
           }
         }
-        for (const sp of clauseSpans) this.spans.push({ at: sp.at + at, len: sp.len, syms: sp.syms });
+        for (const sp of clauseSpans) {
+          this.spans.push({ at: sp.at + at, len: sp.len, syms: sp.syms });
+          scriptEnd = Math.max(scriptEnd, sp.at + at + sp.len);
+        }
         out.add({ L: track.L, R: track.R }, at);
         at += track.length;
         prevLean = cl.current === "lean";
@@ -649,7 +700,11 @@ class Renderer {
       if (m.length) {
         at += ms(120);
         out.add(pan(m, 0), at);
-        at += m.length;
+        // the mood mark is written over its call
+        const mark = grammar.moods.find((x) => x.id === s.mood)?.mark ?? "";
+        const len = Math.max(m.length, scriptLength([mark]));
+        this.spans.push({ at, len, syms: [mark] });
+        at += len;
       }
     });
     out.add({ L: zeros(0), R: zeros(0) }, at + TAIL);

@@ -1,7 +1,7 @@
 ---
 name: tesh
 description: Translate any sentence, in any human language, into Tesh, the ABSRD spoken register for relational grammar. Outputs Tesh text in symbol form and word form, ready for the Tesh synthesizer. Use when asked to translate into Tesh, or to speak or write in Tesh.
-version: 0.9.0
+version: 0.10.0
 lexicon: pilot-0.4
 ---
 
@@ -43,13 +43,14 @@ LINK        := " ; " | " cond " | " cause " | " so " | " but " | " before " | " 
 CLAUSE      := (OP " ")* ROOT "-" CURRENT [": " PARTICIPANT (", " PARTICIPANT)*]
 ROOT        := WORD ("+" WORD)*
 PARTICIPANT := REF "-" ROLE
-REF         := "that" | [[DEG "+"] QUANT "+"] [DET "+"] [DEG "+"] (PRONOUN | WORD) ("+" (PRONOUN | WORD))*
+REF         := "that" | NUM | [[DEG "+"] QUANT "+" | NUM "+"] [DET "+"] [DEG "+"] (PRONOUN | WORD) ("+" (PRONOUN | WORD))*
+NUM         := DIGIT ("+" DIGIT)*
 DEG         := "very" | "more"
 
 # symbol form
 LINK        := " ; " | " ⇒ " | " ∵ " | " ∴ " | " ⊥ " | " ≺ " | " ≻ "
 CLAUSE      := OP* ROOTSYM+ CURRSYM [" : " PARTICIPANT (" " PARTICIPANT)*]
-PARTICIPANT := ("⋯" | [[DEGSYM] QUANTSYM] [DETSYM] [DEGSYM] (PRONSYM | ROOTSYM)+) ROLESYM
+PARTICIPANT := ("⋯" | DIGITSYM+ | [[DEGSYM] QUANTSYM | DIGITSYM+] [DETSYM] [DEGSYM] (PRONSYM | ROOTSYM)+) ROLESYM
 ```
 
 - A clause with no participants is valid: `light-fade` / `✶↓`.
@@ -175,7 +176,7 @@ A quantifier can begin a participant ref. It does not count toward the three-ele
 | ⨼ | few | few, little, not much | `few+other` / `⨼◇` few things |
 
 - "Nobody saw it" → `observe-settle: none+person-lead, other-toward`. Prefer `none` over `not` when the source negates a participant rather than the process.
-- Mass and count are not distinguished. Numbers above two are not expressed; note the loss.
+- Mass and count are not distinguished. Exact numbers are octal numerals (see Numbers); `one` and `two` stay for "someone", "a pair" and other non-numeric uses.
 - People in general ("people say") is bare `person` or `they`; `many+person` and `all+person` change the claim.
 
 ## Degree inside a participant
@@ -200,6 +201,22 @@ A determiner follows the quantifier, precedes the head, and does not count towar
 - "The same as Y": `same` on an `as` participant takes the standard as `from`: "I did the same as you" → `make-settle: mi-lead, same+other-as, yu-from`. Anaphoric "the same" has no standard; `from` keeps its usual meaning ("the same person came from the city" → `move-settle: same+person-lead, place-from`).
 - Tesh `that` is the content placeholder, never a demonstrative; the demonstrative is `this`.
 
+## Numbers
+
+Tesh counts in base 8. A number is a run of octal digits, most significant first, joined by `+` in word form and adjacent in symbol form. Convert decimal to octal exactly; when in doubt, run `python -m tesh number <decimal>`.
+
+| Sym | Word | Value | Sym | Word | Value |
+|---|---|---|---|---|---|
+| ⡀ | nil | 0 | ⡄ | tet | 4 |
+| ⡁ | mon | 1 | ⡅ | pen | 5 |
+| ⡂ | duo | 2 | ⡆ | hex | 6 |
+| ⡃ | tri | 3 | ⡇ | hep | 7 |
+
+- **Count:** a number in the quantifier slot counts the head: "forty people" (octal 50) → `pen+nil+person` / `⡅⡀⬠`. A participant has a quantifier or a number, never both.
+- **Value:** a number with no head is a value (a year, an amount, a score): "the year is 2026" (octal 3752) → `remain-hold: time-lead, tri+hep+pen+duo-as`.
+- No leading zeros (`nil` alone is zero), at most 12 digits. Fractions, negatives and ordinals are not expressed; note the loss.
+- Worked conversions: 8 = `mon+nil`, 10 = `mon+duo`, 40 = `pen+nil`, 100 = `mon+tet+tet`, 1000 = `mon+hep+pen+nil`, 2026 = `tri+hep+pen+duo`, a million = `tri+hex+tet+mon+mon+nil+nil`.
+
 ## Time participants
 
 Times are `through` participants headed by `time`:
@@ -214,7 +231,7 @@ Times are `through` participants headed by `time`:
 | a short time | `small+time-through` |
 | for some time | `some+time-through` |
 
-Repetition ("once", "twice", "again") stays with the `echo` current and the `return` operator; `one+time` never means "once". A single event is `settle`: "I saw you once" → `observe-settle: mi-lead, yu-toward`. Clock and calendar times ("at nine", "in 2026") are not expressed; note the loss.
+Repetition ("once", "twice", "again") stays with the `echo` current and the `return` operator; `one+time` never means "once". A single event is `settle`: "I saw you once" → `observe-settle: mi-lead, yu-toward`. Years are number values: "in 2026" → `time-through` with the clause, or `remain-hold: time-lead, tri+hep+pen+duo-as`. Clock times ("at nine") are not expressed; note the loss.
 
 ## Lexicon (pilot-0.4)
 
@@ -359,7 +376,7 @@ Compounds are free; coin them whenever needed. Keep them to three elements or fe
    - **Coreference:** to refer back to an earlier participant, repeat its ref exactly. "We built the language and it grows" → `... pattern-toward ; grow-bud: pattern-lead`. There are no indices.
    - **Relative clauses** ("the language we made") use coreference: the main clause first, then the relative clause repeating the shared ref.
    - **Connectives** ("when", "if", "because", "but", "so") become links. "When time passes, everything fades" → `move-go: time-lead cond remain-fade: all+other-witness`.
-9. **Adverbials.** Places are `through` participants. Times and durations are `time` participants (see Time participants); clock and calendar times are not expressed. Quantities are quantifiers; numbers above two are not expressed.
+9. **Adverbials.** Places are `through` participants. Times and durations are `time` participants (see Time participants); clock times are not expressed. Quantities are quantifiers; exact numbers are octal numerals (see Numbers).
 10. **Proper names.** Persons are `they` (`◑`); places and things take the closest entity root. Name the person or place in `Notes:`. Names are not spoken.
 11. **Check agency.** Every source of a process is `lead`, everything that only undergoes it is `witness` or `toward`, and nothing has been made more passive or more active than the source.
 12. **Write the word form, then transcribe it to symbol form,** and confirm both say the same thing and are valid against the grammar.

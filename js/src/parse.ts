@@ -1,7 +1,8 @@
 import {
   type Clause, type Current, type Ir, type Lexicon, type Link, type Mood, type Op,
   type Participant, type Role, type Sentence,
-  CONTENT, DEGREES, MAX_COMPOUND, ROLE_ORDER, TeshError, currents, defaultLexicon, determiners,
+  CONTENT, DEGREES, MAX_COMPOUND, MAX_DIGITS, ROLE_ORDER, TeshError, currents, defaultLexicon,
+  determiners, digits, digitValue,
   grammar, linkWords, links, ops, pronouns, quantifiers, roles, rootMaps,
 } from "./grammar";
 
@@ -201,7 +202,7 @@ class Parser {
       const s = this.c[this.i];
       const id =
         s === CONTENT.sym ? CONTENT.id
-        : quantifiers.bySym.get(s) ?? determiners.bySym.get(s) ?? degreeBySym(s)
+        : quantifiers.bySym.get(s) ?? digits.bySym.get(s) ?? determiners.bySym.get(s) ?? degreeBySym(s)
           ?? pronouns.bySym.get(s) ?? this.rootsBySym.get(s);
       if (!id) this.fail(`"${s}" cannot appear in a participant`);
       ref.push(id);
@@ -234,10 +235,16 @@ class Parser {
       return;
     }
     const s = refStructure(ref);
-    if (!s) this.fail("expected [degree] [quantifier] [determiner] [degree] before the participant's roots", at);
-    if (s.head.length === 0) this.fail("prefix without a participant", at);
+    if (!s) this.fail("expected [degree] [quantifier or number] [determiner] [degree] before the participant's roots", at);
+    if (s.number) {
+      if (s.number.length > MAX_DIGITS) this.fail(`a number has at most ${MAX_DIGITS} digits`, at);
+      if (s.number.length > 1 && digitValue.get(s.number[0]) === 0) this.fail("a number has no leading zero", at);
+    }
+    // a number alone is a value (a year, an amount); anything else needs a head
+    if (s.head.length === 0 && !(s.number && !s.det && !s.headDeg)) this.fail("prefix without a participant", at);
     for (const e of s.head) {
       if (quantifiers.byId.has(e)) this.fail("a quantifier must begin the participant", at);
+      if (digits.byId.has(e)) this.fail("a number must begin the participant, in one run of digits", at);
       if (determiners.byId.has(e)) this.fail("a determiner must precede the participant's roots", at);
       if (DEGREES.has(e)) this.fail(`"${e}" must precede a quantifier or the participant's roots`, at);
       if (!pronouns.byId.has(e) && !this.rootIds.has(e)) this.fail(`"${e}" is not a root or pronoun`, at);
@@ -254,7 +261,7 @@ const degreeBySym = (s: string) => {
 };
 
 export type RefStructure = {
-  quantDeg?: string; quant?: string; det?: string; headDeg?: string; head: string[];
+  quantDeg?: string; quant?: string; number?: string[]; det?: string; headDeg?: string; head: string[];
 };
 
 // Splits a participant ref into its prefixes and head. Returns undefined if the
@@ -265,6 +272,11 @@ export function refStructure(ref: string[]): RefStructure | undefined {
   if (DEGREES.has(ref[i]) && quantifiers.byId.has(ref[i + 1])) out.quantDeg = ref[i++];
   if (quantifiers.byId.has(ref[i])) out.quant = ref[i++];
   else if (out.quantDeg) return undefined;
+  else if (digits.byId.has(ref[i])) {
+    const n: string[] = [];
+    while (digits.byId.has(ref[i])) n.push(ref[i++]);
+    out.number = n;
+  }
   if (determiners.byId.has(ref[i])) out.det = ref[i++];
   if (DEGREES.has(ref[i])) out.headDeg = ref[i++];
   out.head = ref.slice(i);

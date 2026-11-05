@@ -54,6 +54,10 @@ export const ops = bimap(grammar.ops);
 export const pronouns = bimap(grammar.pronouns);
 export const quantifiers = bimap(grammar.quantifiers);
 export const determiners = bimap(grammar.determiners);
+// octal digits (grammar 0.6): word, symbol and value
+export const digits = bimap(grammar.digits);
+export const digitValue = new Map(grammar.digits.map((d) => [d.id, d.value]));
+export const MAX_DIGITS = 12;
 // degree prefixes: the operators very and more, used inside a participant
 export const DEGREES = new Set<string>(grammar.degrees);
 export const determinerHz = new Map(

@@ -9,12 +9,12 @@ vocabulary:
                  processes: level 0 is a full bar
                  entities:  level 0 is partial, level 4 is a full bar
   currents     a full-height spine with ticks to its left
-  roles        bars on the two lowest levels only, narrow
-  pronouns     a block in the lower zone (filled, open, half)
-  quantifiers  bars on the lower three levels (all, one, two, some, few,
-               many) or an open frame (none)
-  determiners  a stem over the lower three levels, marked beside it
-  operators    upper zone only
+  roles        a cell grid on levels 2 to 4 (thirds of the width, posts)
+  pronouns     a cell grid on levels 3 and 4
+  quantifiers  a cell grid on levels 2 to 4, always inked on level 2
+  determiners  a cell grid on levels 2 to 4: a left stem, marked beside it
+  numerals     octal digits: one bar per set bit, beside a stem
+  operators    a cell grid on levels 0 and 1, always with a post
   links        a spine with detached dots, or a double spine
   content      three squares on the baseline
 
@@ -143,20 +143,98 @@ CURRENTS = {
     "lean": [0, 2],
 }
 
-# roles: (level 3 state, level 4 state), states over a 6-unit width
-ROLE_STATES = {".": [], "F": [(0, 6)], "L": [(0, 2.5)], "R": [(3.5, 6)]}
-ROLES = {
-    "lead": ".F",
-    "with": "FF",
-    "through": "LL",
-    "toward": "RF",
-    "from": "LF",
-    "between": "LR",
-    "about": "L.",
-    "as": "RL",
-    "like": "RR",
-    "witness": "F.",
+# Cell-grid classes (roles, pronouns, quantifiers, determiners, operators).
+# A glyph is a set of cells: thirds of its width (left, middle, right) on each
+# of its levels, top to bottom, plus posts joining a cell to the one below.
+# Glyphs are read by machines from a spectrum whose time axis is stretched to
+# each element's sound, so bar lengths do not survive: shapes differ in which
+# cells hold ink, and every pair that can stand in the same place differs in
+# at least MIN_CELL_DISTANCE cells (roles, pronouns, quantifiers with
+# determiners) or 3 (operators). Rows use "#" for a bar cell and "." for
+# none; posts use "|" under the cell they join to the next level.
+MIN_CELL_DISTANCE = 4
+GRID_W = 6 * G
+
+ROLES = {  # levels 2, 3, 4
+    "lead": (["...", "...", "###"], ["   ", "   "]),       # a baseline
+    "with": (["###", "#.#", "#.#"], ["| |", "| |"]),       # two legs under one lintel
+    "through": (["###", "#..", "###"], ["|  ", "|  "]),    # a channel open to the right
+    "toward": (["..#", "###", "..#"], ["  |", "  |"]),     # arriving at the right
+    "from": (["#..", "###", "#.."], ["|  ", "|  "]),       # leaving from the left
+    "between": (["#.#", ".#.", "#.#"], ["   ", "   "]),    # a crossing
+    "about": ([".#.", ".#.", "###"], [" | ", " | "]),      # a post on a base
+    "as": (["###", ".#.", ".#."], [" | ", " | "]),         # a post under a lintel
+    "like": (["###", "..#", "###"], ["  |", "  |"]),       # a channel open to the left
+    "witness": (["###", "...", "..."], ["   ", "   "]),    # a line above
 }
+PRONOUNS = {  # levels 3, 4
+    "mi": (["###", "###"], [" | "]),
+    "yu": (["###", "#.#"], ["| |"]),
+    "they": (["###", "..."], ["   "]),
+}
+QUANTIFIERS = {  # levels 2, 3, 4; every quantifier has ink on level 2
+    "all": (["###", "###", "###"], ["   ", "   "]),
+    "none": (["##.", ".#.", "..#"], ["   ", "   "]),     # a slash
+    "one": ([".#.", "#..", "###"], ["   ", "   "]),
+    "two": (["#..", ".##", ".##"], ["   ", " ||"]),
+    "some": ([".##", "###", ".##"], ["  |", "  |"]),
+    "many": ([".#.", "###", "#.#"], [" | ", "| |"]),      # branching
+    "few": (["###", "###", "##."], ["|  ", "|| "]),
+}
+CONTENT_GLYPH = (["...", "#.#", "###"], ["   ", "   "])  # levels 2, 3, 4: an open cup
+DETERMINERS = {  # levels 2, 3, 4: built on a left stem
+    "this": (["###", "#..", "#.."], ["|  ", "|  "]),
+    "same": (["#.#", "###", "#.#"], ["| |", "| |"]),   # two stems joined
+    "else": (["#..", "#..", "###"], ["|  ", "|  "]),
+}
+OPS = {  # levels 0, 1; every operator has a post, which no root has
+    "not": (["###", "..#"], ["  |"]),
+    "return": (["###", "#.."], ["|  "]),
+    "very": (["###", "###"], ["| |"]),
+    "more": ([".#.", "###"], [" | "]),
+    "can": (["#..", "###"], ["|  "]),
+    "maybe": (["#.#", ".#."], ["   "]),
+}
+
+
+def grid_cells(spec):
+    rows, posts = spec
+    cells = {("b", k, x) for k, r in enumerate(rows) for x, c in enumerate(r) if c == "#"}
+    cells |= {("p", k, x) for k, r in enumerate(posts) for x, c in enumerate(r) if c == "|"}
+    return cells
+
+
+def grid_rects(spec, levels, width=GRID_W):
+    """Rects for a cell-grid glyph on the given levels (top to bottom)."""
+    cw = width / 3
+    out = []
+    for kind, k, x in sorted(grid_cells(spec)):
+        if kind == "b":
+            b, t = level_y(levels[k])
+            out.append(rect(x * cw, b, (x + 1) * cw, t))
+        else:  # post: from the lower level's top to the upper level's bottom
+            out.append(rect(x * cw, level_y(levels[k + 1])[1], (x + 1) * cw, level_y(levels[k])[0]))
+    return out
+
+
+def check_cells(name, specs, minimum):
+    """Every pair differs in at least `minimum` cells, ink reaches both outer
+    columns (so stretching a glyph to its sound keeps its cells in place),
+    and every post joins two bar cells. Every column holds ink, so a glyph
+    stays one piece in time."""
+    cells = {k: grid_cells(v) for k, v in specs.items()}
+    for k, c in cells.items():
+        cols = {x for _, _, x in c}
+        if cols != {0, 1, 2}:
+            # a glyph with an empty column falls apart in time, and the gap
+            # inside it looks like the gap between two glyphs
+            raise SystemExit(f"{name} {k}: every column must hold ink")
+        for kind, lv, x in c:
+            if kind == "p" and not ({("b", lv, x), ("b", lv + 1, x)} <= c):
+                raise SystemExit(f"{name} {k}: post at level {lv}, column {x} joins no bars")
+    for (a, ca), (b, cb) in itertools.combinations(cells.items(), 2):
+        if len(ca ^ cb) < minimum:
+            raise SystemExit(f"{name} {a} and {b} differ in {len(ca ^ cb)} cells (< {minimum})")
 
 
 def rect(x0, y0, x1, y1):
@@ -193,13 +271,8 @@ def current_rects(levels):
     return out, tick + T
 
 
-def role_rects(pair: str):
-    out = []
-    for k, s in zip((3, 4), pair):
-        b, t = level_y(k)
-        for a, c in ROLE_STATES[s]:
-            out.append(rect(a * G, b, c * G, t))
-    return out, 6 * G
+def role_rects(rid: str):
+    return grid_rects(ROLES[rid], (2, 3, 4)), GRID_W
 
 
 def build_glyphs(lexicon, grammar):
@@ -212,66 +285,48 @@ def build_glyphs(lexicon, grammar):
         rs, w = current_rects(CURRENTS[c["id"]])
         g[ord(c["sym"])] = (c["id"], "current", rs, w)
     for r in grammar["roles"]:
-        rs, w = role_rects(ROLES[r["id"]])
+        rs, w = role_rects(r["id"])
         g[ord(r["sym"])] = (r["id"], "role", rs, w)
 
-    lo, hi = 0, level_y(3)[1]  # lower zone: levels 3 and 4
-    bw = 4 * G
-    pron = {
-        "mi": [rect(0, lo, bw, hi)],
-        "yu": frame(0, lo, bw, hi),
-        "they": [rect(0, lo, bw / 2, hi)] + [
-            rect(bw / 2, hi - 80, bw, hi), rect(bw / 2, lo, bw, lo + 80), rect(bw - 80, lo + 80, bw, hi - 80)
-        ],
-    }
+    check_cells("roles", ROLES, MIN_CELL_DISTANCE)
+    check_cells("pronouns", PRONOUNS, MIN_CELL_DISTANCE)
+    check_cells("quantifiers and determiners", {**QUANTIFIERS, **DETERMINERS}, MIN_CELL_DISTANCE)
+    check_cells("operators", OPS, 3)
     for p in grammar["pronouns"]:
-        g[ord(p["sym"])] = (p["id"], "pronoun", pron[p["id"]], bw)
-
-    q = {"all": [rect(0, level_y(k)[0], bw, level_y(k)[1]) for k in (2, 3, 4)]}
-    q["none"] = frame(0, 0, bw, level_y(2)[1])
-    lvl = lambda k, x0=0, x1=bw: rect(x0, level_y(k)[0], x1, level_y(k)[1])  # noqa: E731
-    q["one"] = [lvl(4)]
-    q["two"] = [lvl(3), lvl(4)]
-    q["some"] = [lvl(3, 0, bw / 2), lvl(4)]
-    q["few"] = [lvl(4, 0, bw / 2)]
-    q["many"] = [lvl(k, x0, x1) for k in (2, 3, 4) for x0, x1 in ((0, 1.5 * G), (2.5 * G, bw))]
+        g[ord(p["sym"])] = (p["id"], "pronoun", grid_rects(PRONOUNS[p["id"]], (3, 4)), GRID_W)
     for x in grammar["quantifiers"]:
-        g[ord(x["sym"])] = (x["id"], "quantifier", q[x["id"]], bw)
-
-    b0, t0 = level_y(0)
-    b1, t1 = level_y(1)
-    ops = {
-        "not": [rect(0, b0, bw - T, t0), rect(bw - T, b1, bw, t0)],
-        "return": [rect(0, b1, T, t0), rect(T, b0, bw, t0), rect(T, b1, bw, t1)],
-        "very": [rect(0, b0, bw, t0), rect(0, b1, bw, t1)],
-        "more": [rect(0, b0, bw, t0), rect(1.5 * G, b1, 2.5 * G, t1)],
-        "can": [rect(0, b0, bw / 2, t0), rect(0, b1, bw, t1)],
-        "maybe": [rect(0, b0, 1.5 * G, t0), rect(2.5 * G, b0, bw, t0), rect(1.5 * G, b1, 2.5 * G, t1)],
-    }
+        g[ord(x["sym"])] = (x["id"], "quantifier", grid_rects(QUANTIFIERS[x["id"]], (2, 3, 4)), GRID_W)
     for o in grammar["ops"]:
-        g[ord(o["sym"])] = (o["id"], "op", ops[o["id"]], bw)
-
-    # determiners: a stem over the lower three levels, marked beside it
-    stem = rect(0, 0, T, level_y(2)[1])
-    dw = 5 * G
-    dets = {
-        "this": [stem, rect(T + 60, level_y(2)[0], dw, level_y(2)[1])],
-        "same": [stem, rect(dw - T, 0, dw, level_y(2)[1])],
-        "else": [stem, rect(T + 60, 0, dw, level_y(4)[1])],
-    }
+        g[ord(o["sym"])] = (o["id"], "op", grid_rects(OPS[o["id"]], (0, 1)), GRID_W)
     for d in grammar["determiners"]:
-        g[ord(d["sym"])] = (d["id"], "determiner", dets[d["id"]], dw)
+        g[ord(d["sym"])] = (d["id"], "determiner", grid_rects(DETERMINERS[d["id"]], (2, 3, 4)), GRID_W)
 
-    gap = 80
+    # octal digits: one bar per set bit (level 1 is 1, level 2 is 2, level 3
+    # is 4) left of a stem over levels 1 to 4 that marks a digit, so 0 is the
+    # stem alone. The determiners' stem is on the left, the digits' on the right.
+    nb = 5 * G  # wide bit bars: a bit is the whole zone beside the stem
+    ngap = 0  # bits touch the stem: a digit is one piece in time
+    nw = nb + ngap + T
+    for d in grammar["digits"]:
+        rs = [rect(nb + ngap, 0, nw, level_y(1)[1])]
+        for b, k in enumerate((1, 2, 3)):
+            if d["value"] & (1 << b):
+                rs.append(rect(0, level_y(k)[0], nb, level_y(k)[1]))
+        g[ord(d["sym"])] = (d["id"], "numeral", rs, nw)
+
+    gap = T  # gaps as wide as a bar survive being read from a spectrum
     spine = rect(0, 0, T, CAP)
     dot = lambda x, k: rect(x, level_y(k)[0], x + T, level_y(k)[1])  # noqa: E731
     links = {
-        "cond": ([spine, rect(T + gap, 0, 2 * T + gap, CAP)], 2 * T + gap),
-        "cause": ([spine, dot(T + gap, 0)], 2 * T + gap),
-        "so": ([spine, dot(T + gap, 4)], 2 * T + gap),
-        "but": ([rect(T + gap, 0, 2 * T + gap, CAP), dot(0, 2), dot(2 * T + 2 * gap, 2)], 3 * T + 2 * gap),
-        "before": ([dot(0, 2), rect(T + gap, 0, 2 * T + gap, CAP)], 2 * T + gap),
-        "after": ([spine, dot(T + gap, 2)], 2 * T + gap),
+        # every mark touches its spine, so a link is one piece in time
+        "cond": ([spine, rect(T, level_y(2)[0], T + gap, level_y(2)[1]), rect(T + gap, 0, 2 * T + gap, CAP)], 2 * T + gap),
+        "cause": ([spine, dot(T, 0)], 2 * T),
+        "so": ([spine, dot(T, 4)], 2 * T),
+        "but": ([rect(T, 0, 2 * T, CAP), dot(0, 2), dot(2 * T, 2)], 3 * T),
+        # before and after: a long arm right of the spine, on levels no other
+        # link uses (currents tick the spine's left)
+        "before": ([spine, rect(T, level_y(1)[0], 4 * T, level_y(1)[1])], 4 * T),
+        "after": ([spine, rect(T, level_y(3)[0], 4 * T, level_y(3)[1])], 4 * T),
     }
     for l in grammar["links"]:
         if l["id"] == "seq":
@@ -280,8 +335,23 @@ def build_glyphs(lexicon, grammar):
         g[ord(l["sym"])] = (l["id"], "link", rs, w)
 
     c = grammar["content"]
-    g[ord(c["sym"])] = (c["id"], "content", [dot(0, 4), dot(T + gap, 4), dot(2 * (T + gap), 4)], 3 * T + 2 * gap)
+    g[ord(c["sym"])] = (c["id"], "content", grid_rects(CONTENT_GLYPH, (2, 3, 4)), GRID_W)
     return g
+
+
+def script_only_glyphs():
+    """Shapes the synthesizer writes but the font does not draw: the text
+    keeps ASCII ";", ".", "?" and "!", which would otherwise turn every
+    semicolon and full stop on a page set in Strata into a glyph. Same spine
+    family as the links, marks on the right, one piece in time."""
+    spine = rect(0, 0, T, CAP)
+    arm = lambda k: rect(T, level_y(k)[0], 4 * T, level_y(k)[1])  # noqa: E731
+    return {
+        ";": ("seq", "link", [spine, arm(0), arm(4)], 4 * T),
+        ".": ("stop", "break", [spine, arm(0), arm(2), arm(4)], 4 * T),
+        "?": ("ask", "mood", [spine, arm(0), arm(2)], 4 * T),
+        "!": ("urge", "mood", [spine, arm(2), arm(4)], 4 * T),
+    }
 
 
 def check_distinct(glyphs):
@@ -363,7 +433,7 @@ def build_font(glyphs, path_ttf, path_woff2):
 
 def specimen_svg(glyphs, cell=64, cols=10):
     s = cell / UPM * 0.9
-    items = sorted(glyphs.items(), key=lambda kv: ["root", "current", "role", "pronoun", "quantifier", "determiner", "op", "link", "content"].index(kv[1][1]))
+    items = sorted(glyphs.items(), key=lambda kv: ["root", "current", "role", "pronoun", "quantifier", "determiner", "numeral", "op", "link", "content"].index(kv[1][1]))
     rows = (len(items) + cols - 1) // cols
     W, H = cols * cell * 1.6, rows * cell * 1.6
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}">']
@@ -383,7 +453,7 @@ def main():
     with open(os.path.join(ROOT, "spec", "grammar.json"), encoding="utf-8") as f:
         grammar = json.load(f)
     glyphs = build_glyphs(lexicon, grammar)
-    closest = check_distinct(glyphs)
+    closest = check_distinct({**glyphs, **{ord(ch) + 0x100000: v for ch, v in script_only_glyphs().items()}})
     build_font(glyphs, os.path.join(HERE, "TeshStrata.ttf"), os.path.join(HERE, "TeshStrata.woff2"))
     with open(os.path.join(HERE, "specimen.svg"), "w", encoding="utf-8") as f:
         f.write(specimen_svg(glyphs))
@@ -403,6 +473,14 @@ def main():
             for cp, (gid, cls, rs, w) in sorted(glyphs.items())
         },
     }
+    for ch, (gid, cls, rs, w) in script_only_glyphs().items():
+        geo["glyphs"][ch] = {
+            "id": gid,
+            "class": cls,
+            "advance": round(w + 2 * SB),
+            "rects": [[round(x0 + SB), round(y0), round(x1 + SB), round(y1)] for x0, y0, x1, y1 in rs],
+            "script_only": True,
+        }
     with open(os.path.join(ROOT, "spec", "glyphs.json"), "w", encoding="utf-8") as f:
         json.dump(geo, f, ensure_ascii=False, indent=1)
     print(f"{len(glyphs)} glyphs; closest roots: {closest[1]} and {closest[2]}, distance {closest[0]}")

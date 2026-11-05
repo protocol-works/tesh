@@ -1,13 +1,19 @@
 """python -m tesh render "<tesh>" [-o out.wav] [--mono] [--no-script]
 python -m tesh spectrogram "<tesh>" [-o out.png] [--script-band]
 python -m tesh spectrogram --wav in.wav [-o out.png] [--script-band]
-python -m tesh check|format|parse "<tesh>" [--sym|--word]"""
+python -m tesh check|format|parse "<tesh>" [--sym|--word]
+python -m tesh number <decimal>     octal digits of a number, in word and symbol form
+python -m tesh decode <in.wav> [--word]   Tesh text read back from audio (machine script)"""
 from __future__ import annotations
 
 import json
 import sys
 
 from . import TeshError, format, parse, render_wav
+
+
+def format_octal(n: int) -> str:
+    return oct(n)[2:]
 
 
 def main(argv=None) -> int:
@@ -28,6 +34,27 @@ def main(argv=None) -> int:
         del rest[k:k + 2]
     flags = {a for a in rest if a.startswith("--")}
     pos = [a for a in rest if not a.startswith("--")]
+    if cmd == "decode":
+        from .decode import decode
+        from .format import format as fmt
+        from .parse import parse as prs
+        from .wav import decode_wav, to_mono
+
+        if not pos:
+            print(__doc__, file=sys.stderr)
+            return 2
+        with open(pos[0], "rb") as f:
+            sr, chans = decode_wav(f.read())
+        if sr != 48000:
+            print(f"decode expects 48 kHz audio, got {sr} Hz", file=sys.stderr)
+            return 2
+        d = decode(to_mono(chans))
+        text = d["symbol"]
+        if "--word" in flags and text:
+            text = fmt(prs(text), "word")
+        print(text)
+        print("not carried by the script: " + ", ".join(d["unknowable"]), file=sys.stderr)
+        return 0 if d["symbol"] else 1
     if cmd == "spectrogram" and wav_in:
         from .spectrogram import spectrogram, write_png
         from .wav import decode_wav, to_mono
@@ -40,6 +67,18 @@ def main(argv=None) -> int:
     if not text:
         print(__doc__, file=sys.stderr)
         return 2
+    if cmd == "number":
+        from .grammar import digits, grammar
+
+        if not text.isdigit():
+            print("number expects a non-negative decimal integer", file=sys.stderr)
+            return 2
+        names = [d["id"] for d in sorted(grammar["digits"], key=lambda d: d["value"])]
+        octal = [names[int(c)] for c in format_octal(int(text))]
+        print(f"{text} = octal {format_octal(int(text))}")
+        print("word:  " + "+".join(octal))
+        print("sym:   " + "".join(digits.by_id[i] for i in octal))
+        return 0
     try:
         if cmd == "check":
             parse(text)
@@ -69,11 +108,11 @@ def main(argv=None) -> int:
 
 
 def _png(x, sr, path, script_band):
-    from .script import SCRIPT_LOW_HZ, SCRIPT_OCTAVES
+    from .script import SCRIPT_HIGH_HZ, SCRIPT_LOW_HZ
     from .spectrogram import spectrogram, write_png
 
     if script_band:
-        lo, hi = SCRIPT_LOW_HZ / 1.15, SCRIPT_LOW_HZ * 2 ** SCRIPT_OCTAVES * 1.1
+        lo, hi = SCRIPT_LOW_HZ / 1.15, SCRIPT_HIGH_HZ * 1.1
         img = spectrogram(x, sr, f_min=lo, f_max=hi, height=300, hop=96)
     else:
         img = spectrogram(x, sr, height=480, hop=96)

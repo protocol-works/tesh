@@ -94,3 +94,7 @@ python3 -m unittest discover -s py/tests
 ## License
 
 CC0. The written grammar is adapted from Gowith by Andy Ayrey (CC0).
+
+## Decoder
+
+`python -m tesh decode in.wav [--word]` reads Tesh text back from audio. Every utterance carries its Strata glyphs twice: in the sound (250 Hz to 8 kHz) and condensed above it (8 to 16 kHz). The decoder reads the upper copy with a grammar-aware beam search. Round trip on 94 utterances: exact on clean audio, through MP3 at 64 kbit/s and Opus at 64 kbit/s, and through noise at 20 dB SNR (`tools/decode_eval.py`, `analysis/decode/summary.json`). Every part of the text is in the script: `that` over a silent span, every link including `;`, sentence breaks and moods.

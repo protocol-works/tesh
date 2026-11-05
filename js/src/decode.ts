@@ -438,6 +438,26 @@ const CHORD_FLOOR_DB = 15;
 const CHORD_MIN_S = 0.035;
 const CHORD_TONE_DB = 10;
 const CHORD_READ: [number, number] = [0.2, 0.8];
+const CHORD_BRIDGE_S = 0.03; // a dip this short inside a chord is a codec dropout, not a gap
+const CHECK_BITS = 12; // mirrors script.ts checkTones, checkStep
+const CHECK_COST = 1; // per bit the reading's hash differs from the check chord
+
+function fnv32(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+  return h >>> 0;
+}
+
+const CHECK_TONES: [number, number][] = (() => {
+  const k = Array.from({ length: 2 * CHECK_BITS }, (_, i) => Math.round((i * (N_TONES - 1)) / (2 * CHECK_BITS - 1)));
+  return Array.from({ length: CHECK_BITS }, (_, b) => [k[2 * b], k[2 * b + 1]] as [number, number]);
+})();
+
+function checkStep(h: number, sym: string): number {
+  const m = (1 << CHECK_BITS) - 1;
+  h = ((h << 5) | (h >> (CHECK_BITS - 5))) & m;
+  return (h ^ (fnv32(GLYPHS[sym].id) & m)) >>> 0;
+}
 
 function chordBin(k: number): number {
   const bw = SR / C_FFT;
@@ -504,87 +524,135 @@ function chordSegments(img: Float64Array[]): [number, number][] {
     for (let u = Math.max(0, t - w); u <= Math.min(n - 1, t + w); u++) L = Math.max(L, E[u]);
     act[t] = E[t] > L - CHORD_DIP_DB && E[t] > ref - CHORD_FLOOR_DB ? 1 : 0;
   }
-  const minLen = Math.max(1, Math.floor((CHORD_MIN_S * SR) / C_HOP));
   const runs: [number, number][] = [];
   for (let t = 0; t < n; ) {
     if (!act[t]) { t++; continue; }
     let u = t;
     while (u < n && act[u]) u++;
-    if (u - t >= minLen) runs.push([t, u]);
+    runs.push([t, u]);
     t = u;
   }
   return runs;
 }
 
-function chordSequence(x: Float64Array, partial = false): string[] {
-  const img = chordImage(x);
-  const runs = chordSegments(img);
-  if (!runs.length) return [];
-  const segs: { sym: string; sc: number }[][] = [];
-  for (const [a, e] of runs) {
-    const n = e - a;
-    const lo = a + Math.floor(CHORD_READ[0] * n);
-    const hi = Math.max(lo + 1, a + Math.floor(CHORD_READ[1] * n));
-    const v = img.map((row) => {
-      let p = 0;
-      for (let t = lo; t < hi; t++) p += Math.pow(10, row[t] / 10);
-      return 10 * Math.log10(p / (hi - lo) + 1e-24);
-    });
-    const vmax = Math.max(...v);
-    const pat = Uint8Array.from(v, (d) => (d > vmax - CHORD_TONE_DB ? 1 : 0));
-    const scored = SYMS.map((sym, i) => ({ sym, sc: iou(pat, CHORD_T[i]) }));
-    scored.sort((p, q) => q.sc - p.sc);
-    segs.push(scored.slice(0, CHORD_TOP_K));
+// dB level per tone in a run's settled middle
+function chordLevels(img: Float64Array[], a: number, e: number): number[] {
+  const n = e - a;
+  const lo = a + Math.floor(CHORD_READ[0] * n);
+  const hi = Math.max(lo + 1, a + Math.floor(CHORD_READ[1] * n));
+  return img.map((row) => {
+    let p = 0;
+    for (let t = lo; t < hi; t++) p += Math.pow(10, row[t] / 10);
+    return 10 * Math.log10(p / (hi - lo) + 1e-24);
+  });
+}
+
+function chordScores(img: Float64Array[], a: number, e: number): number[] {
+  const v = chordLevels(img, a, e);
+  const vmax = Math.max(...v);
+  const pat = Uint8Array.from(v, (d) => (d > vmax - CHORD_TONE_DB ? 1 : 0));
+  return SYMS.map((_, i) => iou(pat, CHORD_T[i]));
+}
+
+const argmax = (xs: number[]) => xs.reduce((b, x, i) => (x > xs[b] ? i : b), 0);
+
+// A codec can drop the chord band for a moment and cut one chord in two. Two
+// runs a short dip apart that read as the same glyph are one chord; two
+// different chords keep their gap, however much a room has filled it.
+function joinDropouts(img: Float64Array[], runs: [number, number][]): [number, number][] {
+  const bridge = Math.floor((CHORD_BRIDGE_S * SR) / C_HOP);
+  const out: [number, number][] = [];
+  for (const r of runs) {
+    const p = out[out.length - 1];
+    if (p && r[0] - p[1] <= bridge && argmax(chordScores(img, p[0], p[1])) === argmax(chordScores(img, r[0], r[1]))) {
+      out[out.length - 1] = [p[0], r[1]];
+      continue;
+    }
+    out.push(r);
   }
-  type B = { v: number; st: State; path: string[] };
-  let beams: B[] = [{ v: 0, st: [false, EMPTY, false, false], path: [] }];
+  return out;
+}
+
+// Glyphs read from the chords, and whether the check chord confirms them.
+// With partial, the best reading even if it does not end as complete Tesh.
+function chordRead(x: Float64Array, partial = false): { glyphs: string[]; checked: boolean } {
+  const img = chordImage(x);
+  const minLen = Math.max(1, Math.floor((CHORD_MIN_S * SR) / C_HOP));
+  let runs = joinDropouts(img, chordSegments(img)).filter(([a, e]) => e - a >= minLen);
+  if (runs.length < 2) return { glyphs: [], checked: false };
+  // the last chord is the check: every reading's hash is compared with it
+  const lv = chordLevels(img, ...runs[runs.length - 1]);
+  const bits = CHECK_TONES.map(([t0, t1]) => (lv[t1] > lv[t0] ? 1 : 0));
+  runs = runs.slice(0, -1);
+  const segs: { sym: string; sc: number }[][] = runs.map(([a, e]) => {
+    const sc = chordScores(img, a, e);
+    const scored = SYMS.map((sym, i) => ({ sym, sc: sc[i] }));
+    scored.sort((p, q) => q.sc - p.sc);
+    return scored.slice(0, CHORD_TOP_K);
+  });
+  // beam over segments, one glyph each, valid Tesh in spoken order; readings
+  // that differ only in their hash are all kept, so the check can choose
+  type B = { v: number; st: State; h: number; path: string[] };
+  let beams: B[] = [{ v: 0, st: [false, EMPTY, false, false], h: 0, path: [] }];
   for (const cands of segs) {
     const next: B[] = [];
     for (const b of beams) {
       for (const { sym, sc } of cands) {
         const ns = step(b.st, sym);
-        if (ns) next.push({ v: b.v + sc, st: ns, path: [...b.path, sym] });
+        if (ns) next.push({ v: b.v + sc, st: ns, h: checkStep(b.h, sym), path: [...b.path, sym] });
       }
     }
     next.sort((p, q) => q.v - p.v);
     const seen = new Set<string>();
     const kept: B[] = [];
-    for (const h of next) {
-      const key = stateKey(h.st) + h.path[h.path.length - 1];
+    for (const q of next) {
+      const key = stateKey(q.st) + q.path[q.path.length - 1] + "#" + q.h;
       if (seen.has(key)) continue;
       seen.add(key);
-      kept.push(h);
+      kept.push(q);
       if (kept.length >= BEAM) break;
     }
     if (!kept.length) {
       if (partial) break;
-      return [];
+      return { glyphs: [], checked: false };
     }
     beams = kept;
   }
-  const finals = beams.filter((h) => !h.st[0] && (h.st[2] || h.st[3]));
-  const pick = (hs: B[]) => hs.reduce((a, b) => (b.v > a.v ? b : a)).path;
-  if (!finals.length) return partial && beams.length ? pick(beams) : [];
-  return pick(finals);
+  const miss = (h: number) => bits.reduce((m, bit, b) => m + (((h >> b) & 1) !== bit ? 1 : 0), 0);
+  const finals = beams.filter((q) => !q.st[0] && (q.st[2] || q.st[3]));
+  if (!finals.length) {
+    if (partial && beams.length) return { glyphs: beams.reduce((a, b) => (b.v > a.v ? b : a)).path, checked: false };
+    return { glyphs: [], checked: false };
+  }
+  const best = finals.reduce((a, b) => (b.v - CHECK_COST * miss(b.h) > a.v - CHECK_COST * miss(a.h) ? b : a));
+  return { glyphs: best.path, checked: miss(best.h) === 0 };
 }
 
-export type Decoded = { symbol: string; word: string; glyphs: string[]; channel: string; complete: boolean };
+export type Decoded = {
+  symbol: string;
+  word: string;
+  glyphs: string[];
+  channel: string;
+  complete: boolean;
+  checked: boolean;
+};
 
 // x: mono audio at 48 kHz. Reads the chords first (they survive rooms), the
 // drawn shapes if the chords do not form complete Tesh, and otherwise the
-// best partial reading of the chords.
+// best partial reading of the chords. checked: the check chord confirms it.
 export function decode(x: Float64Array | Float32Array): Decoded {
   const xd = x instanceof Float64Array ? x : Float64Array.from(x);
-  let glyphs = chordSequence(xd);
+  let { glyphs, checked } = chordRead(xd);
   let channel = "chords";
   if (!glyphs.length) {
     glyphs = glyphSequence(ink(image(xd)));
     channel = "shapes";
+    checked = false;
   }
   const complete = glyphs.length > 0;
   if (!complete) {
-    glyphs = chordSequence(xd, true);
+    glyphs = chordRead(xd, true).glyphs;
     channel = "chords (partial)";
   }
-  return { symbol: reassemble(glyphs), word: reassembleWords(glyphs), glyphs, channel, complete };
+  return { symbol: reassemble(glyphs), word: reassembleWords(glyphs), glyphs, channel, complete, checked };
 }

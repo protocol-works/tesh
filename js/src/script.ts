@@ -176,39 +176,77 @@ function slots(spans: Span[]): [number, number, string][] {
 }
 
 // Each glyph's cells as a steady chord over its slot, then silence.
-export function writeChords(out: Signal, spans: Span[]): void {
-  for (const [c0, n, s] of slots(spans)) {
-    const held = Math.floor(n * (1 - CHORD_GUARD));
-    if (held <= 0) continue;
-    const rnd = prng(hash32(GLYPHS[s].id + ":chord"));
-    const y = zeros(held);
-    for (const k of glyphCells(GLYPHS[s])) {
-      const ph = 2 * Math.PI * rnd();
-      const f = chordHz(k);
-      // rotating phasor, re-anchored every 1024 samples (as in bar())
-      const dc = Math.cos((2 * Math.PI * f) / SR), ds = Math.sin((2 * Math.PI * f) / SR);
-      let c = 0, sn = 0;
-      for (let i = 0; i < held; i++) {
-        if ((i & 1023) === 0) {
-          const p = (2 * Math.PI * f * i) / SR + ph;
-          c = Math.cos(p); sn = Math.sin(p);
-        }
-        y[i] += CHORD_GAIN * sn;
-        const c2 = c * dc - sn * ds;
-        sn = sn * dc + c * ds;
-        c = c2;
-      }
-    }
-    const r = Math.min(RAMP, Math.floor(held / 2));
-    for (let i = 0; i < r; i++) {
-      y[i] *= i / r;
-      y[held - 1 - i] *= i / r;
-    }
+// The check chord: after the last glyph, a 12-bit hash of every glyph in
+// spoken order. Each bit is a pair of tones, exactly one of which sounds, so a
+// reader compares the two and needs no level threshold. A decoder keeps the
+// reading whose hash matches: a glyph a room or a codec turned into another
+// valid glyph no longer passes.
+export const CHECK_BITS = 12;
+const CHECK_GAP_S = 0.03;
+const CHECK_HOLD_S = 0.12;
+
+/** (tone for 0, tone for 1) per bit, spread over the chord band. */
+export function checkTones(): [number, number][] {
+  const k = Array.from({ length: 2 * CHECK_BITS }, (_, i) => Math.round((i * (N_TONES - 1)) / (2 * CHECK_BITS - 1)));
+  return Array.from({ length: CHECK_BITS }, (_, b) => [k[2 * b], k[2 * b + 1]] as [number, number]);
+}
+
+/** Advance the hash by one glyph: rotate by 5 bits, mix in the glyph. */
+export function checkStep(h: number, sym: string): number {
+  const m = (1 << CHECK_BITS) - 1;
+  h = ((h << 5) | (h >> (CHECK_BITS - 5))) & m;
+  return (h ^ (hash32(GLYPHS[sym].id) & m)) >>> 0;
+}
+
+export function checkHash(syms: string[]): number {
+  let h = 0;
+  for (const s of syms) h = checkStep(h, s);
+  return h;
+}
+
+/** A steady chord of the given tones at c0, held for `held` samples. */
+function holdChord(out: Signal, c0: number, held: number, tones: number[], rnd: () => number): void {
+  const y = zeros(held);
+  for (const k of tones) {
+    const ph = 2 * Math.PI * rnd();
+    const f = chordHz(k);
+    // rotating phasor, re-anchored every 1024 samples (as in bar())
+    const dc = Math.cos((2 * Math.PI * f) / SR), ds = Math.sin((2 * Math.PI * f) / SR);
+    let c = 0, sn = 0;
     for (let i = 0; i < held; i++) {
-      const j = c0 + i;
-      if (j >= 0 && j < out.length) out[j] += y[i];
+      if ((i & 1023) === 0) {
+        const p = (2 * Math.PI * f * i) / SR + ph;
+        c = Math.cos(p); sn = Math.sin(p);
+      }
+      y[i] += CHORD_GAIN * sn;
+      const c2 = c * dc - sn * ds;
+      sn = sn * dc + c * ds;
+      c = c2;
     }
   }
+  const r = Math.min(RAMP, Math.floor(held / 2));
+  for (let i = 0; i < r; i++) {
+    y[i] *= i / r;
+    y[held - 1 - i] *= i / r;
+  }
+  for (let i = 0; i < held; i++) {
+    const j = c0 + i;
+    if (j >= 0 && j < out.length) out[j] += y[i];
+  }
+}
+
+export function writeChords(out: Signal, spans: Span[]): void {
+  const all = slots(spans);
+  for (const [c0, n, s] of all) {
+    const held = Math.floor(n * (1 - CHORD_GUARD));
+    if (held <= 0) continue;
+    holdChord(out, c0, held, glyphCells(GLYPHS[s]), prng(hash32(GLYPHS[s].id + ":chord")));
+  }
+  if (!all.length) return;
+  const end = Math.max(...all.map(([c0, n]) => c0 + n));
+  const h = checkHash(all.map(([, , s]) => s));
+  const tones = checkTones().map(([t0, t1], b) => ((h >> b) & 1 ? t1 : t0));
+  holdChord(out, end + ms(CHECK_GAP_S * 1000), ms(CHECK_HOLD_S * 1000), tones, prng(hash32("check")));
 }
 
 const TW_RE = new Float64Array(N_FFT / 2);

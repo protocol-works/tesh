@@ -34,7 +34,7 @@ import numpy as np
 
 from .dsp import SR
 from .grammar import DEGREES, ROOT, roles
-from .script import BANDS, CHORD_COLS, N_TONES, chord_hz, glyph_cells
+from .script import BANDS, CHECK_BITS, CHORD_COLS, N_TONES, check_step, check_tones, chord_hz, glyph_cells
 
 with open(os.path.join(ROOT, "spec", "glyphs.json"), encoding="utf-8") as f:
     _G = json.load(f)
@@ -373,6 +373,7 @@ CHORD_FLOOR_DB = 15.0  # a chord is within this of the loudest chords
 CHORD_MIN_S = 0.035  # shorter than the shortest held chord (a digit, about 58 ms)
 CHORD_TONE_DB = 10.0
 CHORD_READ = (0.2, 0.8)  # the part of each chord that is read
+CHORD_BRIDGE_S = 0.03  # a dip this short inside a chord is a codec dropout, not a gap
 C_TEMPLATES = None
 
 
@@ -409,80 +410,130 @@ def chord_segments(img: np.ndarray):
     ref = np.percentile(E, 99)
     act = (E > L - CHORD_DIP_DB) & (E > ref - CHORD_FLOOR_DB)
     runs, t = [], 0
-    min_len = max(1, int(CHORD_MIN_S * SR / C_HOP))
     while t < n:
         if act[t]:
             u = t
             while u < n and act[u]:
                 u += 1
-            if u - t >= min_len:
-                runs.append((t, u))
+            runs.append((t, u))
             t = u
         else:
             t += 1
     return runs
 
 
-def chord_sequence(x: np.ndarray, partial: bool = False):
-    """Glyphs read from the chords. With partial, the best reading even if it
-    does not end as complete Tesh."""
-    img = chord_image(np.asarray(x, dtype=np.float64))
-    runs = chord_segments(img)
-    if not runs:
-        return []
+def _chord_scores(img: np.ndarray, a: int, e: int) -> np.ndarray:
+    """IoU of the tones held in a run's settled middle with every glyph."""
     T = _chord_templates()
+    n = e - a
+    lo = a + int(CHORD_READ[0] * n)
+    hi = max(lo + 1, a + int(CHORD_READ[1] * n))
+    v = 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
+    pat = v > v.max() - CHORD_TONE_DB
+    inter = (T & pat).sum(1)
+    union = (T | pat).sum(1)
+    return np.where(union > 0, inter / np.maximum(union, 1), 0.0)
+
+
+def _join_dropouts(img: np.ndarray, runs):
+    """A codec can drop the chord band for a moment and cut one chord in two.
+    Two runs a short dip apart that read as the same glyph are one chord; two
+    different chords keep their gap, however much a room has filled it."""
+    bridge = int(CHORD_BRIDGE_S * SR / C_HOP)
+    out = []
+    for r in runs:
+        if out and r[0] - out[-1][1] <= bridge:
+            p = out[-1]
+            if int(np.argmax(_chord_scores(img, *p))) == int(np.argmax(_chord_scores(img, *r))):
+                out[-1] = (p[0], r[1])
+                continue
+        out.append(r)
+    return out
+
+
+CHECK_COST = 1.0  # per bit the reading's hash differs from the check chord
+
+
+def _check_bits(img: np.ndarray, a: int, e: int):
+    """The check chord's bits: in each pair, which tone is louder."""
+    n = e - a
+    lo = a + int(CHORD_READ[0] * n)
+    hi = max(lo + 1, a + int(CHORD_READ[1] * n))
+    v = 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
+    return [int(v[t1] > v[t0]) for t0, t1 in check_tones()]
+
+
+def chord_read(x: np.ndarray, partial: bool = False):
+    """Glyphs read from the chords, and whether the check chord confirms
+    them. With partial, the best reading even if it does not end as complete
+    Tesh."""
+    img = chord_image(np.asarray(x, dtype=np.float64))
+    min_len = max(1, int(CHORD_MIN_S * SR / C_HOP))
+    runs = [r for r in _join_dropouts(img, chord_segments(img)) if r[1] - r[0] >= min_len]
+    if len(runs) < 2:
+        return [], False
+    # the last chord is the check: every reading's hash is compared with it
+    bits = _check_bits(img, *runs[-1])
+    runs = runs[:-1]
     segs = []
     for a, e in runs:
-        n = e - a
-        lo, hi = a + int(CHORD_READ[0] * n), max(a + int(CHORD_READ[0] * n) + 1, a + int(CHORD_READ[1] * n))
-        v = 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
-        pat = v > v.max() - CHORD_TONE_DB
-        inter = (T & pat).sum(1)
-        union = (T | pat).sum(1)
-        sc = np.where(union > 0, inter / np.maximum(union, 1), 0.0)
+        sc = _chord_scores(img, a, e)
         order = np.argsort(-sc, kind="stable")[:CHORD_TOP_K]
         segs.append([(SYMS[i], float(sc[i])) for i in order])
-    # beam over segments, one glyph each, valid Tesh in spoken order
-    beams = [(0.0, (False, EMPTY, False, False), [])]
+    # beam over segments, one glyph each, valid Tesh in spoken order; readings
+    # that differ only in their hash are all kept, so the check can choose
+    beams = [(0.0, (False, EMPTY, False, False), 0, [])]
     for cands in segs:
         nxt = []
-        for v, st, path in beams:
+        for v, st, h, path in beams:
             for sym, sc in cands:
                 ns = _step(st, sym)
                 if ns is not None:
-                    nxt.append((v + sc, ns, path + [sym]))
-        nxt.sort(key=lambda h: -h[0])
+                    nxt.append((v + sc, ns, check_step(h, sym), path + [sym]))
+        nxt.sort(key=lambda q: -q[0])
         seen, kept = set(), []
-        for h in nxt:
-            key = (h[1], h[2][-1])
+        for q in nxt:
+            key = (q[1], q[3][-1], q[2])
             if key in seen:
                 continue
             seen.add(key)
-            kept.append(h)
+            kept.append(q)
             if len(kept) >= BEAM:
                 break
         if not kept:
-            # nothing valid continues: keep the best reading so far
             if partial:
                 break
-            return []
+            return [], False
         beams = kept
-    finals = [h for h in beams if not h[1][0] and (h[1][2] or h[1][3])]
-    if not finals:
-        return max(beams, key=lambda h: h[0])[2] if partial and beams else []
-    return max(finals, key=lambda h: h[0])[2]
 
+    def miss(h):
+        return sum(((h >> b) & 1) != bits[b] for b in range(CHECK_BITS))
+
+    finals = [q for q in beams if not q[1][0] and (q[1][2] or q[1][3])]
+    if not finals:
+        if partial and beams:
+            best = max(beams, key=lambda q: q[0])
+            return best[3], False
+        return [], False
+    best = max(finals, key=lambda q: q[0] - CHECK_COST * miss(q[2]))
+    return best[3], miss(best[2]) == 0
+
+
+def chord_sequence(x: np.ndarray, partial: bool = False):
+    """Glyphs read from the chords (see chord_read)."""
+    return chord_read(x, partial)[0]
 
 def decode(x: np.ndarray) -> dict:
     """x: mono float audio at 48 kHz. Returns the decoded symbol form, the
     glyphs in spoken order, and what the script cannot carry."""
     # the chords first: they survive rooms; the drawn shapes if they fail
-    syms = chord_sequence(x)
+    syms, checked = chord_read(x)
     channel = "chords"
     if not syms:
         b = ink(image(np.asarray(x, dtype=np.float64)))
         syms = [s for s, _, _ in glyph_sequence(b)]
         channel = "shapes"
+        checked = False
     complete = bool(syms)
     if not syms:
         syms = chord_sequence(x, partial=True)
@@ -493,4 +544,5 @@ def decode(x: np.ndarray) -> dict:
         "unknowable": [],
         "channel": channel,
         "complete": complete,
+        "checked": checked,
     }

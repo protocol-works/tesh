@@ -148,6 +148,36 @@ def _slots(spans):
             x += g["advance"]
 
 
+# The check chord: after the last glyph, a 12-bit hash of every glyph in
+# spoken order. Each bit is a pair of tones, exactly one of which sounds, so a
+# reader compares the two and needs no level threshold. A decoder keeps the
+# reading whose hash matches: a glyph a room or a codec turned into another
+# valid glyph no longer passes.
+CHECK_BITS = 12
+CHECK_GAP_S = 0.03
+CHECK_HOLD_S = 0.12
+
+
+def check_tones() -> list:
+    """(tone for 0, tone for 1) per bit, spread over the chord band."""
+    k = [round(i * (N_TONES - 1) / (2 * CHECK_BITS - 1)) for i in range(2 * CHECK_BITS)]
+    return [(k[2 * b], k[2 * b + 1]) for b in range(CHECK_BITS)]
+
+
+def check_step(h: int, sym: str) -> int:
+    """Advance the hash by one glyph: rotate by 5 bits, mix in the glyph."""
+    m = (1 << CHECK_BITS) - 1
+    h = ((h << 5) | (h >> (CHECK_BITS - 5))) & m
+    return h ^ (hash32(GLYPHS[sym]["id"]) & m)
+
+
+def check_hash(syms) -> int:
+    h = 0
+    for s in syms:
+        h = check_step(h, s)
+    return h
+
+
 def write_chords(out: np.ndarray, spans) -> None:
     """Each glyph's cells as a steady chord over its slot, then silence."""
     for c0, n, s in _slots(spans):
@@ -167,6 +197,25 @@ def write_chords(out: np.ndarray, spans) -> None:
         a, e = max(0, c0), min(len(out), c0 + held)
         if e > a:
             out[a:e] += y[a - c0: e - c0]
+    slots = list(_slots(spans))
+    if not slots:
+        return
+    end = max(c0 + n for c0, n, _ in slots)
+    h = check_hash([s for _, _, s in slots])
+    c0, held = end + ms(CHECK_GAP_S * 1000), ms(CHECK_HOLD_S * 1000)
+    rnd = prng(hash32("check"))
+    i = idx(held)
+    y = zeros(held)
+    for b, (t0, t1) in enumerate(check_tones()):
+        k = t1 if (h >> b) & 1 else t0
+        y = y + CHORD_GAIN * np.sin((2 * math.pi * chord_hz(k) * i) / SR + 2 * math.pi * rnd())
+    r = min(RAMP, held // 2)
+    for j in range(r):
+        y[j] *= j / r
+        y[held - 1 - j] *= j / r
+    a, e = max(0, c0), min(len(out), c0 + held)
+    if e > a:
+        out[a:e] += y[a - c0: e - c0]
 
 
 def carve(x: np.ndarray, spans) -> np.ndarray:

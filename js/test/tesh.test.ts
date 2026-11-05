@@ -119,7 +119,7 @@ describe("decoder", () => {
   test("reads the same bands the script writes", () => {
     expect(DECODER_BANDS).toEqual(BANDS);
   });
-  // every golden vector reads back to its exact text
+  // every golden vector reads back to its exact text, confirmed by its check chord
   const dir = join(import.meta.dir, "..", "..", "vectors");
   const spec = JSON.parse(readFileSync(join(dir, "cases.json"), "utf8"));
   for (const c of spec.cases) {
@@ -128,6 +128,7 @@ describe("decoder", () => {
       const d = decode(toMono(w));
       expect(d.symbol).toBe(c.text);
       expect(d.word).toBe(c.word);
+      expect(d.checked).toBe(true);
     });
   }
 });

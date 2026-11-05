@@ -11,22 +11,45 @@
    "glyph_accuracy": 1.0
   },
   "noise10": {
-   "exact": 91,
-   "glyph_accuracy": 0.9978
+   "exact": 94,
+   "glyph_accuracy": 1.0
   },
   "mp3_128": {
    "exact": 94,
    "glyph_accuracy": 1.0
   },
   "mp3_64": {
-   "exact": 94,
-   "glyph_accuracy": 1.0
+   "exact": 63,
+   "glyph_accuracy": 0.9957
   },
   "opus_64": {
-   "exact": 94,
-   "glyph_accuracy": 1.0
+   "exact": 78,
+   "glyph_accuracy": 0.9898
   }
  },
  "tool": "tools/decode_eval.py",
- "date": "2026-11-05"
+ "date": "2026-11-05",
+ "rooms": {
+  "note": "27 golden vectors, 3 random rooms each (81), chords channel, guard 0.45",
+  "tool": "scratch/decode/guard.py",
+  "near rt0.2 D/R+6": {
+   "exact": 81,
+   "of": 81
+  },
+  "room rt0.3 D/R0": {
+   "exact": 68,
+   "of": 81
+  },
+  "far rt0.4 D/R-6": {
+   "exact": 47,
+   "of": 81
+  }
+ },
+ "shapes_only": {
+  "note": "27 golden vectors, drawn copy alone, N_FFT 1024",
+  "clean": 26,
+  "mp3_64": 24,
+  "opus_64": 24,
+  "of": 27
+ }
 }

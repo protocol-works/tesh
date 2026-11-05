@@ -19,13 +19,51 @@ CAP = _G["cap"]
 # Two copies of the script, at the same times: the visual script in the sound
 # (250 Hz to 8 kHz, carved into it) and a condensed machine script above it
 # (8 to 16 kHz, where the band-limited roots leave nothing else).
-BANDS = [(250, 5), (8000, 1)]  # (low Hz, octaves)
+BANDS = [(250, 5), (8000, 1 / 3)]  # drawn shapes: (low Hz, octaves)
 SCRIPT_LOW_HZ = BANDS[0][0]
-SCRIPT_HIGH_HZ = BANDS[-1][0] * 2 ** BANDS[-1][1]
+# The chord channel: above the drawn machine script, each glyph is held as a
+# steady chord, one tone per cell of its shape (9 zones by CHORD_COLS
+# columns), for the first 1 - CHORD_GUARD of its slot. A room smears time,
+# not pitch, so chords survive reverb that blurs drawn shapes.
+CHORD_LOW_HZ = BANDS[-1][0] * 2 ** BANDS[-1][1]
+CHORD_HIGH_HZ = 16000
+SCRIPT_HIGH_HZ = CHORD_HIGH_HZ
+CHORD_COLS = 10  # the roots' own grid: every pair of roots differs in 4 cells
+CHORD_GUARD = 0.45  # silence after each chord, so a room's tail can fade
+ZONES = [(0, 120), (120, 200), (200, 320), (320, 400), (400, 520), (520, 600), (600, 720), (720, 800), (800, 920)]
+N_TONES = len(ZONES) * CHORD_COLS
+
+
+CHORD_BIN_HZ = SR / 2048  # tones sit on exact bins of a 2048-point analysis
+
+
+def chord_hz(k: int) -> float:
+    """Tone k (zone-major: zone k // CHORD_COLS, column k % CHORD_COLS), on
+    an exact analysis bin, at least two bins from its neighbors, so a steady
+    tone leaks nothing into the next tone's bin."""
+    lo = math.ceil(CHORD_LOW_HZ / CHORD_BIN_HZ) + 1
+    hi = math.floor(CHORD_HIGH_HZ / CHORD_BIN_HZ) - 1
+    return (lo + math.floor(k * (hi - lo) / (N_TONES - 1))) * CHORD_BIN_HZ
+
+
+def glyph_cells(g) -> list:
+    """The glyph's ink box as cells: zone centers by column centers."""
+    rects = g["rects"]
+    x0 = min(r[0] for r in rects)
+    x1 = max(r[2] for r in rects)
+    cells = []
+    for z, (a, b) in enumerate(ZONES):
+        yc = (a + b) / 2
+        for c in range(CHORD_COLS):
+            xc = x0 + (c + 0.5) * (x1 - x0) / CHORD_COLS
+            if any(rx0 <= xc <= rx1 and ry0 <= yc <= ry1 for rx0, ry0, rx1, ry1 in rects):
+                cells.append(z * CHORD_COLS + c)
+    return cells
 SCRIPT_GAIN = 0.12589254117941673
 SPACING_HZ = 20
 RAMP = ms(4)
 CARVE_DB = -30
+CHORD_GAIN = 0.036  # per tone
 CARVE = 10 ** (CARVE_DB / 20)
 N_FFT = 2048
 
@@ -91,6 +129,44 @@ def write_script(out: np.ndarray, spans) -> None:
         a, e = max(0, t0), min(len(out), t1)
         if e > a:
             out[a:e] += b[a - t0: e - t0]
+    write_chords(out, spans)
+
+
+def _slots(spans):
+    """Yields (start, length, symbol) for every glyph slot."""
+    for at, length, syms in spans:
+        syms = [s for s in syms if s in GLYPHS]
+        total = sum(GLYPHS[s]["advance"] for s in syms)
+        if not total or length <= 0:
+            continue
+        x = 0
+        for s in syms:
+            g = GLYPHS[s]
+            c0 = _round(at + (x / total) * length)
+            c1 = _round(at + ((x + g["advance"]) / total) * length)
+            yield c0, c1 - c0, s
+            x += g["advance"]
+
+
+def write_chords(out: np.ndarray, spans) -> None:
+    """Each glyph's cells as a steady chord over its slot, then silence."""
+    for c0, n, s in _slots(spans):
+        held = int(math.floor(n * (1 - CHORD_GUARD)))
+        if held <= 0:
+            continue
+        rnd = prng(hash32(GLYPHS[s]["id"] + ":chord"))
+        i = idx(held)
+        y = zeros(held)
+        for k in glyph_cells(GLYPHS[s]):
+            ph = 2 * math.pi * rnd()
+            y = y + CHORD_GAIN * np.sin((2 * math.pi * chord_hz(k) * i) / SR + ph)
+        r = min(RAMP, held // 2)
+        for j in range(r):
+            y[j] *= j / r
+            y[held - 1 - j] *= j / r
+        a, e = max(0, c0), min(len(out), c0 + held)
+        if e > a:
+            out[a:e] += y[a - c0: e - c0]
 
 
 def carve(x: np.ndarray, spans) -> np.ndarray:

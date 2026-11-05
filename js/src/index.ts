@@ -2,6 +2,7 @@ export { parse, contentRoles } from "./parse";
 export { format, type Form } from "./format";
 export { render, noteHz, type Bank, type RenderOptions } from "./render";
 export { encodeWav, decodeWav, toMono } from "./wav";
+export { decode } from "./decode";
 export { SR } from "./dsp";
 export {
   TeshError, grammar, defaultLexicon,

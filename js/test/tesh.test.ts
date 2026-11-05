@@ -1,5 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { parse, format, render, TeshError } from "../src/index";
+import { parse, format, render, decode, decodeWav, toMono, TeshError } from "../src/index";
+import { BANDS } from "../src/script";
+import { DECODER_BANDS } from "../src/decode";
 import { loadBank } from "../src/bank";
 
 const pairs: [string, string][] = [
@@ -107,6 +111,23 @@ describe("golden vectors", () => {
           expect(10 * Math.log10(d / r)).toBeLessThanOrEqual(spec.max_residual_db);
         });
       }
+    });
+  }
+});
+
+describe("decoder", () => {
+  test("reads the same bands the script writes", () => {
+    expect(DECODER_BANDS).toEqual(BANDS);
+  });
+  // every golden vector reads back to its exact text
+  const dir = join(import.meta.dir, "..", "..", "vectors");
+  const spec = JSON.parse(readFileSync(join(dir, "cases.json"), "utf8"));
+  for (const c of spec.cases) {
+    test(c.id, () => {
+      const w = decodeWav(readFileSync(join(dir, `${c.id}-mono.wav`)));
+      const d = decode(toMono(w));
+      expect(d.symbol).toBe(c.text);
+      expect(d.word).toBe(c.word);
     });
   }
 });

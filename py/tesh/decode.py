@@ -34,7 +34,7 @@ import numpy as np
 
 from .dsp import SR
 from .grammar import DEGREES, ROOT, roles
-from .script import BANDS
+from .script import BANDS, CHORD_COLS, N_TONES, chord_hz, glyph_cells
 
 with open(os.path.join(ROOT, "spec", "glyphs.json"), encoding="utf-8") as f:
     _G = json.load(f)
@@ -45,7 +45,7 @@ MACHINE = len(BANDS) - 1
 LOW_HZ, OCTAVES = BANDS[MACHINE]
 HIGH_HZ = LOW_HZ * 2 ** OCTAVES
 
-N_FFT = 512
+N_FFT = 1024  # the drawn band is a third of an octave: about 4 bins per zone
 HOP = 64
 SMOOTH = 1
 # Strata geometry: five bar levels and the four gaps between them, bottom up.
@@ -246,7 +246,7 @@ def glyph_sequence(b: np.ndarray):
         for s1 in range(s0 + 1, min(nb, s0 + MAX_BLOBS) + 1):
             a, e = blobs[s0][0], blobs[s1 - 1][1]
             sc = _scores(_raster(b, a, e))
-            for k in np.argsort(-sc)[:TOP_K]:
+            for k in np.argsort(-sc, kind="stable")[:TOP_K]:
                 sym = SYMS[k]
                 _, x0, x1 = TEMPLATES[sym]
                 cands[s1].append((s0, s1, sym, float(sc[k]), (e - a) * HOP / max(1.0, x1 - x0)))
@@ -363,14 +363,134 @@ def reassemble(syms: List[str]) -> str:
     return "".join(out)
 
 
+# ---------- chord channel ----------
+
+C_FFT = 2048
+C_HOP = 256
+CHORD_TOP_K = 8
+CHORD_DIP_DB = 6.0
+CHORD_FLOOR_DB = 15.0  # a chord is within this of the loudest chords
+CHORD_MIN_S = 0.035  # shorter than the shortest held chord (a digit, about 58 ms)
+CHORD_TONE_DB = 10.0
+CHORD_READ = (0.2, 0.8)  # the part of each chord that is read
+C_TEMPLATES = None
+
+
+def _chord_templates():
+    global C_TEMPLATES
+    if C_TEMPLATES is None:
+        T = np.zeros((len(SYMS), N_TONES), bool)
+        for i, s in enumerate(SYMS):
+            T[i, glyph_cells(GLYPHS[s])] = True
+        C_TEMPLATES = T
+    return C_TEMPLATES
+
+
+def chord_image(x: np.ndarray) -> np.ndarray:
+    """dB power per chord tone (rows) and hop (columns)."""
+    w = np.hanning(C_FFT)
+    n = 1 + max(0, (len(x) - C_FFT) // C_HOP)
+    frames = np.lib.stride_tricks.sliding_window_view(np.concatenate([x, np.zeros(C_FFT)]), C_FFT)[::C_HOP][:n]
+    P = np.abs(np.fft.rfft(frames * w, axis=1)).T ** 2
+    bins = np.array([int(round(chord_hz(k) * C_FFT / SR)) for k in range(N_TONES)])
+    T = P[bins]
+    return 10 * np.log10(T + 1e-24)
+
+
+def chord_segments(img: np.ndarray):
+    """Chords: runs of frames whose total chord-band energy stays within
+    CHORD_DIP_DB of the local peak. The guard after each chord drops below
+    that even in a reverberant room: the direct sound stops at once."""
+    P = 10 ** (img / 10)
+    E = 10 * np.log10(P.sum(0) + 1e-24)
+    w = max(1, int(0.06 * SR / C_HOP))
+    n = len(E)
+    L = np.array([E[max(0, t - w): t + w + 1].max() for t in range(n)])
+    ref = np.percentile(E, 99)
+    act = (E > L - CHORD_DIP_DB) & (E > ref - CHORD_FLOOR_DB)
+    runs, t = [], 0
+    min_len = max(1, int(CHORD_MIN_S * SR / C_HOP))
+    while t < n:
+        if act[t]:
+            u = t
+            while u < n and act[u]:
+                u += 1
+            if u - t >= min_len:
+                runs.append((t, u))
+            t = u
+        else:
+            t += 1
+    return runs
+
+
+def chord_sequence(x: np.ndarray, partial: bool = False):
+    """Glyphs read from the chords. With partial, the best reading even if it
+    does not end as complete Tesh."""
+    img = chord_image(np.asarray(x, dtype=np.float64))
+    runs = chord_segments(img)
+    if not runs:
+        return []
+    T = _chord_templates()
+    segs = []
+    for a, e in runs:
+        n = e - a
+        lo, hi = a + int(CHORD_READ[0] * n), max(a + int(CHORD_READ[0] * n) + 1, a + int(CHORD_READ[1] * n))
+        v = 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
+        pat = v > v.max() - CHORD_TONE_DB
+        inter = (T & pat).sum(1)
+        union = (T | pat).sum(1)
+        sc = np.where(union > 0, inter / np.maximum(union, 1), 0.0)
+        order = np.argsort(-sc, kind="stable")[:CHORD_TOP_K]
+        segs.append([(SYMS[i], float(sc[i])) for i in order])
+    # beam over segments, one glyph each, valid Tesh in spoken order
+    beams = [(0.0, (False, EMPTY, False, False), [])]
+    for cands in segs:
+        nxt = []
+        for v, st, path in beams:
+            for sym, sc in cands:
+                ns = _step(st, sym)
+                if ns is not None:
+                    nxt.append((v + sc, ns, path + [sym]))
+        nxt.sort(key=lambda h: -h[0])
+        seen, kept = set(), []
+        for h in nxt:
+            key = (h[1], h[2][-1])
+            if key in seen:
+                continue
+            seen.add(key)
+            kept.append(h)
+            if len(kept) >= BEAM:
+                break
+        if not kept:
+            # nothing valid continues: keep the best reading so far
+            if partial:
+                break
+            return []
+        beams = kept
+    finals = [h for h in beams if not h[1][0] and (h[1][2] or h[1][3])]
+    if not finals:
+        return max(beams, key=lambda h: h[0])[2] if partial and beams else []
+    return max(finals, key=lambda h: h[0])[2]
+
+
 def decode(x: np.ndarray) -> dict:
     """x: mono float audio at 48 kHz. Returns the decoded symbol form, the
     glyphs in spoken order, and what the script cannot carry."""
-    b = ink(image(np.asarray(x, dtype=np.float64)))
-    seq = glyph_sequence(b)
-    syms = [s for s, _, _ in seq]
+    # the chords first: they survive rooms; the drawn shapes if they fail
+    syms = chord_sequence(x)
+    channel = "chords"
+    if not syms:
+        b = ink(image(np.asarray(x, dtype=np.float64)))
+        syms = [s for s, _, _ in glyph_sequence(b)]
+        channel = "shapes"
+    complete = bool(syms)
+    if not syms:
+        syms = chord_sequence(x, partial=True)
+        channel = "chords (partial)"
     return {
         "symbol": reassemble(syms),
         "glyphs": syms,
         "unknowable": [],
+        "channel": channel,
+        "complete": complete,
     }

@@ -18,9 +18,46 @@ const CAP = glyphsJson.cap;
 // Two copies of the script, at the same times: the visual script in the sound
 // (250 Hz to 8 kHz, carved into it) and a condensed machine script above it
 // (8 to 16 kHz, where the band-limited roots leave nothing else).
-export const BANDS: [number, number][] = [[250, 5], [8000, 1]]; // [low Hz, octaves]
+export const BANDS: [number, number][] = [[250, 5], [8000, 1 / 3]]; // drawn shapes: [low Hz, octaves]
 export const SCRIPT_LOW_HZ = BANDS[0][0];
-export const SCRIPT_HIGH_HZ = BANDS[BANDS.length - 1][0] * Math.pow(2, BANDS[BANDS.length - 1][1]);
+// The chord channel: above the drawn machine script, each glyph is held as a
+// steady chord, one tone per cell of its shape (9 zones by CHORD_COLS
+// columns), for the first 1 - CHORD_GUARD of its slot. A room smears time,
+// not pitch, so chords survive reverb that blurs drawn shapes.
+export const CHORD_LOW_HZ = BANDS[BANDS.length - 1][0] * Math.pow(2, BANDS[BANDS.length - 1][1]);
+export const CHORD_HIGH_HZ = 16000;
+export const SCRIPT_HIGH_HZ = CHORD_HIGH_HZ;
+export const CHORD_COLS = 10; // the roots' own grid: every pair of roots differs in 4 cells
+export const CHORD_GUARD = 0.45; // silence after each chord, so a room's tail can fade
+const CHORD_GAIN = 0.036; // per tone
+const ZONES: [number, number][] = [
+  [0, 120], [120, 200], [200, 320], [320, 400], [400, 520], [520, 600], [600, 720], [720, 800], [800, 920],
+];
+export const N_TONES = ZONES.length * CHORD_COLS;
+const CHORD_BIN_HZ = SR / 2048; // tones sit on exact bins of a 2048-point analysis
+
+// Tone k (zone-major), on an exact analysis bin, at least two bins from its
+// neighbors, so a steady tone leaks nothing into the next tone's bin.
+export function chordHz(k: number): number {
+  const lo = Math.ceil(CHORD_LOW_HZ / CHORD_BIN_HZ) + 1;
+  const hi = Math.floor(CHORD_HIGH_HZ / CHORD_BIN_HZ) - 1;
+  return (lo + Math.floor((k * (hi - lo)) / (N_TONES - 1))) * CHORD_BIN_HZ;
+}
+
+// The glyph's ink box as cells: zone centers by column centers.
+export function glyphCells(g: { rects: number[][] }): number[] {
+  const x0 = Math.min(...g.rects.map((r) => r[0]));
+  const x1 = Math.max(...g.rects.map((r) => r[2]));
+  const out: number[] = [];
+  ZONES.forEach(([a, b], z) => {
+    const yc = (a + b) / 2;
+    for (let c = 0; c < CHORD_COLS; c++) {
+      const xc = x0 + ((c + 0.5) * (x1 - x0)) / CHORD_COLS;
+      if (g.rects.some(([rx0, ry0, rx1, ry1]) => rx0 <= xc && xc <= rx1 && ry0 <= yc && yc <= ry1)) out.push(z * CHORD_COLS + c);
+    }
+  });
+  return out;
+}
 export const SCRIPT_GAIN = 0.12589254117941673; // -18 dB
 const SPACING_HZ = 20; // sine spacing inside a bar
 const RAMP = ms(4);
@@ -113,6 +150,62 @@ export function writeScript(out: Signal, spans: Span[]): void {
     const y = bar(b.f0, b.f1, b.t1 - b.t0, b.seed);
     for (let i = 0; i < y.length; i++) {
       const j = b.t0 + i;
+      if (j >= 0 && j < out.length) out[j] += y[i];
+    }
+  }
+  writeChords(out, spans);
+}
+
+// every glyph slot: [start, length, symbol]
+function slots(spans: Span[]): [number, number, string][] {
+  const out: [number, number, string][] = [];
+  for (const span of spans) {
+    const syms = span.syms.filter((s) => GLYPHS[s]);
+    const total = syms.reduce((t, s) => t + GLYPHS[s].advance, 0);
+    if (!total || span.len <= 0) continue;
+    let x = 0;
+    for (const s of syms) {
+      const g = GLYPHS[s];
+      const c0 = Math.round(span.at + (x / total) * span.len);
+      const c1 = Math.round(span.at + ((x + g.advance) / total) * span.len);
+      out.push([c0, c1 - c0, s]);
+      x += g.advance;
+    }
+  }
+  return out;
+}
+
+// Each glyph's cells as a steady chord over its slot, then silence.
+export function writeChords(out: Signal, spans: Span[]): void {
+  for (const [c0, n, s] of slots(spans)) {
+    const held = Math.floor(n * (1 - CHORD_GUARD));
+    if (held <= 0) continue;
+    const rnd = prng(hash32(GLYPHS[s].id + ":chord"));
+    const y = zeros(held);
+    for (const k of glyphCells(GLYPHS[s])) {
+      const ph = 2 * Math.PI * rnd();
+      const f = chordHz(k);
+      // rotating phasor, re-anchored every 1024 samples (as in bar())
+      const dc = Math.cos((2 * Math.PI * f) / SR), ds = Math.sin((2 * Math.PI * f) / SR);
+      let c = 0, sn = 0;
+      for (let i = 0; i < held; i++) {
+        if ((i & 1023) === 0) {
+          const p = (2 * Math.PI * f * i) / SR + ph;
+          c = Math.cos(p); sn = Math.sin(p);
+        }
+        y[i] += CHORD_GAIN * sn;
+        const c2 = c * dc - sn * ds;
+        sn = sn * dc + c * ds;
+        c = c2;
+      }
+    }
+    const r = Math.min(RAMP, Math.floor(held / 2));
+    for (let i = 0; i < r; i++) {
+      y[i] *= i / r;
+      y[held - 1 - i] *= i / r;
+    }
+    for (let i = 0; i < held; i++) {
+      const j = c0 + i;
       if (j >= 0 && j < out.length) out[j] += y[i];
     }
   }

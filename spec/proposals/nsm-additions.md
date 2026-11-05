@@ -104,7 +104,7 @@ A degree prefix in a ref has no standard: `more+big+place` is "a bigger place", 
 
 The standard of comparison or identity is a `from` participant, in two frames only:
 - the clause has the `more` operator: "you are bigger than me": `more big-hold: yu-lead, mi-from`;
-- `same` sits on an `as` participant (the predicative frames "X is the same as Y", "did the same as Y"): "this is the same as that": `remain-hold: this+other-lead, same+other-as, other-from`; "I did the same as you": `make-settle: mi-lead, same+other-as, yu-from`.
+- `same` sits on an `as` participant (the predicative frames "X is the same as Y", "did the same as Y"): "this is the same as that": `remain-hold: this+other-lead, other-from, same+other-as`; "I did the same as you": `make-settle: mi-lead, yu-from, same+other-as`.
 
 In every other clause `from` keeps its ordinary meaning (origin, source). Anaphoric "the same" has no standard: "the same person came from the city" is `move-settle: same+person-lead, place-from`, with the city as origin. A cause is always a `cause` link, never `from`, in a clause that has a standard.
 
@@ -174,7 +174,7 @@ Role order becomes: lead, with, through, toward, from, between, about, as, like,
 
 ## 9. Frames for existing roots that carry primes
 
-- **DO** (`make` used as doing): the doer is `lead`, the thing done is `as`, the one it is done to or for is `toward` (patient and beneficiary are deliberately merged), a companion is `with`, an instrument is `through`. "I want to do something good for you": `want-lean: mi-lead, that-toward ; make-lean: mi-lead, good+other-as, yu-toward`. Without an `as` participant, `make-X: Y-toward` means "make Y"; "do something to Y" always has the thing done as `as` (at least `other-as`).
+- **DO** (`make` used as doing): the doer is `lead`, the thing done is `as`, the one it is done to or for is `toward` (patient and beneficiary are deliberately merged), a companion is `with`, an instrument is `through`. "I want to do something good for you": `want-lean: mi-lead, that-toward ; make-lean: mi-lead, yu-toward, good+other-as`. Without an `as` participant, `make-X: Y-toward` means "make Y"; "do something to Y" always has the thing done as `as` (at least `other-as`).
 - **WANT**, wanted or not, takes `lean` (SKILL.md: wishes are `lean`): `not want-lean: mi-lead, else+other-toward` "I don't want anything else".
 - **THERE IS**: `remain-hold: X-lead`. **BE SOMEWHERE**: `remain-hold: X-lead, Y-through`. **BE SOMEONE/SOMETHING**: `remain-hold: X-lead, Y-as`. Within these, a possessor of X or Y is attached by compound, so `through` is only the place.
 - **MINE** and having: "this is mine": `take-hold: mi-lead, this+other-toward`; "the body has two sides": `take-hold: body-lead, two+side-toward`; attributively by compound, `mi+other`.
@@ -245,7 +245,7 @@ LINK        := " ; " | " ⇒ " | " ∵ " | " ∴ " | " ⊥ " | " ≺ " | " ≻ "
 | Source | Tesh (word form) |
 |---|---|
 | Something bad happened to me. | `happen-settle: bad+other-lead, mi-witness` |
-| I want to do something good for you. | `want-lean: mi-lead, that-toward ; make-lean: mi-lead, good+other-as, yu-toward` |
+| I want to do something good for you. | `want-lean: mi-lead, that-toward ; make-lean: mi-lead, yu-toward, good+other-as` |
 | This is very big. | `very big-hold: this+other-lead` |
 | You are bigger than me. | `more big-hold: yu-lead, mi-from` |
 | Many people can say bad things about you. | `can speak-go: many+person-lead, bad+other-toward, yu-about` |

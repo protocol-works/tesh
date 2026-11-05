@@ -198,7 +198,7 @@ A determiner follows the quantifier, precedes the head, and does not count towar
 | ≠ | else | other, else, another | `else+other` / `≠◇` something else; `else+person` / `≠⬠` someone else |
 
 - A determiner is not possession: `mi+place` is "my place", `this+place` is "this place".
-- "The same as Y": `same` on an `as` participant takes the standard as `from`: "I did the same as you" → `make-settle: mi-lead, same+other-as, yu-from`. Anaphoric "the same" has no standard; `from` keeps its usual meaning ("the same person came from the city" → `move-settle: same+person-lead, place-from`).
+- "The same as Y": `same` on an `as` participant takes the standard as `from`: "I did the same as you" → `make-settle: mi-lead, yu-from, same+other-as`. Anaphoric "the same" has no standard; `from` keeps its usual meaning ("the same person came from the city" → `move-settle: same+person-lead, place-from`).
 - Tesh `that` is the content placeholder, never a demonstrative; the demonstrative is `this`.
 
 ## Numbers
@@ -329,7 +329,7 @@ Use these rather than coining a new compound for the same concept, so that one c
 How some roots take their participants:
 
 - **happen:** the event is `lead`, the one it happens to is `witness`, a place is `through`. "Something bad happened to me" → `happen-settle: bad+other-lead, mi-witness`.
-- **make as "do":** the doer is `lead`, the thing done is `as`, the one it is done to or for is `toward`. "I want to do something good for you" → `want-lean: mi-lead, that-toward ; make-lean: mi-lead, good+other-as, yu-toward`. Without an `as` participant, `make` means "make".
+- **make as "do":** the doer is `lead`, the thing done is `as`, the one it is done to or for is `toward`. "I want to do something good for you" → `want-lean: mi-lead, that-toward ; make-lean: mi-lead, yu-toward, good+other-as`. Without an `as` participant, `make` means "make".
 - **remain:** there is X → `remain-hold: X-lead`; X is in Y → `remain-hold: X-lead, Y-through`; X is Y → `remain-hold: X-lead, Y-as`. Enclosure ("inside") is the root `inside`.
 - **take as "have":** "this is mine" → `take-hold: mi-lead, this+other-toward`; "the body has two sides" → `take-hold: body-lead, two+side-toward`.
 - **end as "die":** the one who dies is `witness`: `end-settle: they-witness`.

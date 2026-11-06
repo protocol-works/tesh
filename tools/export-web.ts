@@ -28,6 +28,10 @@ export type Decoded = { symbol: string; word: string; glyphs: string[]; channel:
 export function decode(x: Float32Array | Float64Array): Decoded;
 /** Every utterance an envelope frames in a capture, in order; nothing for noise. */
 export function decodeAll(x: Float32Array | Float64Array): Decoded[];
+/** FFT bin (2048-point, 48 kHz) of each of the 90 chord tones. */
+export function chordBins(): number[];
+/** +1 opening marker, -1 closing marker, 0 otherwise, from 90 tone levels in dB. */
+export function markerOf(levelsDb: number[]): number;
 export type Manifest = { classes: string[]; dilations: number[]; tensors: Record<string, { shape: number[]; offset: number; length: number }> };
 export type Recognizer = { classes: string[]; dilations: number[] };
 /** The learned recognizer from its manifest and half-precision weights (tools/recognizer_export_web.py). */

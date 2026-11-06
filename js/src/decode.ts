@@ -791,3 +791,15 @@ export const internals = {
   step, stateKey, checkStep, chordImage, chordLevels, iouAll, calibration, marker, result, toF64,
 };
 export type { State };
+
+/** FFT bin (2048-point, 48 kHz) of each of the 90 chord tones. */
+export function chordBins(): number[] {
+  return Array.from({ length: N_TONES }, (_, k) => chordBin(k));
+}
+
+/** +1 for the opening marker, -1 for the closing one, 0 otherwise: the
+ * checkerboard test on 90 tone levels in dB. A listener uses it to tell Tesh
+ * from noise before decoding anything. */
+export function markerOf(levelsDb: number[]): number {
+  return marker(levelsDb);
+}

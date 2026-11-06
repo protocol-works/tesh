@@ -148,12 +148,12 @@ def _slots(spans):
             x += g["advance"]
 
 
-# The check chord: after the last glyph, a 12-bit hash of every glyph in
+# The check chord: after the last glyph, a 24-bit hash of every glyph in
 # spoken order. Each bit is a pair of tones, exactly one of which sounds, so a
 # reader compares the two and needs no level threshold. A decoder keeps the
 # reading whose hash matches: a glyph a room or a codec turned into another
 # valid glyph no longer passes.
-CHECK_BITS = 12
+CHECK_BITS = 24  # 12 let a long search find a wrong reading that matched by chance
 CHECK_GAP_S = 0.03
 CHECK_HOLD_S = 0.12
 
@@ -178,6 +178,34 @@ def check_hash(syms) -> int:
     return h
 
 
+# The envelope: every utterance opens and closes with a marker chord, the
+# chord band as a checkerboard of tones (zone + column even to open, odd to
+# close). No glyph comes near either, and they share no tone, so together they
+# also show a reader how loud each of the 90 tones arrives through this
+# speaker, room and microphone. A reader takes only what lies between them.
+MARK_HOLD_S = 0.1
+MARK_GAP_S = 0.12  # long enough for a far room to swallow the marker's tail
+LEAD_S = MARK_HOLD_S + MARK_GAP_S  # room before the first glyph for the opening marker
+
+
+def mark_tones(parity: int) -> list:
+    return [k for k in range(N_TONES) if (k // CHORD_COLS + k % CHORD_COLS) % 2 == parity]
+
+
+def _hold(out: np.ndarray, c0: int, held: int, tones, rnd) -> None:
+    i = idx(held)
+    y = zeros(held)
+    for k in tones:
+        y = y + CHORD_GAIN * np.sin((2 * math.pi * chord_hz(k) * i) / SR + 2 * math.pi * rnd())
+    r = min(RAMP, held // 2)
+    for j in range(r):
+        y[j] *= j / r
+        y[held - 1 - j] *= j / r
+    a, e = max(0, c0), min(len(out), c0 + held)
+    if e > a:
+        out[a:e] += y[a - c0: e - c0]
+
+
 def write_chords(out: np.ndarray, spans) -> None:
     """Each glyph's cells as a steady chord over its slot, then silence."""
     for c0, n, s in _slots(spans):
@@ -200,23 +228,15 @@ def write_chords(out: np.ndarray, spans) -> None:
     slots = list(_slots(spans))
     if not slots:
         return
+    start = min(c0 for c0, _, _ in slots)
     end = max(c0 + n for c0, n, _ in slots)
+    hold, gap = ms(MARK_HOLD_S * 1000), ms(MARK_GAP_S * 1000)
+    _hold(out, start - gap - hold, hold, mark_tones(0), prng(hash32("open")))
     h = check_hash([s for _, _, s in slots])
-    c0, held = end + ms(CHECK_GAP_S * 1000), ms(CHECK_HOLD_S * 1000)
-    rnd = prng(hash32("check"))
-    i = idx(held)
-    y = zeros(held)
-    for b, (t0, t1) in enumerate(check_tones()):
-        k = t1 if (h >> b) & 1 else t0
-        y = y + CHORD_GAIN * np.sin((2 * math.pi * chord_hz(k) * i) / SR + 2 * math.pi * rnd())
-    r = min(RAMP, held // 2)
-    for j in range(r):
-        y[j] *= j / r
-        y[held - 1 - j] *= j / r
-    a, e = max(0, c0), min(len(out), c0 + held)
-    if e > a:
-        out[a:e] += y[a - c0: e - c0]
-
+    c0 = end + ms(CHECK_GAP_S * 1000)
+    held = ms(CHECK_HOLD_S * 1000)
+    _hold(out, c0, held, [t1 if (h >> b) & 1 else t0 for b, (t0, t1) in enumerate(check_tones())], prng(hash32("check")))
+    _hold(out, c0 + held + gap, hold, mark_tones(1), prng(hash32("close")))
 
 def carve(x: np.ndarray, spans) -> np.ndarray:
     """Cuts the sound by CARVE_DB inside each glyph's cell (its time slot, the

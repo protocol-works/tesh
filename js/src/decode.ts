@@ -439,7 +439,7 @@ const CHORD_MIN_S = 0.035;
 const CHORD_TONE_DB = 10;
 const CHORD_READ: [number, number] = [0.2, 0.8];
 const CHORD_BRIDGE_S = 0.03; // a dip this short inside a chord is a codec dropout, not a gap
-const CHECK_BITS = 12; // mirrors script.ts checkTones, checkStep
+const CHECK_BITS = 24; // mirrors script.ts checkTones, checkStep
 const CHECK_COST = 1; // per bit the reading's hash differs from the check chord
 
 function fnv32(s: string): number {
@@ -547,11 +547,17 @@ function chordLevels(img: Float64Array[], a: number, e: number): number[] {
   });
 }
 
-function chordScores(img: Float64Array[], a: number, e: number): number[] {
-  const v = chordLevels(img, a, e);
+// IoU of the tones that sound (within CHORD_TONE_DB of the loudest) with every glyph
+function iouAll(v: number[]): number[] {
   const vmax = Math.max(...v);
   const pat = Uint8Array.from(v, (d) => (d > vmax - CHORD_TONE_DB ? 1 : 0));
   return SYMS.map((_, i) => iou(pat, CHORD_T[i]));
+}
+
+const sub = (v: number[], cal: number[]) => v.map((d, k) => d - cal[k]);
+
+function chordScores(img: Float64Array[], a: number, e: number): number[] {
+  return iouAll(chordLevels(img, a, e));
 }
 
 const argmax = (xs: number[]) => xs.reduce((b, x, i) => (x > xs[b] ? i : b), 0);
@@ -573,22 +579,118 @@ function joinDropouts(img: Float64Array[], runs: [number, number][]): [number, n
   return out;
 }
 
-// Glyphs read from the chords, and whether the check chord confirms them.
-// With partial, the best reading even if it does not end as complete Tesh.
-function chordRead(x: Float64Array, partial = false): { glyphs: string[]; checked: boolean } {
-  const img = chordImage(x);
+// ---------- envelope (mirrors script.ts markTones) ----------
+
+const MARK_AGREE = 0.85; // share of tones that must follow the checkerboard
+const MARK_ZONE_DB = 20; // zones this far below the loudest hold only a room's tail
+const PARITY = Array.from({ length: N_TONES }, (_, k) => (Math.floor(k / CHORD_COLS) + (k % CHORD_COLS)) % 2);
+
+// +1 for the opening marker, -1 for the closing one, 0 for anything else.
+// Zone by zone, a tone sounds if it is near its zone's loudest; a marker's
+// sounding tones follow the checkerboard almost everywhere, a glyph's blocks
+// and noise about half the time.
+function marker(v: number[]): number {
+  const vmax = Math.max(...v);
+  let n = 0, agree = 0;
+  for (let z = 0; z < N_TONES / CHORD_COLS; z++) {
+    const seg = v.slice(z * CHORD_COLS, (z + 1) * CHORD_COLS);
+    const zmax = Math.max(...seg);
+    if (zmax < vmax - MARK_ZONE_DB) continue;
+    seg.forEach((d, c) => {
+      n++;
+      if ((d > zmax - CHORD_TONE_DB) === (PARITY[z * CHORD_COLS + c] === 0)) agree++;
+    });
+  }
+  if (n < 3 * CHORD_COLS) return 0;
+  const a0 = agree / n;
+  return a0 > MARK_AGREE ? 1 : 1 - a0 > MARK_AGREE ? -1 : 0;
+}
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+// How loud each tone arrives, relative to the others, from the markers: the
+// opening one sounds half the tones, the closing one the other half. A tone
+// neither marker sounded takes its neighbours' level.
+function calibration(img: Float64Array[], opening: [number, number] | null, closing: [number, number] | null): number[] {
+  const ref: number[] = new Array(N_TONES).fill(NaN);
+  for (const [run, parity] of [[opening, 0], [closing, 1]] as const) {
+    if (!run) continue;
+    const v = chordLevels(img, run[0], run[1]);
+    for (let k = 0; k < N_TONES; k++) if (PARITY[k] === parity) ref[k] = v[k];
+  }
+  if (ref.every((d) => Number.isNaN(d))) return new Array(N_TONES).fill(0);
+  const filled = ref.map((d, k) => {
+    if (!Number.isNaN(d)) return d;
+    const near = [k - 1, k + 1].filter(
+      (j) => j >= 0 && j < N_TONES && Math.floor(j / CHORD_COLS) === Math.floor(k / CHORD_COLS) && !Number.isNaN(ref[j]),
+    );
+    return near.length ? near.reduce((t, j) => t + ref[j], 0) / near.length : NaN;
+  });
+  const known = filled.filter((d) => !Number.isNaN(d));
+  const mk = median(known);
+  const full = filled.map((d) => (Number.isNaN(d) ? mk : d));
+  // a speaker's response changes slowly across the band; a codec's errors
+  // change from tone to tone: keep one level per zone
+  const zones = Array.from({ length: N_TONES / CHORD_COLS }, (_, z) => median(full.slice(z * CHORD_COLS, (z + 1) * CHORD_COLS)));
+  const zone = full.map((_, k) => zones[Math.floor(k / CHORD_COLS)]);
+  const m = median(zone);
+  return zone.map((d) => d - m);
+}
+
+function chordRuns(img: Float64Array[]): [number, number][] {
   const minLen = Math.max(1, Math.floor((CHORD_MIN_S * SR) / C_HOP));
-  let runs = joinDropouts(img, chordSegments(img)).filter(([a, e]) => e - a >= minLen);
+  return joinDropouts(img, chordSegments(img)).filter(([a, e]) => e - a >= minLen);
+}
+
+type Run = [number, number];
+type Frame = { opening: Run | null; body: Run[]; closing: Run | null };
+
+// (opening, body, closing) for every marked utterance. A missing marker is
+// tolerated on one side; runs outside any envelope are not Tesh.
+function frames(img: Float64Array[], runs: Run[]): Frame[] {
+  const out: Frame[] = [];
+  let opening: Run | null = null;
+  let body: Run[] = [];
+  for (const r of runs) {
+    const k = marker(chordLevels(img, r[0], r[1]));
+    if (k === 1) {
+      if (opening && body.length) out.push({ opening, body, closing: null });
+      opening = r;
+      body = [];
+    } else if (k === -1) {
+      if (opening || body.length) out.push({ opening, body, closing: r });
+      opening = null;
+      body = [];
+    } else body.push(r);
+  }
+  if (opening && body.length) out.push({ opening, body, closing: null });
+  return out;
+}
+
+const SKIP_SCORE = -0.5; // a run read as noise, not a glyph
+const DENSE = 0.6; // share of sounding tones above which a run is buried in noise
+
+// Glyphs from chord runs whose last run is the check chord, and whether the
+// check confirms them.
+function readRuns(img: Float64Array[], runs: Run[], cal: number[], partial = false): { glyphs: string[]; checked: boolean } {
   if (runs.length < 2) return { glyphs: [], checked: false };
-  // the last chord is the check: every reading's hash is compared with it
-  const lv = chordLevels(img, ...runs[runs.length - 1]);
-  const bits = CHECK_TONES.map(([t0, t1]) => (lv[t1] > lv[t0] ? 1 : 0));
-  runs = runs.slice(0, -1);
-  const segs: { sym: string; sc: number }[][] = runs.map(([a, e]) => {
-    const sc = chordScores(img, a, e);
-    const scored = SYMS.map((sym, i) => ({ sym, sc: sc[i] }));
+  const cv = sub(chordLevels(img, ...runs[runs.length - 1]), cal);
+  const bits = CHECK_TONES.map(([t0, t1]) => (cv[t1] > cv[t0] ? 1 : 0));
+  const segs: { sym: string | null; sc: number }[][] = runs.slice(0, -1).map(([a, e]) => {
+    const lv = sub(chordLevels(img, a, e), cal);
+    const sc = iouAll(lv);
+    // a run where nearly every tone sounds is a chord buried in noise: it may
+    // be any glyph, and the check chord decides
+    const vmax = Math.max(...lv);
+    const dense = lv.filter((d) => d > vmax - CHORD_TONE_DB).length / lv.length > DENSE;
+    const scored = SYMS.map((sym, i) => ({ sym: sym as string | null, sc: sc[i] }));
     scored.sort((p, q) => q.sc - p.sc);
-    return scored.slice(0, CHORD_TOP_K);
+    // null: the run is noise between chords, not a glyph
+    return [...scored.slice(0, dense ? SYMS.length : CHORD_TOP_K), { sym: null, sc: SKIP_SCORE }];
   });
   // beam over segments, one glyph each, valid Tesh in spoken order; readings
   // that differ only in their hash are all kept, so the check can choose
@@ -598,6 +700,10 @@ function chordRead(x: Float64Array, partial = false): { glyphs: string[]; checke
     const next: B[] = [];
     for (const b of beams) {
       for (const { sym, sc } of cands) {
+        if (sym === null) {
+          next.push({ ...b, v: b.v + sc });
+          continue;
+        }
         const ns = step(b.st, sym);
         if (ns) next.push({ v: b.v + sc, st: ns, h: checkStep(b.h, sym), path: [...b.path, sym] });
       }
@@ -606,7 +712,7 @@ function chordRead(x: Float64Array, partial = false): { glyphs: string[]; checke
     const seen = new Set<string>();
     const kept: B[] = [];
     for (const q of next) {
-      const key = stateKey(q.st) + q.path[q.path.length - 1] + "#" + q.h;
+      const key = stateKey(q.st) + (q.path.length ? q.path[q.path.length - 1] : "") + "#" + q.h;
       if (seen.has(key)) continue;
       seen.add(key);
       kept.push(q);
@@ -637,22 +743,51 @@ export type Decoded = {
   checked: boolean;
 };
 
-// x: mono audio at 48 kHz. Reads the chords first (they survive rooms), the
-// drawn shapes if the chords do not form complete Tesh, and otherwise the
-// best partial reading of the chords. checked: the check chord confirms it.
-export function decode(x: Float64Array | Float32Array): Decoded {
-  const xd = x instanceof Float64Array ? x : Float64Array.from(x);
-  let { glyphs, checked } = chordRead(xd);
-  let channel = "chords";
-  if (!glyphs.length) {
-    glyphs = glyphSequence(ink(image(xd)));
-    channel = "shapes";
-    checked = false;
-  }
-  const complete = glyphs.length > 0;
-  if (!complete) {
-    glyphs = chordRead(xd, true).glyphs;
-    channel = "chords (partial)";
-  }
-  return { symbol: reassemble(glyphs), word: reassembleWords(glyphs), glyphs, channel, complete, checked };
+const result = (glyphs: string[], channel: string, complete: boolean, checked: boolean): Decoded => ({
+  symbol: reassemble(glyphs),
+  word: reassembleWords(glyphs),
+  glyphs,
+  channel,
+  complete,
+  checked,
+});
+
+// the chords first: they survive rooms; the drawn shapes if they fail
+function decodeSpan(x: Float64Array, img: Float64Array[], body: Run[], cal: number[]): Decoded {
+  const r = readRuns(img, body, cal);
+  if (r.glyphs.length) return result(r.glyphs, "chords", true, r.checked);
+  const a = body.length ? Math.max(0, body[0][0] * C_HOP - C_FFT) : 0;
+  const e = body.length ? Math.min(x.length, body[body.length - 1][1] * C_HOP + C_FFT) : x.length;
+  const shapes = glyphSequence(ink(image(x.subarray(a, e))));
+  if (shapes.length) return result(shapes, "shapes", true, false);
+  return result(readRuns(img, body, cal, true).glyphs, "chords (partial)", false, false);
 }
+
+const toF64 = (x: Float64Array | Float32Array) => (x instanceof Float64Array ? x : Float64Array.from(x));
+
+// Every utterance in a capture, one result each, in order. Only what an
+// envelope frames is read: noise, and anything else, yields nothing.
+export function decodeAll(x: Float64Array | Float32Array): Decoded[] {
+  const xd = toF64(x);
+  const img = chordImage(xd);
+  return frames(img, chordRuns(img))
+    .filter((f) => f.body.length)
+    .map((f) => decodeSpan(xd, img, f.body, calibration(img, f.opening, f.closing)));
+}
+
+// x: mono audio at 48 kHz holding one utterance.
+export function decode(x: Float64Array | Float32Array): Decoded {
+  const xd = toF64(x);
+  const found = decodeAll(xd);
+  if (found.length) return found[0];
+  const img = chordImage(xd);
+  return decodeSpan(xd, img, chordRuns(img), new Array(N_TONES).fill(0));
+}
+
+// What the learned reader (recognizer.ts) shares with this one: the chord
+// image, the envelope's markers and calibration, the grammar and the check.
+export const internals = {
+  SYMS, EMPTY, N_TONES, CHECK_BITS, CHECK_TONES, C_HOP,
+  step, stateKey, checkStep, chordImage, chordLevels, iouAll, calibration, marker, result, toF64,
+};
+export type { State };

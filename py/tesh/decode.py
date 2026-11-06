@@ -422,17 +422,26 @@ def chord_segments(img: np.ndarray):
     return runs
 
 
-def _chord_scores(img: np.ndarray, a: int, e: int) -> np.ndarray:
-    """IoU of the tones held in a run's settled middle with every glyph."""
-    T = _chord_templates()
+def _levels(img: np.ndarray, a: int, e: int) -> np.ndarray:
+    """dB level of every tone in a run's settled middle."""
     n = e - a
     lo = a + int(CHORD_READ[0] * n)
     hi = max(lo + 1, a + int(CHORD_READ[1] * n))
-    v = 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
+    return 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
+
+
+def _iou(v: np.ndarray) -> np.ndarray:
+    """IoU of the tones that sound (within CHORD_TONE_DB of the loudest)
+    with every glyph's cells."""
+    T = _chord_templates()
     pat = v > v.max() - CHORD_TONE_DB
     inter = (T & pat).sum(1)
     union = (T | pat).sum(1)
     return np.where(union > 0, inter / np.maximum(union, 1), 0.0)
+
+
+def _chord_scores(img: np.ndarray, a: int, e: int, cal=0.0) -> np.ndarray:
+    return _iou(_levels(img, a, e) - cal)
 
 
 def _join_dropouts(img: np.ndarray, runs):
@@ -451,49 +460,147 @@ def _join_dropouts(img: np.ndarray, runs):
     return out
 
 
-CHECK_COST = 1.0  # per bit the reading's hash differs from the check chord
+# ---------- envelope ----------
+
+PARITY = (np.arange(N_TONES) // CHORD_COLS + np.arange(N_TONES) % CHORD_COLS) % 2
 
 
-def _check_bits(img: np.ndarray, a: int, e: int):
-    """The check chord's bits: in each pair, which tone is louder."""
-    n = e - a
-    lo = a + int(CHORD_READ[0] * n)
-    hi = max(lo + 1, a + int(CHORD_READ[1] * n))
-    v = 10 * np.log10((10 ** (img[:, lo:hi] / 10)).mean(1) + 1e-24)
-    return [int(v[t1] > v[t0]) for t0, t1 in check_tones()]
+MARK_AGREE = 0.85  # share of tones that must follow the checkerboard
+MARK_ZONE_DB = 20.0  # zones this far below the loudest hold only a room's tail
 
 
-def chord_read(x: np.ndarray, partial: bool = False):
-    """Glyphs read from the chords, and whether the check chord confirms
-    them. With partial, the best reading even if it does not end as complete
-    Tesh."""
-    img = chord_image(np.asarray(x, dtype=np.float64))
+def _marker(v: np.ndarray) -> int:
+    """+1 for the opening marker, -1 for the closing one, 0 for anything else.
+    Zone by zone (a speaker's response changes slowly across zones), a tone
+    sounds if it is near its zone's loudest; a marker's sounding tones follow
+    the checkerboard almost everywhere, a glyph's blocks about half the time,
+    noise about half the time."""
+    on, valid = np.zeros(N_TONES, bool), np.zeros(N_TONES, bool)
+    for z in range(N_TONES // CHORD_COLS):
+        seg = slice(z * CHORD_COLS, (z + 1) * CHORD_COLS)
+        if v[seg].max() < v.max() - MARK_ZONE_DB:
+            continue
+        valid[seg] = True
+        on[seg] = v[seg] > v[seg].max() - CHORD_TONE_DB
+    if valid.sum() < 3 * CHORD_COLS:
+        return 0
+    a0 = float(np.mean(on[valid] == (PARITY[valid] == 0)))
+    return 1 if a0 > MARK_AGREE else -1 if 1 - a0 > MARK_AGREE else 0
+
+
+def _calibration(img: np.ndarray, opening, closing) -> np.ndarray:
+    """How loud each tone arrives, relative to the others, from the markers:
+    the opening one sounds half the tones, the closing one the other half.
+    A tone neither marker sounded takes its neighbours' level."""
+    ref = np.full(N_TONES, np.nan)
+    for run, parity in ((opening, 0), (closing, 1)):
+        if run is not None:
+            v = _levels(img, *run)
+            ref[PARITY == parity] = v[PARITY == parity]
+    if np.all(np.isnan(ref)):
+        return np.zeros(N_TONES)
+    for k in np.nonzero(np.isnan(ref))[0]:
+        near = [ref[j] for j in (k - 1, k + 1) if 0 <= j < N_TONES and j // CHORD_COLS == k // CHORD_COLS and not np.isnan(ref[j])]
+        ref[k] = np.mean(near) if near else np.nan
+    ref[np.isnan(ref)] = np.nanmedian(ref)
+    # a speaker's response changes slowly across the band; a codec's errors
+    # change from tone to tone: keep one level per zone
+    z = np.arange(N_TONES) // CHORD_COLS
+    zone = np.array([np.median(ref[z == i]) for i in range(N_TONES // CHORD_COLS)])[z]
+    return zone - np.median(zone)
+
+
+def _chord_runs(img: np.ndarray):
     min_len = max(1, int(CHORD_MIN_S * SR / C_HOP))
-    runs = [r for r in _join_dropouts(img, chord_segments(img)) if r[1] - r[0] >= min_len]
+    return [r for r in _join_dropouts(img, chord_segments(img)) if r[1] - r[0] >= min_len]
+
+
+def frames(img: np.ndarray, runs):
+    """(opening, body, closing) for every marked utterance. A missing marker
+    is tolerated on one side; runs outside any envelope are not Tesh."""
+    out, opening, body = [], None, []
+    for r in runs:
+        k = _marker(_levels(img, *r))
+        if k == 1:
+            if opening is not None and body:
+                out.append((opening, body, None))
+            opening, body = r, []
+        elif k == -1:
+            if opening is not None or body:
+                out.append((opening, body, r))
+            opening, body = None, []
+        else:
+            body.append(r)
+    if opening is not None and body:
+        out.append((opening, body, None))
+    return out
+
+
+CHECK_COST = 1.0  # per bit the reading's hash differs from the check chord
+SKIP_SCORE = -0.5  # a run read as noise, not a glyph
+SPLIT_COST = 1.0  # a run read as two glyphs an echo has joined
+SPLIT_K = 3
+
+
+def _split_point(img: np.ndarray, a: int, e: int, min_len: int) -> int:
+    """Where a run's tones change most between before and after."""
+    seg = img[:, a:e]
+    on = seg > seg.max(0, keepdims=True) - CHORD_TONE_DB
+    best, at = -1.0, (a + e) // 2
+    for t in range(min_len, e - a - min_len + 1):
+        l, r = on[:, :t].mean(1) > 0.5, on[:, t:].mean(1) > 0.5
+        d = float((l != r).sum()) / max(1, (l | r).sum())
+        if d > best:
+            best, at = d, a + t
+    return at
+DENSE = 0.6  # share of sounding tones above which a run is buried in noise
+
+
+def _read_runs(img: np.ndarray, runs, cal, partial: bool = False):
+    """Glyphs from chord runs whose last run is the check chord, and whether
+    the check confirms them."""
     if len(runs) < 2:
         return [], False
-    # the last chord is the check: every reading's hash is compared with it
-    bits = _check_bits(img, *runs[-1])
-    runs = runs[:-1]
+    v = _levels(img, *runs[-1]) - cal
+    bits = [int(v[t1] > v[t0]) for t0, t1 in check_tones()]
+    min_len = max(1, int(CHORD_MIN_S * SR / C_HOP))
     segs = []
-    for a, e in runs:
-        sc = _chord_scores(img, a, e)
-        order = np.argsort(-sc, kind="stable")[:CHORD_TOP_K]
-        segs.append([(SYMS[i], float(sc[i])) for i in order])
+    for a, e in runs[:-1]:
+        lv = _levels(img, a, e) - cal
+        sc = _iou(lv)
+        # a run where nearly every tone sounds is a chord buried in noise: it
+        # may be any glyph, and the check chord decides
+        dense = (lv > lv.max() - CHORD_TONE_DB).mean() > DENSE
+        order = np.argsort(-sc, kind="stable")[: len(SYMS) if dense else CHORD_TOP_K]
+        cands = [((SYMS[i],), float(sc[i])) for i in order]
+        # (): the run is noise or an echo of the chord before, not a glyph
+        cands.append(((), SKIP_SCORE))
+        # two chords an echo has joined: split where the tones change most
+        if e - a >= 2 * min_len:
+            t = _split_point(img, a, e, min_len)
+            l, r = _iou(_levels(img, a, t) - cal), _iou(_levels(img, t, e) - cal)
+            li, ri = np.argsort(-l, kind="stable")[:SPLIT_K], np.argsort(-r, kind="stable")[:SPLIT_K]
+            cands += [((SYMS[i], SYMS[j]), float(l[i] + r[j]) - SPLIT_COST) for i in li for j in ri if i != j]
+        segs.append(cands)
     # beam over segments, one glyph each, valid Tesh in spoken order; readings
     # that differ only in their hash are all kept, so the check can choose
     beams = [(0.0, (False, EMPTY, False, False), 0, [])]
     for cands in segs:
         nxt = []
-        for v, st, h, path in beams:
-            for sym, sc in cands:
-                ns = _step(st, sym)
+        for val, st, h, path in beams:
+            for syms, sc in cands:
+                ns, nh = st, h
+                for sym in syms:
+                    ns = _step(ns, sym)
+                    if ns is None:
+                        break
+                    nh = check_step(nh, sym)
                 if ns is not None:
-                    nxt.append((v + sc, ns, check_step(h, sym), path + [sym]))
+                    nxt.append((val + sc, ns, nh, path + list(syms)))
         nxt.sort(key=lambda q: -q[0])
         seen, kept = set(), []
         for q in nxt:
-            key = (q[1], q[3][-1], q[2])
+            key = (q[1], q[3][-1] if q[3] else "", q[2])
             if key in seen:
                 continue
             seen.add(key)
@@ -512,32 +619,30 @@ def chord_read(x: np.ndarray, partial: bool = False):
     finals = [q for q in beams if not q[1][0] and (q[1][2] or q[1][3])]
     if not finals:
         if partial and beams:
-            best = max(beams, key=lambda q: q[0])
-            return best[3], False
+            return max(beams, key=lambda q: q[0])[3], False
         return [], False
     best = max(finals, key=lambda q: q[0] - CHECK_COST * miss(q[2]))
     return best[3], miss(best[2]) == 0
+
+
+def chord_read(x: np.ndarray, partial: bool = False):
+    """Glyphs read from the chords of one utterance, and whether the check
+    chord confirms them. Inside an envelope if there is one."""
+    img = chord_image(np.asarray(x, dtype=np.float64))
+    runs = _chord_runs(img)
+    fr = frames(img, runs)
+    if fr:
+        o, body, c = fr[0]
+        return _read_runs(img, body, _calibration(img, o, c), partial)
+    return _read_runs(img, runs, np.zeros(N_TONES), partial)
 
 
 def chord_sequence(x: np.ndarray, partial: bool = False):
     """Glyphs read from the chords (see chord_read)."""
     return chord_read(x, partial)[0]
 
-def decode(x: np.ndarray) -> dict:
-    """x: mono float audio at 48 kHz. Returns the decoded symbol form, the
-    glyphs in spoken order, and what the script cannot carry."""
-    # the chords first: they survive rooms; the drawn shapes if they fail
-    syms, checked = chord_read(x)
-    channel = "chords"
-    if not syms:
-        b = ink(image(np.asarray(x, dtype=np.float64)))
-        syms = [s for s, _, _ in glyph_sequence(b)]
-        channel = "shapes"
-        checked = False
-    complete = bool(syms)
-    if not syms:
-        syms = chord_sequence(x, partial=True)
-        channel = "chords (partial)"
+
+def _result(syms, channel, complete, checked) -> dict:
     return {
         "symbol": reassemble(syms),
         "glyphs": syms,
@@ -546,3 +651,40 @@ def decode(x: np.ndarray) -> dict:
         "complete": complete,
         "checked": checked,
     }
+
+
+def _decode_span(x: np.ndarray, img: np.ndarray, body, cal) -> dict:
+    # the chords first: they survive rooms; the drawn shapes if they fail
+    syms, checked = _read_runs(img, body, cal)
+    if syms:
+        return _result(syms, "chords", True, checked)
+    a = max(0, body[0][0] * C_HOP - C_FFT) if body else 0
+    e = min(len(x), body[-1][1] * C_HOP + C_FFT) if body else len(x)
+    syms = [s for s, _, _ in glyph_sequence(ink(image(x[a:e])))]
+    if syms:
+        return _result(syms, "shapes", True, False)
+    return _result(_read_runs(img, body, cal, partial=True)[0], "chords (partial)", False, False)
+
+
+def decode_all(x: np.ndarray) -> list:
+    """Every utterance in a capture, one result each, in order. Only what an
+    envelope frames is read: noise, and anything else, yields nothing."""
+    x = np.asarray(x, dtype=np.float64)
+    img = chord_image(x)
+    out = []
+    for o, body, c in frames(img, _chord_runs(img)):
+        if body:
+            out.append(_decode_span(x, img, body, _calibration(img, o, c)))
+    return out
+
+
+def decode(x: np.ndarray) -> dict:
+    """x: mono float audio at 48 kHz holding one utterance. Returns the
+    decoded symbol form, the glyphs in spoken order, which channel was read
+    and whether the check chord confirms it."""
+    x = np.asarray(x, dtype=np.float64)
+    found = decode_all(x)
+    if found:
+        return found[0]
+    img = chord_image(x)
+    return _decode_span(x, img, _chord_runs(img), np.zeros(N_TONES))

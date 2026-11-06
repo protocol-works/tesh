@@ -4,64 +4,122 @@
  "results": {
   "clean": {
    "exact": 94,
+   "of": 94,
    "glyph_accuracy": 1.0
   },
   "noise20": {
    "exact": 94,
+   "of": 94,
    "glyph_accuracy": 1.0
   },
   "noise10": {
    "exact": 94,
+   "of": 94,
    "glyph_accuracy": 1.0
   },
   "mp3_128": {
    "exact": 94,
+   "of": 94,
    "glyph_accuracy": 1.0
   },
   "mp3_64": {
-   "exact": 93,
+   "exact": 92,
+   "of": 94,
    "glyph_accuracy": 0.9995
   },
   "opus_64": {
    "exact": 94,
+   "of": 94,
    "glyph_accuracy": 1.0
+  },
+  "room_near": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "room": {
+   "exact": 89,
+   "of": 94,
+   "glyph_accuracy": 0.9871
+  },
+  "room_far": {
+   "exact": 82,
+   "of": 94,
+   "glyph_accuracy": 0.964
   }
  },
  "tool": "tools/decode_eval.py",
- "date": "2026-11-05",
- "rooms": {
-  "note": "27 golden vectors, 3 random rooms each (81), chords with check chord, guard 0.45",
-  "tool": "scratch/decode/guard.py",
-  "near rt0.2 D/R+6": {
-   "exact": 81,
-   "of": 81
+ "date": "2026-11-06",
+ "check_bits": 24,
+ "results_network": {
+  "clean": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
   },
-  "room rt0.3 D/R0": {
-   "exact": 81,
-   "of": 81
+  "noise20": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
   },
-  "far rt0.4 D/R-6": {
-   "exact": 74,
-   "of": 81
+  "noise10": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "mp3_128": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "mp3_64": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "opus_64": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "room_near": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "room": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
+  },
+  "room_far": {
+   "exact": 94,
+   "of": 94,
+   "glyph_accuracy": 1.0
   }
  },
- "shapes_only": {
-  "note": "27 golden vectors, drawn copy alone, N_FFT 1024",
-  "clean": 26,
-  "mp3_64": 24,
-  "opus_64": 24,
-  "of": 27
+ "rooms_note": "room_near rt 0.2 s, D/R +6 dB; room rt 0.3 s, D/R 0 dB; room_far rt 0.4 s, D/R -6 dB; one random room per utterance",
+ "real_recording": {
+  "setup": "MacBook Pro speakers into its own microphone, one position; 12 examples, 27 vectors, 40 unseen utterances at 100%, 40% and 15% volume, 30 s of room silence",
+  "network": {
+   "exact": 79,
+   "of": 79,
+   "checked": 79
+  },
+  "deterministic": {
+   "exact": 37,
+   "of": 79
+  }
  },
- "before_check": {
-  "mp3_64": 63,
-  "opus_64": 78,
-  "room rt0.3 D/R0": "68/81",
-  "far rt0.4 D/R-6": "47/81"
+ "noise_only": {
+  "captures": 135,
+  "network_false_detections": 0,
+  "deterministic_false_detections": 0
  },
- "before_chords": {
-  "note": "drawn copy only, same rooms",
-  "near rt0.2 D/R+6": "43/81",
-  "room rt0.3 D/R0": "3/81",
-  "far rt0.4 D/R-6": "3/81"
+ "recognizer": {
+  "parameters": 4100249,
+  "training_utterances": 15000,
+  "training_captures": 56000,
+  "held_out_glyph_frame_accuracy": 0.999
  }
 }

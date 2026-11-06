@@ -6,3 +6,7 @@ __pycache__/
 lexicon/candidates/
 analysis/**/*.wav
 analysis/**/*.png
+data/
+models/*.pt
+models/parity-*.npy
+models/small-12bit/

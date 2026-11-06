@@ -16,7 +16,7 @@ from .grammar import (
     ops, pronoun_hz,
     pronouns, quantifiers, roles, grammar,
 )
-from .script import carve, script_length, write_script
+from .script import LEAD_S, carve, script_length, write_script
 from .parse import content_roles, parse, ref_structure
 
 Bank = Dict[str, np.ndarray]
@@ -638,9 +638,13 @@ def render(text_or_ir, bank: Bank, lexicon=None, channels: int = 2, script: bool
     mix_into(R2, wr, 0, SPACE_WET)
     L, R = L2, R2
     if script:
-        L, R = carve(L, renderer.spans), carve(R, renderer.spans)
-        write_script(L, renderer.spans)
-        write_script(R, renderer.spans)
+        # room before the first glyph for the envelope's opening marker
+        lead = ms(LEAD_S * 1000)
+        L, R = np.concatenate([zeros(lead), L]), np.concatenate([zeros(lead), R])
+        spans = [(at + lead, ln, syms) for at, ln, syms in renderer.spans]
+        L, R = carve(L, spans), carve(R, spans)
+        write_script(L, spans)
+        write_script(R, spans)
     pk = max(peak(L), peak(R))
     thr = pk * 0.001
     loud = np.nonzero((np.abs(L) > thr) | (np.abs(R) > thr))[0]

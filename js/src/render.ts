@@ -3,7 +3,7 @@ import {
   CONTENT, DEGREES, defaultLexicon, determinerHz, determiners, digitValue, digits, pronounHz, quantifiers, currents,
   roles, ops, pronouns, links, grammar,
 } from "./grammar";
-import { type Span, carve, scriptLength, writeScript } from "./script";
+import { type Span, LEAD_S, carve, scriptLength, writeScript } from "./script";
 import { parse, contentRoles, refStructure } from "./parse";
 import {
   type Signal, SR, ms, zeros, gain, envelope, fades, reverse, concat, mixInto,
@@ -730,10 +730,20 @@ export function render(input: string | Ir, opts: RenderOptions): Float32Array[] 
   mixInto(L2, wl, 0, SPACE_WET); mixInto(R2, wr, 0, SPACE_WET);
   L = L2; R = R2;
   if (opts.script ?? true) {
-    L = carve(L, renderer.spans);
-    R = carve(R, renderer.spans);
-    writeScript(L, renderer.spans);
-    writeScript(R, renderer.spans);
+    // room before the first glyph for the envelope's opening marker
+    const lead = ms(LEAD_S * 1000);
+    const pad = (x: Signal) => {
+      const y = zeros(x.length + lead);
+      y.set(x, lead);
+      return y;
+    };
+    L = pad(L);
+    R = pad(R);
+    const spans: Span[] = renderer.spans.map((sp) => ({ ...sp, at: sp.at + lead }));
+    L = carve(L, spans);
+    R = carve(R, spans);
+    writeScript(L, spans);
+    writeScript(R, spans);
   }
   // trim the room's tail once it falls below -60 dB of the peak
   {

@@ -176,12 +176,12 @@ function slots(spans: Span[]): [number, number, string][] {
 }
 
 // Each glyph's cells as a steady chord over its slot, then silence.
-// The check chord: after the last glyph, a 12-bit hash of every glyph in
+// The check chord: after the last glyph, a 24-bit hash of every glyph in
 // spoken order. Each bit is a pair of tones, exactly one of which sounds, so a
 // reader compares the two and needs no level threshold. A decoder keeps the
 // reading whose hash matches: a glyph a room or a codec turned into another
 // valid glyph no longer passes.
-export const CHECK_BITS = 12;
+export const CHECK_BITS = 24; // 12 let a long search find a wrong reading that matched by chance
 const CHECK_GAP_S = 0.03;
 const CHECK_HOLD_S = 0.12;
 
@@ -202,6 +202,19 @@ export function checkHash(syms: string[]): number {
   let h = 0;
   for (const s of syms) h = checkStep(h, s);
   return h;
+}
+
+// The envelope: every utterance opens and closes with a marker chord, the
+// chord band as a checkerboard of tones (zone + column even to open, odd to
+// close). No glyph comes near either, and they share no tone, so together they
+// also show a reader how loud each of the 90 tones arrives through this
+// speaker, room and microphone. A reader takes only what lies between them.
+const MARK_HOLD_S = 0.1;
+const MARK_GAP_S = 0.12; // long enough for a far room to swallow the marker's tail
+export const LEAD_S = MARK_HOLD_S + MARK_GAP_S; // room before the first glyph for the opening marker
+
+export function markTones(parity: number): number[] {
+  return Array.from({ length: N_TONES }, (_, k) => k).filter((k) => (Math.floor(k / CHORD_COLS) + (k % CHORD_COLS)) % 2 === parity);
 }
 
 /** A steady chord of the given tones at c0, held for `held` samples. */
@@ -243,10 +256,15 @@ export function writeChords(out: Signal, spans: Span[]): void {
     holdChord(out, c0, held, glyphCells(GLYPHS[s]), prng(hash32(GLYPHS[s].id + ":chord")));
   }
   if (!all.length) return;
+  const start = Math.min(...all.map(([c0]) => c0));
   const end = Math.max(...all.map(([c0, n]) => c0 + n));
+  const hold = ms(MARK_HOLD_S * 1000), gap = ms(MARK_GAP_S * 1000);
+  holdChord(out, start - gap - hold, hold, markTones(0), prng(hash32("open")));
   const h = checkHash(all.map(([, , s]) => s));
   const tones = checkTones().map(([t0, t1], b) => ((h >> b) & 1 ? t1 : t0));
-  holdChord(out, end + ms(CHECK_GAP_S * 1000), ms(CHECK_HOLD_S * 1000), tones, prng(hash32("check")));
+  const c0 = end + ms(CHECK_GAP_S * 1000), held = ms(CHECK_HOLD_S * 1000);
+  holdChord(out, c0, held, tones, prng(hash32("check")));
+  holdChord(out, c0 + held + gap, hold, markTones(1), prng(hash32("close")));
 }
 
 const TW_RE = new Float64Array(N_FFT / 2);

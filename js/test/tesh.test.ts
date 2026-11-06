@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import { parse, format, render, decode, decodeWav, toMono, TeshError } from "../src/index";
 import { BANDS } from "../src/script";
-import { DECODER_BANDS } from "../src/decode";
+import { DECODER_BANDS, decodeAll } from "../src/decode";
+import { loadRecognizer, recognizeAll } from "../src/recognizer";
 import { loadBank } from "../src/bank";
 
 const pairs: [string, string][] = [
@@ -129,6 +130,41 @@ describe("decoder", () => {
       expect(d.symbol).toBe(c.text);
       expect(d.word).toBe(c.word);
       expect(d.checked).toBe(true);
-    });
+    }, 20000);
+  }
+  // the envelope: two utterances in one capture come back as two
+  test("back to back", () => {
+    const [a, b] = spec.cases.slice(3, 5);
+    const xa = toMono(decodeWav(readFileSync(join(dir, `${a.id}-mono.wav`))));
+    const xb = toMono(decodeWav(readFileSync(join(dir, `${b.id}-mono.wav`))));
+    const x = new Float64Array(xa.length + xb.length);
+    x.set(xa);
+    x.set(xb, xa.length);
+    expect(decodeAll(x).map((d) => d.symbol)).toEqual([a.text, b.text]);
+  }, 20000);
+  // noise without an envelope is not Tesh
+  test("noise yields nothing", () => {
+    let seed = 7;
+    const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32) * 2 - 1;
+    for (const amp of [0.001, 0.05, 0.5]) {
+      const x = Float64Array.from({ length: 48000 * 2 }, () => amp * rnd());
+      expect(decodeAll(x)).toEqual([]);
+    }
+  });
+});
+
+// the learned recognizer (models/web, tools/recognizer_export_web.py) reads
+// every golden vector, confirmed by its check chord
+describe("recognizer", () => {
+  const dir = join(import.meta.dir, "..", "..", "vectors");
+  const web = join(import.meta.dir, "..", "..", "models", "web");
+  const spec = JSON.parse(readFileSync(join(dir, "cases.json"), "utf8"));
+  const net = loadRecognizer(JSON.parse(readFileSync(join(web, "recognizer.json"), "utf8")), readFileSync(join(web, "recognizer.bin")).buffer as ArrayBuffer);
+  for (const c of spec.cases) {
+    test(c.id, () => {
+      const found = recognizeAll(net, toMono(decodeWav(readFileSync(join(dir, `${c.id}-mono.wav`)))));
+      expect(found.map((d) => d.symbol)).toEqual([c.text]);
+      expect(found[0].checked).toBe(true);
+    }, 60000);
   }
 });

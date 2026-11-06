@@ -37,9 +37,26 @@ def visible(ir) -> str:
     return format({"tesh": ir["tesh"], "lexicon": ir["lexicon"], "sentences": [{"mood": "state", "clauses": clauses}]}, "sym")
 
 
-def degrade(y: np.ndarray, kind: str) -> np.ndarray:
+ROOMS = {"room_near": (0.2, 6), "room": (0.3, 0), "room_far": (0.4, -6)}  # (reverberation s, direct to echo dB)
+
+
+def room(y: np.ndarray, rt: float, dr_db: float, rng) -> np.ndarray:
+    n = int(1.5 * rt * SR)
+    t = np.arange(n) / SR
+    tail = rng.normal(0, 1, n) * 10 ** (-3 * t / rt)
+    tail[: int(0.003 * SR)] = 0
+    tail *= np.sqrt(1 / np.sum(tail ** 2) / 10 ** (dr_db / 10))
+    ir = tail
+    ir[0] += 1
+    from scipy import signal
+    return signal.fftconvolve(y, ir)[: len(y)]
+
+
+def degrade(y: np.ndarray, kind: str, seed: int = 7) -> np.ndarray:
     if kind == "clean":
         return y
+    if kind in ROOMS:
+        return room(y, *ROOMS[kind], np.random.default_rng(seed))
     if kind.startswith("noise"):
         snr = float(kind[5:])
         rng = np.random.default_rng(7)
@@ -76,19 +93,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--degrade", default="clean")
     ap.add_argument("--corpus", default="vectors")
+    ap.add_argument("--reader", default="deterministic", choices=["deterministic", "network"])
     args = ap.parse_args()
+    if args.reader == "network":
+        from tesh.recognizer import recognize_all
+
+        def read(x):
+            found = recognize_all(x)
+            return found[0] if found else {"symbol": "", "glyphs": []}
+    else:
+        read = decode
     bank = load_bank()
     texts = corpus(args.corpus.split(","))
     rows, summary = [], {}
     for kind in args.degrade.split(","):
         exact = glyph_ok = glyph_tot = 0
-        for text in texts:
+        for k, text in enumerate(texts):
             ir = parse(text)
             y = render(ir, bank, channels=1)[0].astype(np.float64)
             r = _Renderer(bank, default_lexicon)
             r.utterance(ir)
             truth = [s for _, _, syms in r.spans for s in syms if s]
-            d = decode(degrade(y, kind))
+            d = read(degrade(y, kind, seed=7 + k))
             want = format(ir, "sym")
             ok = d["symbol"] == want
             exact += ok
@@ -99,7 +125,8 @@ def main():
         summary[kind] = {"utterances": len(texts), "exact": exact, "glyph_accuracy": round(glyph_ok / glyph_tot, 3)}
         print(f"{kind:10s} exact {exact}/{len(texts)}  glyphs {glyph_ok}/{glyph_tot} ({glyph_ok / glyph_tot:.1%})", flush=True)
     os.makedirs(os.path.join(TESH, "analysis", "decode"), exist_ok=True)
-    with open(os.path.join(TESH, "analysis", "decode", "results.json"), "w", encoding="utf-8") as f:
+    name = "results.json" if args.reader == "deterministic" else f"results-{args.reader}.json"
+    with open(os.path.join(TESH, "analysis", "decode", name), "w", encoding="utf-8") as f:
         json.dump({"summary": summary, "rows": rows}, f, ensure_ascii=False, indent=1)
 
 
